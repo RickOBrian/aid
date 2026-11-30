@@ -9,7 +9,7 @@
   "task": "designer-39",
   "taskKey": "AID-105",
   "issue": 623,
-  "changeSummary": "ButtonInline Rider — создание (designer-39, AID-105, issue #623), флоу figma-library-workflow §3.1. Вход PD 25.11 — New Rider DEV 5mg6h0oB8yRDoUfTruogca 5331:107323 (FRAME «Button» 193×36, не компонент, экземпляров нет; только чтение): кнопка-действие «Добавить остановку» — ic_plus 20 + подпись Subtitles/Subtitle 3 Text/Primary, заливка Background/Secondary, radius-pill, отступы space-8 / слева space-10 / справа space-12, gap space-2. Состояний нет. Lookup: Chips 231:1274 визуально почти совпадает, но это выбор, а не действие; Button 1513:3772 — другая анатомия и стили (56, Description, Width); ButtonFloating 1076:5989 — плавающая над картой. Решение PD 25.11: не Chip и не размер Button — отдельный компонент Role Button (component-standards §8.2: другой набор слотов). Имя ButtonInline / «Button Inline» — модификатор места, как ButtonFloating; Rider не делит кнопку на текстовую и иконочную (решение 26.10). Тип «Создание» 1.0.0, новый ключ; Chips 231:1274 не трогаем.",
+  "changeSummary": "ButtonInline Rider — создание (designer-39, AID-105, issue #623), флоу figma-library-workflow §3.1. Вход PD 25.11 — New Rider DEV 5mg6h0oB8yRDoUfTruogca 5331:107323 (на 2026-11-30 узла нет, копия — Archive, блок 0, 2437:57; FRAME «Button» 193×36, не компонент, экземпляров нет; только чтение): кнопка-действие «Добавить остановку» — ic_plus 20 + подпись Subtitles/Subtitle 3 Text/Primary, заливка Background/Secondary, radius-pill, отступы space-8 / слева space-10 / справа space-12, gap space-2. Состояний нет. Lookup: Chips 231:1274 визуально почти совпадает, но это выбор, а не действие; Button 1513:3772 — другая анатомия и стили (56, Description, Width); ButtonFloating 1076:5989 — плавающая над картой. Решение PD 25.11: не Chip и не размер Button — отдельный компонент Role Button (component-standards §8.2: другой набор слотов). Имя ButtonInline / «Button Inline» — модификатор места, как ButtonFloating; Rider не делит кнопку на текстовую и иконочную (решение 26.10). Тип «Создание» 1.0.0, новый ключ; Chips 231:1274 не трогаем.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -32,7 +32,7 @@
     },
     "input": {
       "fileKey": "79UryRdexwKAv8vDIV5v4v",
-      "node": "2437:92"
+      "node": "2437:57"
     },
     "url": "https://www.figma.com/design/79UryRdexwKAv8vDIV5v4v/?node-id=2546-27079",
     "auditSection": "2434:53",
