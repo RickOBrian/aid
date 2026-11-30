@@ -78,7 +78,7 @@
             "night": "1.35:1"
           }
         },
-        "contrastNote": "Checked=False ниже 4,5:1 и в Default (1.63 / 1.41) — пробел пары, см. tokenGaps",
+        "contrastNote": "Checked=False ниже 3:1 (порог нетекстового контраста) и в Default (1.63 / 1.41) — пробел пары, см. tokenGaps",
         "maxDurationMs": 200,
         "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200); motion-токенов в Driver нет"
       }
@@ -97,7 +97,7 @@
             "night": "1.35:1"
           }
         },
-        "need": "≥ 4,5:1 днём и ночью",
+        "need": "≥ 3:1 днём и ночью (нетекстовый элемент: accessibility.md, UI components & graphics, Non-text contrast)",
         "route": "token-change-gate, решение PD; хекс не ставится"
       }
     ]
