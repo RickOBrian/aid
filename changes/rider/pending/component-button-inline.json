@@ -84,11 +84,15 @@
       "by": "Standards",
       "about": "Вопрос 8 аудита (Archive 2439:765). Зона касания web 44 × 44 добавлена по вердикту сборки 2026-11-30.",
       "quote": "Ответ: а — по норме accessibility.md: зона касания не меньше 44 × 44 на iOS и 48 × 48 на Android, вид 36"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "sergej",
+      "about": "Контраст иконок Icon/Tertiary ниже 3:1 — component-deviation-button-inline-icon-contrast.",
+      "quote": "Оставить, отклонение"
     }
   ],
-  "openQuestions": [
-    "Контраст иконок Icon/Tertiary на Background/Secondary ниже 3:1 (день 2,46, день Pressed 2,38, ночь Pressed 2,87): кто принимает отклонение или какой другой токен. Вопрос 10 аудита (Archive 2439:793) про тон иконки, контраст в нём не упомянут."
-  ],
+  "openQuestions": [],
   "relatedTokenChanges": [],
   "reviewRoute": null,
   "sourcePath": null,
