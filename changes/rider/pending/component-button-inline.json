@@ -16,11 +16,11 @@
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
-    "description": "ButtonInline: компактная кнопка-действие внутри контента — иконка слева и подпись, состояния Default, Pressed, Disabled, Loading, Pending, на токенах Rider"
+    "description": "ButtonInline: компактная кнопка-действие внутри контента — иконка слева (Icon Left), подпись, по желанию иконка справа (Icon Right) и фейд длинной подписи (Show Fade), состояния Default, Pressed, Disabled, Loading, Pending, на токенах Rider"
   },
   "figma": {
     "fileKey": "79UryRdexwKAv8vDIV5v4v",
-    "auditPage": "2431:2",
+    "auditPage": null,
     "components": {
       "ButtonInline": {
         "node": "2546:7056",
@@ -31,8 +31,8 @@
       ".ButtonInline · audit": "2431:37"
     },
     "input": {
-      "fileKey": "5mg6h0oB8yRDoUfTruogca",
-      "node": "5331:107323"
+      "fileKey": "79UryRdexwKAv8vDIV5v4v",
+      "node": "2437:92"
     },
     "url": "https://www.figma.com/design/79UryRdexwKAv8vDIV5v4v/?node-id=2546-27079",
     "auditSection": "2434:53",
@@ -78,9 +78,17 @@
       "date": "2026-11-26",
       "by": "sergej",
       "quote": "3А, плюс посмотри есть у Button еще состояние когда по тексту градиент бежит\n4а\n6а (принципы те же, что в Button, только размеры могут отличаться если надо)\n10а\n\n5а\n9а"
+    },
+    {
+      "date": "2026-11-26",
+      "by": "Standards",
+      "about": "Вопрос 8 аудита (Archive 2439:765). Зона касания web 44 × 44 добавлена по вердикту сборки 2026-11-30.",
+      "quote": "Ответ: а — по норме accessibility.md: зона касания не меньше 44 × 44 на iOS и 48 × 48 на Android, вид 36"
     }
   ],
-  "openQuestions": [],
+  "openQuestions": [
+    "Контраст иконок Icon/Tertiary на Background/Secondary ниже 3:1 (день 2,46, день Pressed 2,38, ночь Pressed 2,87): кто принимает отклонение или какой другой токен. Вопрос 10 аудита (Archive 2439:793) про тон иконки, контраст в нём не упомянут."
+  ],
   "relatedTokenChanges": [],
   "reviewRoute": null,
   "sourcePath": null,
@@ -88,5 +96,5 @@
   "created": "2026-11-25",
   "author": "sergej",
   "pr": 629,
-  "updated": "2026-11-26"
+  "updated": "2026-11-30"
 }
