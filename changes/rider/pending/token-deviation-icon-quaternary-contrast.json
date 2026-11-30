@@ -1,0 +1,22 @@
+{
+  "id": "token-deviation-icon-quaternary-contrast",
+  "type": "token",
+  "exceptionType": "accessibility",
+  "artifact": "Rider Colors/Semantic",
+  "product": "rider",
+  "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (UI components & graphics, WCAG 1.4.11)",
+  "actual": "Icon/Quaternary (VariableID:1925:219): Night #0F0F1F 54 % на #202024 — 1,10:1; Day #0F0F1F 26 % на #FFFFFF — 1,80:1. Figma: Rider Tokens yrfG6u9osujKX8e1B14lpT. AID-122: токен стоит и в шевронах MapPin (подпись на Background/Primary), Route Point Row и OptionRow, Default и Pressed. Расчёт на других фонах: Background/Secondary (Pressed Route Point Row) — день 1,79:1, ночь 1,19:1; слой Text/Primary 12 % на Background/Primary (Pressed OptionRow) — около 1,76:1 и 1,37:1; слой Text/Warning 12 % (Pressed OptionRow Destructive) — около 1,78:1 и 1,16:1. Слой посчитан приближённо.",
+  "reason": "Ночь — решение PD 2026-11-30 «#0F0F1F 54%»: контраст 1,1:1 и варианты показаны. День — решение PD 2026-11-30 «Да, 2.3.0» на вопрос «Ставить версию 2.3.0 (minor) и принять контраст 1,8:1 днём?». Шевроны AID-122 — решение PD 2026-11-30 в чате Штаба (передал Штаб): «Теперь нужно чтобы Icon/Quaternary подставился в шевроны во все наши аудиты и сборки компонентов в фигме (включая компоненты в названии пейджей которых ✅)»; на вопрос «Ночью шеврон почти не виден (1,10:1). Менять ночное значение Icon/Quaternary?» — «Оставить 54 %». Pressed — PD 2026-11-30 в чате исполнителя: «1 да».",
+  "quote": "«#0F0F1F 54%» (ночь); «Да, 2.3.0» (день); «Оставить 54 %» (AID-122, ночь); «1 да» (AID-122, Pressed)",
+  "recommendation": "Standards: ночью шеврон практически не виден; если он единственный признак перехода, строка ночью его теряет. Значение Background/Quaternary описано «для оверлея» и для знака поверх тёмного фона не рассчитано.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/rider/pending/token-deviation-icon-quaternary-contrast.json",
+  "decidedBy": "Principal Designer, 2026-11-30",
+  "taskKey": "AID-119",
+  "issue": 672,
+  "pr": 678,
+  "created": "2026-11-30",
+  "author": "Sergey AI",
+  "updated": "2026-11-30"
+}
