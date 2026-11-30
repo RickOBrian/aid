@@ -106,4 +106,32 @@ r = await run(f, 'add', z, 'Media'); N.prototype.setRangeHyperlink = keep;
 eq('26 сбой на записи — созданное убрано', [r.THROW, uc(f), cats(f).children.map(c => c.name), f.az.findAll(x => /^Letter · /.test(x.name)).map(x => x.name)], ['сбой API', { cards: ['Card · Chip'], rows: ['Row · Chip'] }, ['Category · Controls'], ['Letter · C']]);
 ({ f, p } = await one()); f.bc.findOne(x => x.name === 'Category · Controls').children.find(c => c.name === 'Cards').name = 'X'; const z2 = mk('🚧 Zip · construction', 'Zip'); f.pages.push(z2);
 eq('27 категория без Cards — отказ до записи', [!!(await run(f, 'add', z2, 'Controls')).THROW, uc(f).rows], [true, ['Row · Chip']]);
+// Б1 (#697): откат не уносит стоявшее раньше
+const boom = (m, k) => { const keep = N.prototype[m]; let c = 0; N.prototype[m] = function (...a) { if (++c === k) throw new Error('сбой API'); return keep.apply(this, a); }; return () => { N.prototype[m] = keep; }; };
+for (const [m, k, t] of [['createInstance', 1, 'превью'], ['setRangeHyperlink', 2, 'ссылка строки'], ['setRangeHyperlink', 4, 'ссылка карточки']]) {
+  ({ f, p } = await one()); f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children[0].remove(); let undo = boom(m, k); r = await run(f, 'add', p, 'Inputs'); undo();
+  eq(`28 смена категории, сбой: ${t}`, [r.THROW, uc(f), (await run(f, 'sync')).missing], ['сбой API', { cards: ['Card · Chip'], rows: ['Row · Chip'] }, []]);
+}
+{ ({ f, p } = await one()); f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children[0].remove(); const undo = boom('createInstance', 1); r = await run(f, 'add', p, 'Inputs'); undo();
+  eq('29 смена категории, сбой createInstance — карточка на прежнем месте', [r.THROW, cats(f).children.map(c => c.name), uc(f).cards], ['сбой API', ['Category · Controls'], ['Card · Chip']]); }
+{ ({ f, p } = await one()); f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children[0].remove(); p.name = '🚧 Zip · construction'; p.children[0].name = 'Zip'; const undo = boom('createInstance', 1); r = await run(f, 'sync'); undo();
+  eq('30 переименование, новая буква, сбой — строка на прежнем месте', [r.THROW, uc(f).rows.length, f.az.findAll(x => /^Letter · /.test(x.name)).map(x => x.name), uc(f).cards.length], ['сбой API', 1, ['Letter · C'], 1]); }
+{ ({ f, p } = await one()); const q3 = mk('🚧 Alt · construction', 'Alt'); f.pages.push(q3); await run(f, 'add', q3, 'Controls'); f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children[0].remove(); const undo = boom('createInstance', 1); r = await run(f, 'add', p, 'Controls'); undo();
+  eq('31 порядок после отката', [r.THROW, uc(f).cards], ['сбой API', ['Card · Alt', 'Card · Chip']]); }
+{ ({ f, p } = await one()); const undo = boom('resizeWithoutConstraints', 1); r = await run(f, 'add', p, 'Inputs'); undo();
+  eq('31а сбой подгонки секций — warn, карточка переехала', [r.THROW, r.warn?.length, cats(f).children.map(c => c.name), uc(f).cards], [undefined, 1, ['Category · Inputs'], ['Card · Chip']]); }
+// Б2 (#697): пустая рамка с правкой внутри остаётся и названа
+for (const [t, edit] of [
+  ['заметка в Header', c => c.children.find(x => x.name === 'Header').appendChild(T('Заметка'))],
+  ['второй Title', c => c.appendChild(T('Title'))],
+  ['правленый Title', c => { c.findOne(x => x.name === 'Title').characters = 'Моё'; }],
+]) {
+  f = file(); p = mk('🚧 Chip · construction', 'Chip'); f.pages.push(p); const tc = f.bc.findOne(x => x.name === 'Category · _template'); const hd = F('Header', T('Подпись', { characters: 'x' })); tc.insertChild(0, hd);
+  await run(f, 'add', p, 'Controls'); edit(cats(f).children[0]); r = await run(f, 'add', p, 'Inputs');
+  eq('32 ' + t, [cats(f).children.map(c => c.name), r.warn.length], [['Category · Controls', 'Category · Inputs'], 1]);
+}
+{ f = file(); p = mk('🚧 Chip · construction', 'Chip'); f.pages.push(p); await run(f, 'add', p, 'Controls'); f.az.findOne(x => x.name === 'Letter').characters = 'моё'; p.name = '🚧 Zip · construction'; r = await run(f, 'sync');
+  eq('33 правленая буква остаётся', [!!f.az.findOne(x => x.name === 'Letter · C'), r.warn.length], [true, 1]); }
+{ f = file(); p = mk('🚧 Chip · construction', 'Chip'); const z3 = mk('✅ Chip', 'Chip'); f.pages.push(p, z3); await run(f, 'add', p, 'Controls'); await run(f, 'add', z3, 'Controls'); r = await run(f, 'sync');
+  eq('34 две страницы одного компонента — dups и L22', [r.dups.map(d => d.what), (await lint(f)).map(x => x.split(' ')[0])], [['страниц одного компонента'], ['warn']]); }
 console.log(fails ? `ошибок: ${fails}` : 'все случаи прошли'); process.exit(fails ? 1 : 0);

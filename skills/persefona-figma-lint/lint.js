@@ -259,6 +259,9 @@ if (CONFIG.MODE === 'file') {
         if (e.bad) badS.set(x.pg.id, e.bad);
         else if (e.status) wantS.set(x.pg.id, { st: e.status, obj: e.object });
       }
+      const sameS = new Map();
+      for (const [id, w] of wantS) { const k = w.obj.replace(/\s/g, '').toLowerCase(); sameS.set(k, [...(sameS.get(k) || []), id]); }
+      for (const ids of sameS.values()) if (ids.length > 1) L_add('L22', 'warn', null, null, `страниц одного компонента — ${ids.length}: ${ids.map(id => all.find(q => q.id === id)?.name).join(' | ')}`, 'один компонент — одна карточка: решить, какая страница остаётся (§6.10)');
       if (badS.size) L_add('L22', 'info', null, null, `не на витрине, имя не по §4.1 — страниц ${badS.size}: ${named.filter(x => badS.has(x.pg.id)).map(x => x.pg.name).slice(0, 5).join(' | ')}${badS.size > 5 ? ' …' : ''}`, 'компонент — переименовать по §4.1 и `ds-showcase-add` add; не компонент — ничего');
       for (const [sec, unit, what] of [['By category', SC_cards, 'карточки'], ['A–Z', SC_rows, 'строки']]) {
         const s = sc.pg.findChildren(n => n.type === 'SECTION' && n.name === sec)[0];

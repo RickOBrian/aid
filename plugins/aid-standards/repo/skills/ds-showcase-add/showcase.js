@@ -110,16 +110,24 @@ for (const [tp, ok, what] of [
 const S_cat = cat => boxCats.children.find(n => n.name === 'Category · ' + cat);
 if (CONFIG.MODE === 'add' && S_cat(CONFIG.CATEGORY) && !cardsOf(S_cat(CONFIG.CATEGORY))) throw new Error(`Showcase: в «Category · ${CONFIG.CATEGORY}» нет рамки Cards (§6.10)`);
 const made = []; // созданное этим прогоном: при сбое убирается
+const moved = []; // стоявшее до прогона и переставленное: { node, parent, index }, первое место
 const born = n => { made.push(n); n.visible = true; return n; };
 
 // Текст «<значок> <Компонент>», ссылка — только на имени (§6.10).
 const label = async (t, e, pageId) => {
   const s = `${e.status} ${e.object}`;
-  await setText(t, s);
-  t.setRangeHyperlink(0, s.length, null);
-  t.setRangeHyperlink(e.status.length + 1, s.length, { type: 'NODE', value: pageId });
+  const was = t.characters, link = linkOf(t), from = was.indexOf(' ') + 1;
+  try {
+    await setText(t, s);
+    t.setRangeHyperlink(0, s.length, null);
+    t.setRangeHyperlink(e.status.length + 1, s.length, { type: 'NODE', value: pageId });
+  } catch (err) { // подпись и ссылка — как были: без ссылки карточку не найти
+    try { await setText(t, was); if (link) t.setRangeHyperlink(from, was.length, { type: 'NODE', value: link }); } catch (e2) {}
+    throw err;
+  }
 };
 const sortedInsert = (parent, node, key, skip = () => false) => {
+  if (!made.some(m => m.id === node.id) && !moved.some(m => m.node.id === node.id)) moved.push({ node, parent: node.parent, index: node.parent.children.findIndex(c => c.id === node.id) });
   parent.appendChild(node); // сначала в конец: индекс after ниже не зависит от прежнего места node
   const after = parent.children.find(c => c !== node && !skip(c) && S_key(key(c)).localeCompare(S_key(key(node))) > 0);
   if (after) parent.insertChild(parent.children.indexOf(after), node);
@@ -164,15 +172,29 @@ const letterBox = async L => {
   sortedInsert(boxIdx, b, objOf);
   return b;
 };
-// Пустая категория и буква — свои клоны. Чужое не трогать: категория не из списка, без Cards или с узлами сверх шаблона остаётся.
-const asTpl = (n, tp, skip) => { const names = tp.children.map(c => c.name); return n.children.every(c => names.includes(c.name) && !skip(c)); };
+// Пустую категорию и букву убирать, только если дерево — точная копия шаблона (типы, имена, тексты); иначе оставить и назвать в warn.
+const sig = (n, tpl, skip, root = true) => JSON.stringify([n.type, root ? '' : n.name, n.type === 'TEXT' ? (tpl && n.id === tpl.text.id ? tpl.value : n.characters) : '',
+  'children' in n ? n.children.filter(c => !skip(c)).map(c => sig(c, tpl, skip, false)) : []]);
+const isRow = c => /^Row · /.test(c.name);
 const dropEmpty = () => {
-  for (const c of boxCats.children.filter(n => n.type === T.cat.type && /^Category · /.test(n.name) && S_CATS.includes(objOf(n)))) {
+  const tCards = cardsOf(T.cat);
+  for (const c of boxCats.children.filter(n => /^Category · /.test(n.name) && S_CATS.includes(objOf(n)))) {
     const cs = cardsOf(c);
-    if (cs && !cs.children.length && asTpl(c, T.cat, () => false)) c.remove();
+    if (!cs || cs.children.length) continue;
+    if (sig(c, null, () => false) === sig(T.cat, { text: txt(T.cat, 'Title'), value: objOf(c) }, n => n.parent.id === tCards.id)) c.remove();
+    else out.warn.push(`${c.name}: пустая, но не как шаблон — оставлена, решить руками`);
   }
-  for (const b of boxIdx.children.filter(n => n.type === T.letter.type && /^Letter · (#|\p{L})$/u.test(n.name)))
-    if (asTpl(b, T.letter, c => /^Row · /.test(c.name))) b.remove();
+  for (const b of boxIdx.children.filter(n => /^Letter · (#|\p{L})$/u.test(n.name) && 'children' in n && !n.children.some(isRow))) {
+    if (sig(b, null, () => false) === sig(T.letter, { text: txt(T.letter, 'Letter'), value: objOf(b) }, isRow)) b.remove();
+    else out.warn.push(`${b.name}: пустая, но не как шаблон — оставлена, решить руками`);
+  }
+};
+// Сбой: стоявшее раньше — на прежнее место, затем убрать созданное; рамку с чужим узлом внутри не трогать.
+const rollback = () => {
+  for (const { node, parent, index } of [...moved].reverse())
+    if (!node.removed && !parent.removed) parent.insertChild(Math.min(index, parent.children.filter(c => c.id !== node.id).length), node);
+  const inside = (n, root) => { for (let a = n; a; a = a.parent) if (a.id === root.id) return true; return false; };
+  for (const n of [...made].reverse()) if (!n.removed && !moved.some(m => !m.node.removed && inside(m.node, n))) n.remove();
 };
 
 // Карточка и строка одного компонента: создать или обновить, поставить по алфавиту.
@@ -221,18 +243,19 @@ if (CONFIG.MODE === 'add') {
   const e = await SC_pick(pg);
   if (!e.status) throw new Error(`страница «${pg.name}» на витрину не идёт: ${e.bad || 'не сборка, не readyfordev и не опубликованный компонент'} (§6.10)`);
   const r = await place(pg, e, CONFIG.CATEGORY);
-  dropEmpty(); layout();
   out.done.push({ page: pg.name, pageId: pg.id, result: r, category: CONFIG.CATEGORY, status: e.status });
 }
 
 // ══ sync — значки, имена, превью и порядок всех; missing — без карточки ═════
 if (CONFIG.MODE === 'sync') {
-  const seen = new Set(), bad = new Map();
+  const seen = new Set(), bad = new Map(), same = new Map();
   for (const pg of figma.root.children) {
     const e = await SC_pick(pg);
     if (e.bad) { out.bad.push({ page: pg.name, pageId: pg.id, why: e.bad }); bad.set(pg.id, e.bad); }
     if (!e.status) continue;
     seen.add(pg.id);
+    const sk = e.object.replace(/\s/g, '').toLowerCase();
+    same.set(sk, [...(same.get(sk) || []), pg]);
     const r = await place(pg, e, null);
     if (r === 'missing') out.missing.push({ page: pg.name, pageId: pg.id, published: !!e.needMain, row: rows().some(n => linkOf(n) === pg.id) });
     else out.done.push({ page: pg.name, pageId: pg.id, result: r, status: e.status });
@@ -245,10 +268,13 @@ if (CONFIG.MODE === 'sync') {
       out.orphans.push({ node: n.id, name: n.name, target: id, why: !id ? 'нет ссылки' : !tg ? 'страница удалена' : `«${tg.name}» не для витрины` });
     }
   }
-  dropEmpty(); layout();
+  for (const a of same.values()) if (a.length > 1) out.dups.push({ page: a.map(p => p.name).join(' | '), what: 'страниц одного компонента', nodes: a.map(p => p.id) });
 }
 } catch (err) {
-  for (const n of made.reverse()) if (!n.removed) n.remove();
+  rollback();
   throw err;
 }
+// Всё на местах: уборка и подгонка секций откат уже не запускают
+dropEmpty();
+try { layout(); } catch (err) { out.warn.push(`секции не подогнаны (§6.3): ${err.message}`); }
 return ret(out);
