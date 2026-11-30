@@ -10,7 +10,9 @@
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
-  "relatedTokenChanges": [],
+  "relatedTokenChanges": [
+    "token-rider-background-accent-description"
+  ],
   "task": "designer-44",
   "taskKey": "AID-116",
   "issue": 654,
@@ -118,12 +120,26 @@
       "by": "PD",
       "about": "Контраст ночью: Background/Accent к Background/Secondary 2,96 < 3:1 (к Primary 3,38) — без отбивки, принятым отклонением",
       "quote": "а) Оставить, отклонение"
+    },
+    {
+      "date": "2026-11-27",
+      "by": "PD",
+      "about": "Точка без числа — отдельный компонент BadgeDot, задача AID-117 (через Штаб; блок 8, вопрос 11)",
+      "quote": "кружок тоже нужен"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "PD",
+      "about": "Описание Background/Accent — расширить, одна правка с BadgeDot, AID-120 (блок 8, вопрос 9)",
+      "quote": "8 Расширить описание"
     }
   ],
   "openQuestions": [
-    "Стык с MenuRow AID-118: экземпляр перед шевроном или слот trailing — решает аудит MenuRow (блок 8, вопрос 10, узел 2717:672)"
+    "Стык с MenuRow AID-118: экземпляр перед шевроном или слот trailing — решает аудит MenuRow (блок 8, вопрос 10, узел 2717:672)",
+    "Значение 0 и пустое значение не заданы (component-standards §10) — вопрос продукту"
   ],
   "status": "pending",
   "created": "2026-11-27",
-  "author": "sergej"
+  "author": "sergej",
+  "updated": "2026-11-30"
 }
