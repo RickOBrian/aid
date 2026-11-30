@@ -1,0 +1,28 @@
+{
+  "id": "component-deviation-route-point-row-marker-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "route-point-row",
+  "product": "rider",
+  "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (UI components & graphics, WCAG 1.4.11)",
+  "actual": "Route Point Row, маркеры Start / Stop / Finish — Icon/Tertiary (мастер 2520:4951): день 2,49:1, Pressed 2,46:1; ночь 3,52:1, Pressed 3,38:1. До этого — Icon/Secondary (4,06 / 5,06).",
+  "reason": "Комментарий дизайнера в Figma 2026-11-30 (id 2028117301) «Icon/Tertiary» у маркера в блоке 1; слово пользователя в чате Designer 2026-11-30 «Внеси два коммента Вали в секции». Применено ко всем трём маркерам для единства — моё.",
+  "recommendation": "Standards 2026-11-26 рекомендовал Icon/Secondary (норма 3:1 есть). Решить до публикации: вернуть Icon/Secondary или принять исключение — слово PD (decision:pd, «Только PD» п.4).",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/rider/pending/component-route-point-row.json",
+  "decidedBy": "не решено: Standards и PD не отвечали; комментарий дизайнера и слово пользователя 2026-11-30",
+  "task": "designer-34",
+  "taskKey": "AID-95",
+  "issue": 598,
+  "pr": 611,
+  "figma": {
+    "fileKey": "79UryRdexwKAv8vDIV5v4v",
+    "auditPrototypes": {
+      ".Route Point Row · audit": "2341:95"
+    }
+  },
+  "created": "2026-11-30",
+  "author": "sergej",
+  "updated": "2026-11-30"
+}
