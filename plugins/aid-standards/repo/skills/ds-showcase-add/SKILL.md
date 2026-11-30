@@ -26,8 +26,8 @@ description: >
 `products/persefona/rules/persefona-figma-pages.md` §6.10 (ответы PD
 дословно — там). Куратор — PD; приёмка — Standards · Persefona.
 
-Применяют исполнитель сборки компонента (Designer · 💠 <Продукт> ·
-<Компонент>) и Designer · Persefona (догон). Пока — только Rider
+Применяют исполнитель сборки компонента (чат «💠 <Продукт> ·
+<Компонент> · AID-<n>») и Designer · Persefona (догон). Пока — только Rider
 Components (`79UryRdexwKAv8vDIV5v4v`): Driver и Persefona — после
 проверки на Rider, отдельным решением PD.
 
