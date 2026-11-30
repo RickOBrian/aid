@@ -43,8 +43,9 @@ const page = await figma.getNodeByIdAsync(CONFIG.PAGE_ID);
 if (!page || page.type !== 'PAGE') return { error: 'pageNotFound', id: CONFIG.PAGE_ID };
 await figma.setCurrentPageAsync(page);
 
-// хвост после вида («· construction 💬») — находка D1, но режим и имя компонента он не меняет
-const bareName = page.name.replace(/( · (?:audit|construction|readyfordev))\s.*$/, '$1');
+// 💬 — метка людей, не часть имени: при проверке имён её не видно (persefona-figma-pages §4.1, §5)
+function cleanName(name) { return name.replace(/💬/g, '').replace(/\s+/g, ' ').trim(); }
+const bareName = cleanName(page.name);
 let mode = CONFIG.MODE;
 if (mode === 'auto' || mode.startsWith('__')) mode = / · (construction|readyfordev)$/.test(bareName) ? 'construction' : 'audit';
 // readyfordev: проверки сборки; аудит ушёл в Archive ещё на этапе сборки (PD 2026-11-26)
@@ -53,7 +54,7 @@ out.meta = { page: page.name, pageId: page.id, mode, file: CONFIG.FILE_KEY };
 
 // ── D1 имя пейджа ─────────────────────────────────────────────────────
 {
-  const m = page.name.match(/^(\S+) (.+) · (audit|construction|readyfordev)$/);
+  const m = bareName.match(/^(\S+) (.+) · (audit|construction|readyfordev)$/);
   if (!m) add('D1', 'пейдж', page, 'имя пейджа не по форме «<значок> <Компонент> · audit|construction»', '§3.1 п.1, §3.8 п.1; persefona-figma-pages §4.1');
   else {
     if (CYR.test(m[2])) add('D1', 'пейдж', page, 'кириллица в имени компонента пейджа', 'латиница (#452, persefona-figma-pages §4.1)');
@@ -72,7 +73,7 @@ if (CONFIG.AUDIT_SECTION && !AUDIT_SECTION) add('D2', 'пейдж', page, `AUDIT
 const DATED = / · audit · \d{4}-\d{2}-\d{2}$/;
 // секция аудита именно этого компонента: «<Компонент> · audit[ · дата]»
 function isOwnAuditName(name) { return name === `${comp} · audit` || (DATED.test(name) && name.replace(DATED, '') === comp); }
-const arch = figma.root.children.find(p => p.name === 'Archive'); // имя ровно такое (persefona-figma-pages §4.3)
+const arch = figma.root.children.find(p => cleanName(p.name) === 'Archive'); // имя ровно такое (persefona-figma-pages §4.3)
 if (mode === 'construction') {
   // PD 2026-11-26 (#649): с созданием пейджа сборки аудит — сразу в Archive, на пейдже сборки его нет
   if (auditSections.length) add('D2', 'пейдж', auditSections[0], `секция аудита на пейдже ${rfd ? 'readyfordev' : 'сборки'}`, 'аудит — в Archive секцией «<Компонент> · audit · ГГГГ-ММ-ДД», id те же (§3.1 п.6, PD 2026-11-26)');
@@ -100,7 +101,7 @@ if (mode === 'construction') {
       if (!m.name.startsWith('.')) add('D2', 'аудит в Archive', m, `мастер «${m.name}» в секции аудита «${sec.name}» без точки — опубликуется`, 'мастера аудита — с точкой в начале (§3.1 п.6)', AUDIT_SECTION && sec.id !== AUDIT_SECTION ? 'warn' : 'error');
     }
   }
-  const sameAudit = figma.root.children.find(p => p.id !== page.id && / · audit$/.test(p.name) && p.name.replace(/^\S+ /, '').replace(/ · audit$/, '') === comp);
+  const sameAudit = figma.root.children.find(p => p.id !== page.id && / · audit$/.test(cleanName(p.name)) && cleanName(p.name).replace(/^\S+ /, '').replace(/ · audit$/, '') === comp);
   if (sameAudit) add('D2', 'пейдж', sameAudit, 'отдельный пейдж аудита остался рядом с пейджем сборки', 'аудит — в Archive, пустой пейдж · audit удалить после сверки (§3.1 п.6)');
 }
 function topOf(n) { let p = n; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p; }
@@ -342,7 +343,7 @@ for (const t of texts) {
     if (!target) add('D16', blockOf(t), t, `якорь «${sg.characters.slice(0, 30)}» на несуществующий узел ${h.value}`, 'якорь — на слайд этого пейджа (§3.1 блок 8)');
     else if (pg && pg.id !== page.id) {
       // норма — только своя секция аудита в Archive (§3.1 п.6, §3.8 п.3)
-      const ownAudit = mode === 'construction' && pg.name === 'Archive' && target.type === 'SECTION' &&
+      const ownAudit = mode === 'construction' && cleanName(pg.name) === 'Archive' && target.type === 'SECTION' &&
         isOwnAuditName(target.name) && (!AUDIT_SECTION || target.id === AUDIT_SECTION);
       if (ownAudit) continue;
       const strictLink = / · audit/.test(target.name) || /› 8\. /.test(blockOf(t));
