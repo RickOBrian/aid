@@ -1,7 +1,9 @@
-// ds-showcase-add 0.1.0 · skills/ds-showcase-add/showcase.js — меняет страницу Showcase.
+// ds-showcase-add 0.1.1 · skills/ds-showcase-add/showcase.js — меняет страницу Showcase.
 // Вставлять ПОСЛЕ skills/figma-prelude/prelude.js (нужны byId, toPage, setText, ret).
 // Перед вызовом заменить CONFIG. Правило — persefona-figma-pages §6.10, справка — SKILL.md.
 // Вывод — JSON { mode, done[], warn[], missing[], orphans[] }.
+
+throw new Error('ds-showcase-add: стоп до проверки (Штаб 30.11)');
 
 const CONFIG = {
   MODE: '__MODE__',          // 'add' — карточка и строка одного компонента; 'sync' — значки и имена всех, отчёт
