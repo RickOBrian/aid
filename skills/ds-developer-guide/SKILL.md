@@ -1,5 +1,6 @@
 ---
 name: ds-developer-guide
+disable-model-invocation: true
 metadata:
   version: "1.1.0"
 description: Build the complete Developer Guide page for a component in the Souz Design System Figma file (sections "Общее", "💻 Для разработчиков", "Layout"). Use whenever the user asks to generate, update, or fix a developer guide / DS guide page for a Figma component, component set, or preset. Covers template import, section layout, annotation drawing (anatomy/radius/sizes), text styles, dark mode, and mockups.
