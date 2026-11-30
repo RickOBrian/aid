@@ -13,8 +13,8 @@
   "proposedSemVerImpact": "minor",
   "questionnaire": {
     "artifact": "Rider Colors/Semantic (color-sem)",
-    "semverType": "minor — предложение исполнителя, отдельным словом PD не подтверждено; итог на release-gate",
-    "proposedVersion": "2.2.0 → 2.3.0 (в Figma последняя версия 2.2.0, в репо 1.12.0 — догоняет PR #589)",
+    "semverType": "minor — подтверждено PD 2026-11-30",
+    "proposedVersion": "2.2.0 → 2.3.0 — подтверждено PD 2026-11-30 (в репо 1.12.0 — догоняет PR #589)",
     "changelog": true,
     "dependencies": "Core не меняется; зависимых компонентов до сборки MenuRow нет"
   },
@@ -29,6 +29,12 @@
       "date": "2026-11-30",
       "quote": "#0F0F1F 54%",
       "about": "Ночное значение, ответ на анкету: предупреждение о контрасте 1,1:1 на #202024 и варианты (#FFFFFF 26 %, #FFFFFF 38 %, Icon/Tertiary) показаны"
+    },
+    {
+      "by": "PD",
+      "date": "2026-11-30",
+      "quote": "Да, 2.3.0",
+      "about": "Ответ на «Ставить версию 2.3.0 (minor) и принять контраст 1,8:1 днём?»"
     }
   ],
   "proposedChanges": [
@@ -44,5 +50,5 @@
     "tableRow": "1925:220",
     "changelogRow": "1908:296"
   },
-  "publish": "PD 2026-11-30: «опубликовал файл с токенами»; сверено — все 164 переменные color-sem в статусе CURRENT. Номер версии и запись в tokens/ — через release-gate, ждут «да» PD."
+  "publish": "PD 2026-11-30: «опубликовал файл с токенами»; сверено — все 164 переменные color-sem в статусе CURRENT. В чейнжлоге Figma — 2.3.0. Запись в tokens/ — через release-gate после PR #589."
 }
