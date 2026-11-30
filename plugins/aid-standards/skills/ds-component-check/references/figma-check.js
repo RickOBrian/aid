@@ -43,10 +43,12 @@ const page = await figma.getNodeByIdAsync(CONFIG.PAGE_ID);
 if (!page || page.type !== 'PAGE') return { error: 'pageNotFound', id: CONFIG.PAGE_ID };
 await figma.setCurrentPageAsync(page);
 
+// хвост после вида («· construction 💬») — находка D1, но режим и имя компонента он не меняет
+const bareName = page.name.replace(/( · (?:audit|construction|readyfordev))\s.*$/, '$1');
 let mode = CONFIG.MODE;
-if (mode === 'auto' || mode.startsWith('__')) mode = / · (construction|readyfordev)$/.test(page.name) ? 'construction' : 'audit';
+if (mode === 'auto' || mode.startsWith('__')) mode = / · (construction|readyfordev)$/.test(bareName) ? 'construction' : 'audit';
 // readyfordev: проверки сборки; аудит ушёл в Archive ещё на этапе сборки (PD 2026-11-26)
-const rfd = / · readyfordev$/.test(page.name);
+const rfd = / · readyfordev$/.test(bareName);
 out.meta = { page: page.name, pageId: page.id, mode, file: CONFIG.FILE_KEY };
 
 // ── D1 имя пейджа ─────────────────────────────────────────────────────
@@ -64,8 +66,9 @@ out.meta = { page: page.name, pageId: page.id, mode, file: CONFIG.FILE_KEY };
 const top = page.children;
 out.inventory.top = top.slice(0, 40).map(n => ({ id: n.id, type: n.type, name: n.name.slice(0, 60), children: 'children' in n ? n.children.length : 0 }));
 const auditSections = top.filter(n => / · audit( · \d{4}-\d{2}-\d{2})?$/.test(n.name));
-const comp = page.name.replace(/^\S+ /, '').replace(/ · (audit|construction|readyfordev)$/, '');
+const comp = bareName.replace(/^\S+ /, '').replace(/ · (audit|construction|readyfordev)$/, '');
 const AUDIT_SECTION = /^\d+:\d+$/.test(CONFIG.AUDIT_SECTION) ? CONFIG.AUDIT_SECTION : null;
+if (CONFIG.AUDIT_SECTION && !AUDIT_SECTION) add('D2', 'пейдж', page, `AUDIT_SECTION «${CONFIG.AUDIT_SECTION}» — не id узла, проверка по нему не выполнена`, 'id вида 123:456 из pending figma.auditSection', 'warn');
 const DATED = / · audit · \d{4}-\d{2}-\d{2}$/;
 // секция аудита именно этого компонента: «<Компонент> · audit[ · дата]»
 function isOwnAuditName(name) { return name === `${comp} · audit` || (DATED.test(name) && name.replace(DATED, '') === comp); }
@@ -79,15 +82,17 @@ if (mode === 'construction') {
     const own = arch.findAllWithCriteria({ types: ['SECTION'] }).filter(n => isOwnAuditName(n.name));
     out.inventory.archiveAudit = own.slice(0, 10).map(n => ({ id: n.id, name: n.name }));
     if (AUDIT_SECTION) {
-      const cur = own.find(n => n.id === AUDIT_SECTION);
+      // по id, а не по имени: у своей секции имя может быть не по форме
+      const cur = arch.findAllWithCriteria({ types: ['SECTION'] }).find(n => n.id === AUDIT_SECTION);
+      if (cur && !isOwnAuditName(cur.name)) { own.push(cur); add('D2', 'пейдж', cur, `имя секции аудита «${cur.name.slice(0, 50)}» не по форме`, '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', 'warn'); }
       if (!cur) add('D2', 'пейдж', arch, `в Archive нет секции аудита ${AUDIT_SECTION} из pending («${comp} · audit · ГГГГ-ММ-ДД»); найдено: ${own.map(n => n.id).join(', ') || 'ничего'}`, 'аудит этой задачи при сборке — в Archive, id тот же (§3.1 п.6, PD 2026-11-26)');
     } else if (!own.length && !auditSections.length) add('D2', 'пейдж', arch, `нет секции «${comp} · audit · ГГГГ-ММ-ДД» в Archive`, 'аудит при сборке — в Archive (§3.1 п.6, PD 2026-11-26)', 'warn');
     else if (own.length) add('D2', 'пейдж', own[0], 'AUDIT_SECTION не задан: секция найдена только по имени, старый аудит от нового не отличить', 'задать id из pending figma.auditSection', 'warn');
-    for (const n of own) if (!DATED.test(n.name)) add('D2', 'пейдж', n, 'секция аудита в Archive без даты переноса', '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', 'warn');
+    for (const n of own) if (isOwnAuditName(n.name) && !DATED.test(n.name)) add('D2', 'пейдж', n, 'секция аудита в Archive без даты переноса', '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', 'warn');
     // мастера внутри перенесённого аудита: без точки — опубликуются вместе с библиотекой
     for (const sec of own) for (const m of sec.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })) {
       if (m.type === 'COMPONENT' && m.parent && m.parent.type === 'COMPONENT_SET') continue;
-      if (!m.name.startsWith('.')) add('D2', 'аудит в Archive', m, `мастер «${m.name}» в секции аудита «${sec.name}» без точки — опубликуется`, 'мастера аудита — с точкой в начале (§3.1 п.6)');
+      if (!m.name.startsWith('.')) add('D2', 'аудит в Archive', m, `мастер «${m.name}» в секции аудита «${sec.name}» без точки — опубликуется`, 'мастера аудита — с точкой в начале (§3.1 п.6)', AUDIT_SECTION && sec.id !== AUDIT_SECTION ? 'warn' : 'error');
     }
   }
   const sameAudit = figma.root.children.find(p => p.id !== page.id && / · audit$/.test(p.name) && p.name.replace(/^\S+ /, '').replace(/ · audit$/, '') === comp);
