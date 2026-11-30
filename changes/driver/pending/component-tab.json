@@ -91,7 +91,7 @@
     "statesSpec": {
       "source": "RickOBrian/aid#504 issuecomment-7267576015 (Standards, 2026-11-30): Pressed возвращён решением arturuxui 30.11; component-states-guide §2.1",
       "Pressed": {
-        "layer": "State над заливкой чипа, под подписью",
+        "layer": "State над экземпляром, поверх заливки чипа (states-guide §2.1); заливка — токен подписи варианта, 100 %, прозрачность слоя 12 %",
         "color": {
           "Selected=False": "Texts/Primary",
           "Selected=True": "Texts/Primary Inverted"
