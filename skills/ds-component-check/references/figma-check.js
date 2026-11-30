@@ -84,7 +84,12 @@ if (mode === 'construction') {
     if (AUDIT_SECTION) {
       // по id, а не по имени: у своей секции имя может быть не по форме
       const cur = arch.findAllWithCriteria({ types: ['SECTION'] }).find(n => n.id === AUDIT_SECTION);
-      if (cur && !isOwnAuditName(cur.name)) { own.push(cur); add('D2', 'пейдж', cur, `имя секции аудита «${cur.name.slice(0, 50)}» не по форме`, '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', 'warn'); }
+      if (cur && !isOwnAuditName(cur.name)) {
+        // имя аудита другого компонента — чужой id в pending; прочее — своя секция с именем не по форме
+        const foreign = / · audit( · \d{4}-\d{2}-\d{2})?$/.test(cur.name);
+        if (!foreign) own.push(cur);
+        add('D2', 'пейдж', cur, foreign ? `AUDIT_SECTION указывает на чужой аудит «${cur.name.slice(0, 50)}»` : `имя секции аудита «${cur.name.slice(0, 50)}» не по форме`, '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', foreign ? 'error' : 'warn');
+      }
       if (!cur) add('D2', 'пейдж', arch, `в Archive нет секции аудита ${AUDIT_SECTION} из pending («${comp} · audit · ГГГГ-ММ-ДД»); найдено: ${own.map(n => n.id).join(', ') || 'ничего'}`, 'аудит этой задачи при сборке — в Archive, id тот же (§3.1 п.6, PD 2026-11-26)');
     } else if (!own.length && !auditSections.length) add('D2', 'пейдж', arch, `нет секции «${comp} · audit · ГГГГ-ММ-ДД» в Archive`, 'аудит при сборке — в Archive (§3.1 п.6, PD 2026-11-26)', 'warn');
     else if (own.length) add('D2', 'пейдж', own[0], 'AUDIT_SECTION не задан: секция найдена только по имени, старый аудит от нового не отличить', 'задать id из pending figma.auditSection', 'warn');
