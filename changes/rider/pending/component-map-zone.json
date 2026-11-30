@@ -9,7 +9,7 @@
   "task": "designer-36",
   "taskKey": "AID-102",
   "issue": 618,
-  "changeSummary": "Map Zone Rider — создание (designer-36, AID-102, issue #618), флоу figma-library-workflow §3.1. Вход — набор Area 4365:206476 в New Rider Drafts (пейдж «✅ Order Flow»): зона сдвига точки подачи на карте, Size Small/Large/Extra Large × State Idle/Error. Решения PD 25.11 «1а 2а 3а 4б 5 покажи оба варианта»: объект карты — рисует SDK карты, в Figma эталон вида; без свойства Size (радиус задаёт карта); Default на Background/Zone Unavailable + Stroke/Zone Availability; Error — градиент и свечение на новых токенах (пробел, заявка Designer · Components), до токенов — Background/Zone Forbidden + Stroke/Zone Forbidden; две версии — плоская и с шумом («в коде нет»). State = Default / Error. Аудит — пейдж «👀 Map Zone · audit» 2453:12860, блоки 0–8; ждёт приёмки Standards. Открыто: выбор фона Available/Unavailable, когда показывается Error (в PRD нет), стык с MapPin (красный пин вне зоны), толщина обводки 3 литералом до нормы.",
+  "changeSummary": "Map Zone Rider — создание (designer-36, AID-102, issue #618), флоу figma-library-workflow §3.1. Вход — набор Area 4365:206476 в New Rider Drafts (пейдж «✅ Order Flow»): зона сдвига точки подачи на карте, Size Small/Large/Extra Large × State Idle/Error. Решения PD 25.11 «1а 2а 3а 4б 5 покажи оба варианта»: объект карты — рисует SDK карты, в Figma эталон вида; без свойства Size (радиус задаёт карта); Default на Background/Zone Unavailable + Stroke/Zone Availability; Error — градиент и свечение на новых токенах (заведены в Rider Tokens 2026-11-26, pending token-rider-gradients-zone-forbidden; подключаются после публикации Rider Tokens), до публикации — Background/Zone Forbidden + Stroke/Zone Forbidden; две версии на аудите — плоская и с шумом («в коде нет»), в сборку — с шумом (2026-11-27). State = Default / Error. Аудит — пейдж «👀 Map Zone · audit» 2453:12860, блоки 0–8; принят Standards 2026-11-26. Открыто: когда показывается Error (в PRD нет), стык с MapPin (красный пин вне зоны), толщина обводки 3 литералом до нормы.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -31,7 +31,9 @@
       "node": "4365:206476"
     }
   },
-  "relatedTokenChanges": [],
+  "relatedTokenChanges": [
+    "token-rider-gradients-zone-forbidden"
+  ],
   "reviewRoute": null,
   "sourcePath": null,
   "status": "pending",
