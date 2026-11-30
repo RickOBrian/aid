@@ -6,14 +6,14 @@
   "artifact": "Switch",
   "componentId": "switch",
   "product": "driver",
-  "changeSummary": "Switch Driver — развитие (designer-16, issue #482, AID-LU-22), флоу figma-library-workflow 0.8.0 §3.1. Мастер `switch` 89:3083 (Controls): 6 вариантов, оси Checked / Active / Loading; Web — Switch.tsx (checked, isDisabled, isLoading). Токены совпадают с каноном Driver (Controls · Checked / Unchecked / Accent, radius-20), новых не нужно. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6а 7а»: в Loading цвет трека — по Checked (сейчас перепутан); ось Active убирается, недоступность — значение Disabled оси State (решение arturuxui 30.10 через Designer · Rework: одинаково для всех компонентов, без отдельной оси и BOOLEAN; заменяет ответы 2а и 3а); состояния Focused и Hovered в Figma не делаются — фокус и hover остаются только в коде Web; прозрачность недоступного 40%, как в Web и accessibility.md (вместо 50%); компонент 40×24, зона касания 44×44 — в спеке и коде, не в макете; источник Figma в switch.meta.json — AID Driver Components 89:3083 вместо Wilhelm Library 9872:15; имена слоёв track / thumb / loader во всех вариантах. Сборка также: auto layout вместо абсолютных позиций, трек одним типом слоя с радиусом на radius-20, имя сета Switch (находка audit-2026-09-21-switch-standalone-name), описание и ссылки на документацию. Аудит — пейдж «👀 Switch · audit» 425:102, блоки 0–8, день и ночь на 360; мастер не правился. Текущей версии нет (components/switch-changelog.json, currentVersion null; Web 1.0.0 — component-switch-initial, не выпущен). Выпущенной версии нет, поэтому по component-gate §release и release-gate (First approved release) импакт — initial, а не major: переименование оси Active ломает экземпляры Figma, но major применяется только после первого релиза. На границе релиза объединяется с component-switch-initial в одну запись 1.0.0; версию ставит человек через release-gate. Виды значений (token-integrity, «Вид значения»): прозрачность недоступного 40% и зона касания 44×44 — platform-convention, токен не нужен; 40×24 — raw-value, фиксируется в анатомии; цвета, отступы и радиус — semantic-token. Token lookup 30.10: все токены есть в 🚕 AID Driver Tokens & Styles, включая space-2 (коллекция space), пробелов нет. Сборка 30.10: страница «🚧 Switch · construction» 570:102, рабочий набор .Switch 570:124 (Checked × State = 6 вариантов, токены Controls/*, radius-20, space-4, space-2); мастер 89:3083 не тронут, перенос в мастер — после согласования.",
+  "changeSummary": "Switch Driver — развитие (designer-16, issue #482, AID-LU-22), флоу figma-library-workflow 0.8.0 §3.1. Мастер `switch` 89:3083 (Controls): 6 вариантов, оси Checked / Active / Loading; Web — Switch.tsx (checked, isDisabled, isLoading). Токены совпадают с каноном Driver (Controls · Checked / Unchecked / Accent, radius-20), новых не нужно. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6а 7а»: в Loading цвет трека — по Checked (сейчас перепутан); ось Active убирается, недоступность — значение Disabled оси State (решение arturuxui 30.10 через Designer · Rework: одинаково для всех компонентов, без отдельной оси и BOOLEAN; заменяет ответы 2а и 3а); состояния Focused и Hovered в Figma не делаются — фокус и hover остаются только в коде Web; прозрачность недоступного 40%, как в Web и accessibility.md (вместо 50%); компонент 40×24, зона касания 44×44 — в спеке и коде, не в макете; источник Figma в switch.meta.json — AID Driver Components 89:3083 вместо Wilhelm Library 9872:15; имена слоёв track / thumb / loader во всех вариантах. Сборка также: auto layout вместо абсолютных позиций, трек одним типом слоя с радиусом на radius-20, имя сета Switch (находка audit-2026-09-21-switch-standalone-name), описание и ссылки на документацию. Аудит — пейдж «👀 Switch · audit» 425:102, блоки 0–8, день и ночь на 360; мастер не правился. Текущей версии нет (components/switch-changelog.json, currentVersion null; Web 1.0.0 — component-switch-initial, не выпущен). Выпущенной версии нет, поэтому по component-gate §release и release-gate (First approved release) импакт — initial, а не major: переименование оси Active ломает экземпляры Figma, но major применяется только после первого релиза. На границе релиза объединяется с component-switch-initial в одну запись 1.0.0; версию ставит человек через release-gate. Виды значений (token-integrity, «Вид значения»): прозрачность недоступного 40% и зона касания 44×44 — platform-convention, токен не нужен; 40×24 — raw-value, фиксируется в анатомии; цвета, отступы и радиус — semantic-token. Token lookup 30.10: все токены есть в 🚕 AID Driver Tokens & Styles, включая space-2 (коллекция space), пробелов нет. Сборка 30.10: страница «🚧 Switch · construction» 570:102, рабочий набор .Switch 570:124 (Checked × State = 6 вариантов, токены Controls/*, radius-20, space-4, space-2); мастер 89:3083 не тронут, перенос в мастер — после согласования. 29.11: аудит перенесён в Archive (секция «Switch · audit · 2026-11-29» 620:1154), пейдж 425:102 удалён (persefona-figma-pages §7.1). 30.11: по решению arturuxui добавлено состояние Pressed (Checked × State = 8 вариантов), страница сборки доводится до гайда по §3.8. 30.11: гайд сборки по §3.8 — секция Switch 570:125 (блоки 0–8, 10, 11), Changelog · Switch 570:134; Pressed — слой State 12 % Controls/Accent (633:4359, 633:4363); пробел контраста Checked=False — tokenGaps.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
-    "description": "Switch: ось State (Default / Loading / Disabled) вместо оси Active; в загрузке трек по включённости; недоступный — 40% прозрачности"
+    "description": "Switch: ось State (Default / Pressed / Loading / Disabled) вместо оси Active; нажатие — слой 12 % поверх трека; в загрузке трек по включённости; недоступный — 40% прозрачности"
   },
   "proposal": {
     "componentName": "Switch",
@@ -33,10 +33,11 @@
       ],
       "State": [
         "Default",
+        "Pressed",
         "Loading",
         "Disabled"
       ],
-      "note": "Disabled — значение оси State, не отдельная ось и не BOOLEAN; Focused и Hovered в Figma не делаются (решение arturuxui 30.10), как у Balance"
+      "note": "Disabled — значение оси State, не отдельная ось и не BOOLEAN; Pressed — слой State 12 % цвета содержимого (Controls/Accent) поверх заливки трека, component-states-guide §2.1 (решение arturuxui 30.11); Focused и Hovered в Figma не делаются (решение arturuxui 30.10)"
     },
     "modes": [
       "day",
@@ -48,18 +49,64 @@
       "size40x24": "raw-value",
       "colors": "semantic-token",
       "spacing": "semantic-token",
-      "radius": "semantic-token"
+      "radius": "semantic-token",
+      "pressedOverlay12": "platform-convention"
     },
     "confidence": "high",
     "namingException": false,
     "architectureException": false,
-    "reviewAt": "release"
+    "reviewAt": "release",
+    "unsupportedStates": [
+      "Focused",
+      "Hovered"
+    ],
+    "statesSpec": {
+      "source": "RickOBrian/aid#484 issuecomment-7267575127 (Standards, 2026-11-30); решение arturuxui 30.11",
+      "Pressed": {
+        "color": "Controls/Accent",
+        "layer": "State поверх track",
+        "opacity": 0.12,
+        "valueKind": "platform-convention",
+        "android": "ripple цвета содержимого",
+        "contrast": {
+          "checkedTrue": {
+            "day": "9.50:1",
+            "night": "11.10:1"
+          },
+          "checkedFalse": {
+            "day": "1.53:1",
+            "night": "1.35:1"
+          }
+        },
+        "contrastNote": "Checked=False ниже 4,5:1 и в Default (1.63 / 1.41) — пробел пары, см. tokenGaps",
+        "maxDurationMs": 200,
+        "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200); motion-токенов в Driver нет"
+      }
+    },
+    "tokenGaps": [
+      {
+        "pair": "Controls/Unchecked (+12 % Controls/Accent) × Controls/Accent (thumb)",
+        "where": "Switch Checked=False, State Default и Pressed",
+        "contrast": {
+          "default": {
+            "day": "1.63:1",
+            "night": "1.41:1"
+          },
+          "pressed": {
+            "day": "1.53:1",
+            "night": "1.35:1"
+          }
+        },
+        "need": "≥ 4,5:1 днём и ночью",
+        "route": "token-change-gate, решение PD; хекс не ставится"
+      }
+    ]
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
     "constructionPage": "570:102",
     "constructionSet": "570:124",
-    "auditPage": "425:102",
+    "auditPage": null,
     "componentPage": "194:3098",
     "components": {
       "switch": "89:3083"
@@ -67,6 +114,22 @@
     "input": {
       "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
       "node": "6173:15163"
+    },
+    "auditArchive": {
+      "page": "619:3734",
+      "section": "620:1154"
+    },
+    "constructionSection": "570:125",
+    "changelogSection": "570:134",
+    "variants": {
+      "True/Default": "570:104",
+      "True/Pressed": "633:4359",
+      "True/Loading": "570:107",
+      "True/Disabled": "570:111",
+      "False/Default": "570:114",
+      "False/Pressed": "633:4363",
+      "False/Loading": "570:117",
+      "False/Disabled": "570:121"
     }
   },
   "relatedTokenChanges": [],
