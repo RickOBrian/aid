@@ -317,9 +317,8 @@
     }
   ],
   "openQuestions": [
-    "Порядок значений State у .ButtonIconFloating «Default, Pressed» — правка вручную, arturuxui (блок 1, 633:4654)",
+    "Порядок значений State у .ButtonIconFloating «Default, Pressed» — правка вручную, arturuxui (блок 1, набор 551:118, плашка 633:4654)",
     "Токены loading-spinner-cycle и destructive-pressed-contrast, контраст destructive Default ниже 4,5:1 — PD (блок 10, 555:1016)",
-    "Spinner Driver — пробел компонента, Loading не нарисован (блок 5, 554:383)",
-    "Реальный экран Driver для блока 8 — дизайнер (635:5508)"
+    "Spinner Driver — пробел компонента, Loading не нарисован (блок 5, 554:383)"
   ]
 }
