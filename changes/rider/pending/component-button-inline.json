@@ -92,7 +92,9 @@
       "quote": "Оставить, отклонение"
     }
   ],
-  "openQuestions": [],
+  "openQuestions": [
+    "PD: принять отклонение по контрасту иконок Icon/Tertiary (день 2,46 / Pressed 2,38, ночь Pressed 2,87 при норме 3:1) — component-deviation-button-inline-icon-contrast. Держит публикацию, не приёмку."
+  ],
   "relatedTokenChanges": [],
   "reviewRoute": null,
   "sourcePath": null,
