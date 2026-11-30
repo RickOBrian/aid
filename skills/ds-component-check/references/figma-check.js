@@ -1,12 +1,13 @@
 // ds-component-check · автопроверка пейджа аудита или сборки — только чтение.
 // Запуск: use_figma, fileKey — файл библиотеки; перед вызовом заменить CONFIG.
 // Скрипт ничего не меняет в файле. Вывод — JSON { meta, findings[], inventory }.
-// Правила — skills/ds-component-check/SKILL.md §3 (коды D1…D14).
+// Правила — skills/ds-component-check/SKILL.md §3 (коды D1…D16).
 
 const CONFIG = {
   FILE_KEY: '__FILE_KEY__',       // для отчёта: figma.root.name в use_figma имени файла не даёт
   PAGE_ID: '__PAGE_ID__',          // id пейджа: 👀 X · audit или 🚧 X · construction
   MODE: '__MODE__',                // 'audit' | 'construction' | 'auto' (по имени пейджа)
+  AUDIT_SECTION: '',               // id секции аудита из pending-JSON (figma.auditSection); пусто — сверка только по имени
   // Тон, у которого хекс допустим (правило sergej 2026-10-30, IconSurface Custom).
   HEX_ALLOWED_VALUES: ['Custom'],
   // Устаревшие имена в действующих текстах. Дополнять по changelog токенов.
@@ -19,6 +20,7 @@ const CONFIG = {
   ],
   // Фразы, которых нет на пейдже аудита и сборки (протокол §3.1 п.1, §3.8 п.3).
   FORBIDDEN_PHRASES: [
+    { re: '^Истори[яи] решений', why: 'решения до аудита в него не входят (§3.1 п.1)', everywhere: true },
     { re: '[Рр]ешени[ея] PD', why: 'история решений не входит в аудит и сборку (§3.1 п.1)' },
     // пометки решений — только в блоке 8; подагент смотрит, в каком блоке строка
     { re: '\\((sergej|PD)[ ,]', why: 'пометка решения вне блока 8? (поздние решения PD)' },
@@ -41,15 +43,18 @@ const page = await figma.getNodeByIdAsync(CONFIG.PAGE_ID);
 if (!page || page.type !== 'PAGE') return { error: 'pageNotFound', id: CONFIG.PAGE_ID };
 await figma.setCurrentPageAsync(page);
 
+// 💬 — метка людей, не часть имени: при проверке имён её не видно (persefona-figma-pages §4.1, §5)
+function cleanName(name) { return name.replace(/💬/g, '').replace(/\s+/g, ' ').trim(); }
+const bareName = cleanName(page.name);
 let mode = CONFIG.MODE;
-if (mode === 'auto' || mode.startsWith('__')) mode = / · (construction|readyfordev)$/.test(page.name) ? 'construction' : 'audit';
+if (mode === 'auto' || mode.startsWith('__')) mode = / · (construction|readyfordev)$/.test(bareName) ? 'construction' : 'audit';
 // readyfordev: проверки сборки; аудит ушёл в Archive ещё на этапе сборки (PD 2026-11-26)
-const rfd = / · readyfordev$/.test(page.name);
+const rfd = / · readyfordev$/.test(bareName);
 out.meta = { page: page.name, pageId: page.id, mode, file: CONFIG.FILE_KEY };
 
 // ── D1 имя пейджа ─────────────────────────────────────────────────────
 {
-  const m = page.name.match(/^(\S+) (.+) · (audit|construction|readyfordev)$/);
+  const m = bareName.match(/^(\S+) (.+) · (audit|construction|readyfordev)$/);
   if (!m) add('D1', 'пейдж', page, 'имя пейджа не по форме «<значок> <Компонент> · audit|construction»', '§3.1 п.1, §3.8 п.1; persefona-figma-pages §4.1');
   else {
     if (CYR.test(m[2])) add('D1', 'пейдж', page, 'кириллица в имени компонента пейджа', 'латиница (#452, persefona-figma-pages §4.1)');
@@ -62,27 +67,48 @@ out.meta = { page: page.name, pageId: page.id, mode, file: CONFIG.FILE_KEY };
 const top = page.children;
 out.inventory.top = top.slice(0, 40).map(n => ({ id: n.id, type: n.type, name: n.name.slice(0, 60), children: 'children' in n ? n.children.length : 0 }));
 const auditSections = top.filter(n => / · audit( · \d{4}-\d{2}-\d{2})?$/.test(n.name));
+const comp = bareName.replace(/^\S+ /, '').replace(/ · (audit|construction|readyfordev)$/, '');
+const AUDIT_SECTION = /^\d+:\d+$/.test(CONFIG.AUDIT_SECTION) ? CONFIG.AUDIT_SECTION : null;
+if (CONFIG.AUDIT_SECTION && !AUDIT_SECTION) add('D2', 'пейдж', page, `AUDIT_SECTION «${CONFIG.AUDIT_SECTION}» — не id узла, проверка по нему не выполнена`, 'id вида 123:456 из pending figma.auditSection', 'warn');
+const DATED = / · audit · \d{4}-\d{2}-\d{2}$/;
+// секция аудита именно этого компонента: «<Компонент> · audit[ · дата]»
+function isOwnAuditName(name) { return name === `${comp} · audit` || (DATED.test(name) && name.replace(DATED, '') === comp); }
+const arch = figma.root.children.find(p => cleanName(p.name) === 'Archive'); // имя ровно такое (persefona-figma-pages §4.3)
 if (mode === 'construction') {
   // PD 2026-11-26 (#649): с созданием пейджа сборки аудит — сразу в Archive, на пейдже сборки его нет
   if (auditSections.length) add('D2', 'пейдж', auditSections[0], `секция аудита на пейдже ${rfd ? 'readyfordev' : 'сборки'}`, 'аудит — в Archive секцией «<Компонент> · audit · ГГГГ-ММ-ДД», id те же (§3.1 п.6, PD 2026-11-26)');
-  const comp = page.name.replace(/^\S+ /, '').replace(/ · (construction|readyfordev)$/, '');
-  const arch = figma.root.children.find(p => /Archive/i.test(p.name));
   if (!arch) add('D2', 'пейдж', page, 'в файле нет пейджа Archive — аудит некуда было перенести', '§3.1 п.6; persefona-figma-pages §7.1, §7.3', 'warn');
   else {
     await arch.loadAsync();
-    const esc = comp.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const inArch = arch.findAll(n => n.type === 'SECTION' && new RegExp('^' + esc + ' · audit( · \\d{4}-\\d{2}-\\d{2})?$').test(n.name));
-    out.inventory.archiveAudit = inArch.slice(0, 5).map(n => ({ id: n.id, name: n.name }));
-    if (!inArch.length && !auditSections.length) add('D2', 'пейдж', arch, `нет секции «${comp} · audit · ГГГГ-ММ-ДД» в Archive`, 'аудит при сборке — в Archive (§3.1 п.6, PD 2026-11-26)', 'warn');
-    else if (inArch.length && !inArch.some(n => / · \d{4}-\d{2}-\d{2}$/.test(n.name))) add('D2', 'пейдж', inArch[0], 'секция аудита в Archive без даты переноса', '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', 'warn');
+    const own = arch.findAllWithCriteria({ types: ['SECTION'] }).filter(n => isOwnAuditName(n.name));
+    out.inventory.archiveAudit = own.slice(0, 10).map(n => ({ id: n.id, name: n.name }));
+    if (AUDIT_SECTION) {
+      // по id, а не по имени: у своей секции имя может быть не по форме
+      const cur = arch.findAllWithCriteria({ types: ['SECTION'] }).find(n => n.id === AUDIT_SECTION);
+      if (cur && !isOwnAuditName(cur.name)) {
+        // имя аудита другого компонента — чужой id в pending; прочее — своя секция с именем не по форме
+        const foreign = / · audit( · \d{4}-\d{2}-\d{2})?$/.test(cur.name);
+        if (!foreign) own.push(cur);
+        add('D2', 'пейдж', cur, foreign ? `AUDIT_SECTION указывает на аудит с другим именем (чужой или компонент переименован) «${cur.name.slice(0, 50)}»` : `имя секции аудита «${cur.name.slice(0, 50)}» не по форме`, '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', foreign ? 'error' : 'warn');
+      }
+      if (!cur) add('D2', 'пейдж', arch, `в Archive нет секции аудита ${AUDIT_SECTION} из pending («${comp} · audit · ГГГГ-ММ-ДД»); найдено: ${own.map(n => n.id).join(', ') || 'ничего'}`, 'аудит этой задачи при сборке — в Archive, id тот же (§3.1 п.6, PD 2026-11-26)');
+    } else if (!own.length && !auditSections.length) add('D2', 'пейдж', arch, `нет секции «${comp} · audit · ГГГГ-ММ-ДД» в Archive`, 'аудит при сборке — в Archive (§3.1 п.6, PD 2026-11-26)', 'warn');
+    else if (own.length) add('D2', 'пейдж', own[0], 'AUDIT_SECTION не задан: секция найдена только по имени, старый аудит от нового не отличить', 'задать id из pending figma.auditSection', 'warn');
+    for (const n of own) if (isOwnAuditName(n.name) && !DATED.test(n.name)) add('D2', 'пейдж', n, 'секция аудита в Archive без даты переноса', '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', 'warn');
+    // мастера внутри перенесённого аудита: без точки — опубликуются вместе с библиотекой
+    for (const sec of own) for (const m of sec.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })) {
+      if (m.type === 'COMPONENT' && m.parent && m.parent.type === 'COMPONENT_SET') continue;
+      if (!m.name.startsWith('.')) add('D2', 'аудит в Archive', m, `мастер «${m.name}» в секции аудита «${sec.name}» без точки — опубликуется`, 'мастера аудита — с точкой в начале (§3.1 п.6)', AUDIT_SECTION && sec.id !== AUDIT_SECTION ? 'warn' : 'error');
+    }
   }
-  const sameAudit = figma.root.children.find(p => p.id !== page.id && / · audit$/.test(p.name) &&
-    p.name.replace(/^\S+ /, '').replace(/ · audit$/, '') === page.name.replace(/^\S+ /, '').replace(/ · construction$/, ''));
+  const sameAudit = figma.root.children.find(p => p.id !== page.id && / · audit$/.test(cleanName(p.name)) && cleanName(p.name).replace(/^\S+ /, '').replace(/ · audit$/, '') === comp);
   if (sameAudit) add('D2', 'пейдж', sameAudit, 'отдельный пейдж аудита остался рядом с пейджем сборки', 'аудит — в Archive, пустой пейдж · audit удалить после сверки (§3.1 п.6)');
 }
 function topOf(n) { let p = n; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p; }
 // ближайший блок по имени фрейма «4. Сборка», иначе секция
 function blockOf(n) { let p = n.parent; while (p && p.type !== 'PAGE') { if (/^\d{1,2}\. /.test(p.name)) return (topOf(p).name.slice(0, 24) + ' › ' + p.name).slice(0, 50); p = p.parent; } return topOf(n).name.slice(0, 30); }
+// блок — самый внешний нумерованный предок: «3. Пункт» в блоке 8 — блок 8, «8. Пункт» в блоке 5 — блок 5
+function inBlock8(n) { let outer = ''; for (let p = n.parent; p && p.type !== 'PAGE'; p = p.parent) if (/^\d{1,2}\. /.test(p.name)) outer = p.name; return /^8\. /.test(outer); }
 function inAudit(n) { return auditSections.includes(topOf(n)); }
 
 const masters = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
@@ -252,7 +278,7 @@ for (const t of texts) {
   if (!t.visible) continue;
   const s = t.characters;
   for (const d of CONFIG.DEPRECATED) if (new RegExp(d.re).test(s)) add('D11', blockOf(t), t, `«${s.slice(0, 70)}»: ${d.why}`, 'действующее имя токена');
-  for (const d of CONFIG.FORBIDDEN_PHRASES) if (new RegExp(d.re).test(s) && !/› 8\. /.test(blockOf(t))) add('D12', blockOf(t), t, `«${s.slice(0, 70)}»: ${d.why}`, 'только факт', 'warn');
+  for (const d of CONFIG.FORBIDDEN_PHRASES) if (new RegExp(d.re).test(s) && (d.everywhere || !inBlock8(t))) add('D12', blockOf(t), t, `«${s.slice(0, 70)}»: ${d.why}`, 'только факт', 'warn');
   if (ENT.test(s)) add('D11', blockOf(t), t, `HTML-сущность в тексте «${s.slice(0, 50)}»`, 'символы как есть');
 }
 
@@ -286,8 +312,13 @@ out.inventory.exampleTexts = [...exampleTexts.entries()].sort((a, b) => b[1] - a
   const scope = mode === 'audit' ? top : top.filter(n => !auditSections.includes(n));
   const nums = [];
   // блок — фрейм «N. Имя» с HeaderSection внутри (Kit §6.6); пронумерованные пункты внутри блоков не считаются
-  const isBlock = f => (f.type === 'FRAME' || f.type === 'SECTION') && /^\d{1,2}\. /.test(f.name) &&
-    f.children.some(c => c.type === 'INSTANCE' && /^HeaderSection/.test(c.name));
+  // блоком бывает и экземпляр IslandBlock: у него HeaderSection лежит глубже, в слоте
+  const isBlock = f => {
+    for (let q = f.parent; q && q.type !== 'PAGE'; q = q.parent) if (/^\d{1,2}\. /.test(q.name) && q.type !== 'SECTION') return false; // пункт внутри блока
+    if (!/^\d{1,2}\. /.test(f.name)) return false;
+    if (f.type === 'INSTANCE') return !!f.findOne(c => c.type === 'INSTANCE' && /^HeaderSection/.test(c.name));
+    return (f.type === 'FRAME' || f.type === 'SECTION') && f.children.some(c => c.type === 'INSTANCE' && /^HeaderSection/.test(c.name));
+  };
   const names = {};
   for (const sec of scope) for (const f of sec.findAll(isBlock)) { const k = parseInt(f.name, 10); nums.push(k); names[k] = f.name; }
   out.inventory.blockNames = Object.values(names);
@@ -313,8 +344,18 @@ for (const t of texts) {
     const target = await figma.getNodeByIdAsync(h.value);
     let pg = target; while (pg && pg.type !== 'PAGE') pg = pg.parent;
     if (!target) add('D16', blockOf(t), t, `якорь «${sg.characters.slice(0, 30)}» на несуществующий узел ${h.value}`, 'якорь — на слайд этого пейджа (§3.1 блок 8)');
-    // ссылка «Аудит — для истории →» на секцию аудита в Archive — норма (§3.1 п.6, §3.8 п.3)
-    else if (pg && pg.id !== page.id && !(/Archive/i.test(pg.name) && / · audit( · \d{4}-\d{2}-\d{2})?$/.test(target.name))) add('D16', blockOf(t), t, `якорь «${sg.characters.slice(0, 30)}» ведёт на пейдж «${pg.name}» (${h.value})`, 'якорь — на слайд этого пейджа (§3.1 блок 8)');
+    else if (pg && pg.id !== page.id) {
+      // норма — только своя секция аудита в Archive (§3.1 п.6, §3.8 п.3)
+      const ownAudit = mode === 'construction' && cleanName(pg.name) === 'Archive' && target.type === 'SECTION' &&
+        isOwnAuditName(target.name) && (!AUDIT_SECTION || target.id === AUDIT_SECTION);
+      if (ownAudit) continue;
+      // чужой аудит — и сам узел, и любой слайд внутри него, и пейдж аудита
+      let insideAudit = false;
+      for (let q = target; q; q = q.parent) if (/ · audit( · \d{4}-\d{2}-\d{2})?$/.test(cleanName(q.name || ''))) { insideAudit = true; break; }
+      const strictLink = insideAudit || inBlock8(t);
+      add('D16', blockOf(t), t, `якорь «${sg.characters.slice(0, 30)}» ведёт на пейдж «${pg.name}», узел «${target.name.slice(0, 40)}» (${h.value})`,
+        strictLink ? 'якорь — на слайд этого пейджа (§3.1 блок 8); аудит — только свой, в Archive' : 'ссылка вне блока 8: проверить, что намеренная', strictLink ? 'error' : 'warn');
+    }
   }
 }
 
