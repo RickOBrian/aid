@@ -1,0 +1,40 @@
+{
+  "id": "token-rider-background-accent-description",
+  "type": "token",
+  "changeType": "changed",
+  "artifact": "Rider Colors/Semantic",
+  "collectionName": "rider-colors-semantic",
+  "product": "rider",
+  "task": "designer-48 · AID-120 (issue #683)",
+  "changeSummary": "Расширено описание Background/Accent: кроме свитчеров токен берут каунтер BadgeCount (AID-116) и точка BadgeDot (AID-117). Значения и scope не меняются.",
+  "status": "pending",
+  "created": "2026-11-30",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "patch",
+  "questionnaire": {
+    "artifact": "Rider Colors/Semantic (color-sem)",
+    "semverType": "patch — подтверждено PD 2026-11-30",
+    "proposedVersion": "2.3.0 → 2.3.1 — подтверждено PD 2026-11-30; итог на release-gate",
+    "changelog": true,
+    "dependencies": "Core не меняется; держит публикацию BadgeCount (#663) и BadgeDot (#671)"
+  },
+  "decisions": [
+    { "by": "PD", "date": "2026-11-27", "quote": "6а", "about": "Чат BadgeCount/BadgeDot: оставить Background/Accent и поправить описание «для свитчеров» (issue #683)" },
+    { "by": "PD", "date": "2026-11-30", "quote": "8 Расширить описание", "about": "Чат BadgeCount/BadgeDot (issue #683)" },
+    { "by": "PD", "date": "2026-11-30", "quote": "Да", "about": "Ответ на «Принять текст описания Background/Accent и patch 2.3.1 (AID-120)?»; текст показан дословно" }
+  ],
+  "proposedChanges": [
+    {
+      "kind": "changed",
+      "description": "Изменено описание Background/Accent — добавлены каунтер и точка",
+      "details": "Background/Accent: описание «Акцентный бэкграунд для свитчеров» → «Акцентный бэкграунд: свитчеры, каунтер BadgeCount, точка BadgeDot»; значения и scope прежние"
+    }
+  ],
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableId": "VariableID:23:44",
+    "tableRow": "28:955",
+    "changelogRow": "1935:221"
+  },
+  "publish": "Правка не опубликована; публикует инженер-человек."
+}
