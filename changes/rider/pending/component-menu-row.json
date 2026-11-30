@@ -6,7 +6,7 @@
   "artifact": "MenuRow",
   "componentId": "menu-row",
   "product": "rider",
-  "changeSummary": "MenuRow Rider: ячейка списка меню — переход в раздел. leading — опциональный слот Icon 24 (Icon/Primary) или графика 24; заголовок Subtitle 2 Text/Primary и опциональная 2-я строка Body 2 Text/Secondary в 1 строку; trailing — шеврон (Show Chevron) и опционально значение или BadgeCount перед ним; высота Hug: space-20 сверху/снизу при одной строке (64), space-12 при двух. Шеврон — новый токен Icon/Quaternary (AID-119; день #0F0F1F 26 %, ночь #0F0F1F 54 %), до публикации токена — хекс-допущение. Загрузка — общий скелетон, не вариант; группа-карточка и Payment — не часть компонента. Предаудит 2026-11-27: в макете строки — экземпляры чужого набора `icon` 5221:8203 (26 вариантов) с вариантом Counter=Yes, счётчик подменён шевроном; шеврон залит Background/Quaternary; высота литералами, gap 20 не привязан; у «Поддержки» текст сдвинут на 2 px.",
+  "changeSummary": "MenuRow Rider: ячейка списка меню — переход в раздел. leading — опциональный слот Icon 24 (Icon/Primary) или графика 24; заголовок Subtitle 2 Text/Primary и опциональная 2-я строка Body 2 Text/Secondary в 1 строку; trailing — шеврон (Show Chevron) и опционально значение или BadgeCount перед ним; высота Hug: space-20 сверху/снизу при одной строке (64), space-12 при двух. Шеврон — новый токен Icon/Quaternary (AID-119; день #0F0F1F 26 %, ночь #0F0F1F 54 %); опубликован 2026-11-30. Загрузка — общий скелетон, не вариант; группа-карточка и Payment — не часть компонента. Предаудит 2026-11-27: в макете строки — экземпляры чужого набора `icon` 5221:8203 (26 вариантов) с вариантом Counter=Yes, счётчик подменён шевроном; шеврон залит Background/Quaternary; высота литералами, gap 20 не привязан; у «Поддержки» текст сдвинут на 2 px.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -117,7 +117,7 @@
     }
   ],
   "openQuestions": [
-    "Токен Icon/Quaternary создан (AID-119, PR #678, VariableID:1925:219), на приёмке Standards, Rider Tokens не опубликован; сборка ждёт публикации. Запись отклонения по контрасту шеврона ночью (1,1:1) — Standards",
+    "Контраст шеврона: запись отклонения token-deviation-icon-quaternary-contrast в PR #678 (temporary): ночь 1,10:1 — PD 2026-11-30; день 1,80:1 — ждёт PD. Токен Icon/Quaternary опубликован 2026-11-30 (Rider Tokens, VariableID:1925:219); номер версии и мерж #678 ждут PD",
     "Product Logic → PD: PRD бокового меню vs шторка в макете; что открывает «Способ оплаты»; есть ли «Выйти» (destructive)",
     "Стык с BadgeCount AID-116 (вопрос 10 его аудита): экземпляр BadgeCount перед шевроном в слоте trailing",
     "Заголовок до двух строк (★, высота 80/84) — блок 8, вопрос 13",
