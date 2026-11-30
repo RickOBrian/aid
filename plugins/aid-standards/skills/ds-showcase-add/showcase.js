@@ -1,9 +1,7 @@
-// ds-showcase-add 0.2.0 · skills/ds-showcase-add/showcase.js — меняет страницу Showcase.
+// ds-showcase-add 0.3.0 · skills/ds-showcase-add/showcase.js — меняет страницу Showcase.
 // Вставлять ПОСЛЕ skills/figma-prelude/prelude.js (нужны byId, toPage, setText, ret).
 // Перед вызовом заменить CONFIG. Правило — persefona-figma-pages §6.10, справка — SKILL.md.
 // Вывод — JSON { mode, done[], warn[], missing[], bad[], dups[], orphans[] }.
-
-throw new Error('ds-showcase-add: стоп до проверки (Штаб 30.11)');
 
 const CONFIG = {
   MODE: '__MODE__',          // 'add' — карточка и строка одного компонента; 'sync' — значки и имена всех, отчёт
@@ -42,11 +40,11 @@ const SC_entry = name => {
   return { object, status: st === '⚠️' ? '⚠️' : '✅', needMain: true, legacy: st === '✅' };
 };
 // Мастер страницы: имя объекта, пробелы и регистр не различаются (`Icon Surface` и `IconSurface`); точное имя важнее.
+const SC_key = v => v.replace(/\s/g, '').toLowerCase();
 const SC_main = async (pg, object) => {
   await pg.loadAsync();
-  const k = v => v.replace(/\s/g, '').toLowerCase();
   const all = pg.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
-    .filter(n => k(n.name) === k(object) && !(n.type === 'COMPONENT' && n.parent?.type === 'COMPONENT_SET'));
+    .filter(n => SC_key(n.name) === SC_key(object) && !(n.type === 'COMPONENT' && n.parent?.type === 'COMPONENT_SET'));
   const exact = all.filter(n => n.name === object);
   return exact.length ? exact : all;
 };
@@ -242,6 +240,12 @@ if (CONFIG.MODE === 'add') {
   const pg = await byId(CONFIG.PAGE_ID, 'PAGE');
   const e = await SC_pick(pg);
   if (!e.status) throw new Error(`страница «${pg.name}» на витрину не идёт: ${e.bad || 'не сборка, не readyfordev и не опубликованный компонент'} (§6.10)`);
+  const same = [];
+  for (const q of figma.root.children) {
+    const x = SC_entry(q.name);
+    if (x.object && SC_key(x.object) === SC_key(e.object) && (await SC_pick(q)).status) same.push(q);
+  }
+  if (same.length > 1) out.dups.push({ page: same.map(q => q.name).join(' | '), what: 'страниц одного компонента', nodes: same.map(q => q.id) });
   const r = await place(pg, e, CONFIG.CATEGORY);
   out.done.push({ page: pg.name, pageId: pg.id, result: r, category: CONFIG.CATEGORY, status: e.status });
 }
@@ -254,7 +258,7 @@ if (CONFIG.MODE === 'sync') {
     if (e.bad) { out.bad.push({ page: pg.name, pageId: pg.id, why: e.bad }); bad.set(pg.id, e.bad); }
     if (!e.status) continue;
     seen.add(pg.id);
-    const sk = e.object.replace(/\s/g, '').toLowerCase();
+    const sk = SC_key(e.object);
     same.set(sk, [...(same.get(sk) || []), pg]);
     const r = await place(pg, e, null);
     if (r === 'missing') out.missing.push({ page: pg.name, pageId: pg.id, published: !!e.needMain, row: rows().some(n => linkOf(n) === pg.id) });

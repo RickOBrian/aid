@@ -2,7 +2,7 @@
 // В сеть и файлы не пишет. Заглушка упрощена: раскладки, шрифтов и отката use_figma нет — живой прогон не заменяет.
 import { readFileSync } from 'node:fs';
 const rd = p => readFileSync(new URL(p, import.meta.url), 'utf8');
-const SHOW = rd('showcase.js').replace(/^throw new Error\('ds-showcase-add: стоп.*$/m, ''), LINT = rd('../persefona-figma-lint/lint.js'), PRE = rd('../figma-prelude/prelude.js');
+const SHOW = rd('showcase.js'), LINT = rd('../persefona-figma-lint/lint.js'), PRE = rd('../figma-prelude/prelude.js');
 let seq = 0, IDX = new Map();
 class N {
   constructor(type, name, kids = [], x = {}) {
@@ -132,6 +132,6 @@ for (const [t, edit] of [
 }
 { f = file(); p = mk('🚧 Chip · construction', 'Chip'); f.pages.push(p); await run(f, 'add', p, 'Controls'); f.az.findOne(x => x.name === 'Letter').characters = 'моё'; p.name = '🚧 Zip · construction'; r = await run(f, 'sync');
   eq('33 правленая буква остаётся', [!!f.az.findOne(x => x.name === 'Letter · C'), r.warn.length], [true, 1]); }
-{ f = file(); p = mk('🚧 Chip · construction', 'Chip'); const z3 = mk('✅ Chip', 'Chip'); f.pages.push(p, z3); await run(f, 'add', p, 'Controls'); await run(f, 'add', z3, 'Controls'); r = await run(f, 'sync');
+{ f = file(); p = mk('🚧 Chip · construction', 'Chip'); const z3 = mk('✅ Chip', 'Chip'); f.pages.push(p, z3); await run(f, 'add', p, 'Controls'); const a3 = await run(f, 'add', z3, 'Controls'); eq('34а то же в add', a3.dups.map(d => d.nodes.length), [2]); r = await run(f, 'sync');
   eq('34 две страницы одного компонента — dups и L22', [r.dups.map(d => d.what), (await lint(f)).map(x => x.split(' ')[0])], [['страниц одного компонента'], ['warn']]); }
 console.log(fails ? `ошибок: ${fails}` : 'все случаи прошли'); process.exit(fails ? 1 : 0);

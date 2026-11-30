@@ -1,4 +1,4 @@
-// persefona-figma-lint 0.3.0 · skills/persefona-figma-lint/lint.js — только чтение.
+// persefona-figma-lint 0.3.1 · skills/persefona-figma-lint/lint.js — только чтение.
 // Вставлять ПОСЛЕ skills/figma-prelude/prelude.js (нужны byId, toPage, pageOf, walk, box,
 // overlaps, paints, sget, ret). Перед вызовом заменить CONFIG. Справка и коды — SKILL.md.
 // Вывод — JSON { meta, findings[{code, level, page, pageId, node, name, msg, fix}], pages? }.
@@ -85,11 +85,11 @@ const SC_entry = name => {
   return { object, status: st === '⚠️' ? '⚠️' : '✅', needMain: true, legacy: st === '✅' };
 };
 // Мастер страницы: имя объекта, пробелы и регистр не различаются (`Icon Surface` и `IconSurface`); точное имя важнее.
+const SC_key = v => v.replace(/\s/g, '').toLowerCase();
 const SC_main = async (pg, object) => {
   await pg.loadAsync();
-  const k = v => v.replace(/\s/g, '').toLowerCase();
   const all = pg.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
-    .filter(n => k(n.name) === k(object) && !(n.type === 'COMPONENT' && n.parent?.type === 'COMPONENT_SET'));
+    .filter(n => SC_key(n.name) === SC_key(object) && !(n.type === 'COMPONENT' && n.parent?.type === 'COMPONENT_SET'));
   const exact = all.filter(n => n.name === object);
   return exact.length ? exact : all;
 };
@@ -260,7 +260,7 @@ if (CONFIG.MODE === 'file') {
         else if (e.status) wantS.set(x.pg.id, { st: e.status, obj: e.object });
       }
       const sameS = new Map();
-      for (const [id, w] of wantS) { const k = w.obj.replace(/\s/g, '').toLowerCase(); sameS.set(k, [...(sameS.get(k) || []), id]); }
+      for (const [id, w] of wantS) { const k = SC_key(w.obj); sameS.set(k, [...(sameS.get(k) || []), id]); }
       for (const ids of sameS.values()) if (ids.length > 1) L_add('L22', 'warn', null, null, `страниц одного компонента — ${ids.length}: ${ids.map(id => all.find(q => q.id === id)?.name).join(' | ')}`, 'один компонент — одна карточка: решить, какая страница остаётся (§6.10)');
       if (badS.size) L_add('L22', 'info', null, null, `не на витрине, имя не по §4.1 — страниц ${badS.size}: ${named.filter(x => badS.has(x.pg.id)).map(x => x.pg.name).slice(0, 5).join(' | ')}${badS.size > 5 ? ' …' : ''}`, 'компонент — переименовать по §4.1 и `ds-showcase-add` add; не компонент — ничего');
       for (const [sec, unit, what] of [['By category', SC_cards, 'карточки'], ['A–Z', SC_rows, 'строки']]) {
