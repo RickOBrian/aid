@@ -68,7 +68,9 @@
     "changelogSection": "2520:6233"
   },
   "openQuestions": [
-    "Иконка промежуточной точки — заявка Rider Icons ic_circle_dot (рамка 24, круг Ø12), в ячейке 12 (блок 7, вопрос 4 — принято); до публикации — заглушка"
+    "Иконка промежуточной точки — заявка Rider Icons ic_circle_dot (рамка 24, круг Ø12), в ячейке 12 (блок 7, вопрос 4 — принято); до публикации — заглушка",
+    "Правый слот строки: в PRD шеврона нет (Product Logic: Order Flow гл. 4.1/4.2/5/8, OF-4.2, OF-2.7, B21, D15) — решает продакт; вместе с ним поведение строки без шеврона (Show Chevron=False): нажатие, роль кнопки, Pressed. До ответа Show Chevron=False в макетах не использовать как «нельзя открыть»",
+    "Исключение Pressed заливкой (component-deviation-route-point-row-pressed-fill) — нужно слово PD до публикации"
   ],
   "relatedTokenChanges": [],
   "reviewRoute": null,

@@ -5,9 +5,9 @@
   "artifact": "route-point-row",
   "product": "rider",
   "standard": "skills/_shared/standards/component-states-guide.md 1.4.0 §2.1 — Pressed: слой цвета содержимого 12 % поверх фона, не отдельная заливка",
-  "actual": "Route Point Row (код RoutePointRow), State=Pressed: заливка строки Background/Secondary — мастер 2520:5004 / 2520:5020 / 2520:5040, цвет фейда 2520:5017 / 2520:5037 / 2520:5053 (в аудите — прототип 2341:50 / 2341:65 / 2341:80, теперь в Archive)",
-  "reason": "Как у List Item 259:3755 — единый вид нажатия ячеек Rider, пока остальные Row-ячейки не переведены на слой 12 %.",
-  "recommendation": "Снять одним шагом с переводом Row-ячеек Rider (MenuRow AID-106 и RoutePointRow) на слой 12 %. Утверждает и вносит в реестр отличий Rider Standards (после #329).",
+  "actual": "Route Point Row (код RoutePointRow), State=Pressed: заливка строки Background/Secondary — мастер 2520:5004 / 2520:5020 / 2520:5040, цвет фейда 2520:5017 / 2520:5037 / 2520:5053 (в аудите — прототип 2341:50 / 2341:65 / 2341:80, теперь в Archive). Действует на iOS и web; Android — ripple по §2.1, под исключение не попадает.",
+  "reason": "Как у List Item 259:3755 — единый вид нажатия ячеек Rider, пока Row-ячейки не приведены к component-states-guide §2.1.",
+  "recommendation": "Снимается одним шагом с приведением Row-ячеек Rider — OptionRow (AID-106), MenuRow (AID-118), RoutePointRow — к component-states-guide §2.1. Утверждает и вносит в реестр отличий Rider Standards (после #329). До публикации — решение PD (decision:pd, «Только PD» п.4 CLAUDE.md), вопрос не отвечен; до ответа status temporary.",
   "status": "temporary",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-route-point-row.json",
@@ -24,5 +24,5 @@
   },
   "created": "2026-11-26",
   "author": "sergej",
-  "updated": "2026-11-26"
+  "updated": "2026-11-30"
 }
