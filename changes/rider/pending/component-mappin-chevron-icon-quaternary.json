@@ -33,5 +33,13 @@
     }
   ],
   "created": "2026-11-30",
-  "author": "Sergey AI"
+  "author": "Sergey AI",
+  "pr": 702,
+  "figma": {
+    "fileKey": "79UryRdexwKAv8vDIV5v4v",
+    "components": {
+      "MapPin": "1011:9348"
+    },
+    "changelogSection": "1021:10259"
+  }
 }
