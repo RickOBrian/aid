@@ -16,8 +16,8 @@
   "pr": 671,
   "figma": {
     "fileKey": "79UryRdexwKAv8vDIV5v4v",
-    "url": "https://www.figma.com/design/79UryRdexwKAv8vDIV5v4v/?node-id=2777-27868",
-    "auditPage": "2777:27868",
+    "url": "https://www.figma.com/design/79UryRdexwKAv8vDIV5v4v/?node-id=2873-38560",
+    "auditPage": null,
     "auditSection": "2777:27869",
     "auditBlocks": {
       "0": "2777:27872",
@@ -44,7 +44,27 @@
         "fileKey": "79UryRdexwKAv8vDIV5v4v",
         "node": "2696:28894"
       }
-    ]
+    ],
+    "auditArchive": "465:630",
+    "constructionPage": "2873:38321",
+    "guideSection": "2873:38323",
+    "guideBlocks": {
+      "cover": "2873:38325",
+      "1": "2873:38348",
+      "2": "2873:38367",
+      "3": "2873:38386",
+      "4": "2873:38405",
+      "5": "2873:38424",
+      "6": "2873:38443",
+      "7": "2873:38462",
+      "8": "2873:38481",
+      "10": "2873:38500",
+      "11": "2873:38519"
+    },
+    "changelogSection": "2873:38538",
+    "changelogTable": "2873:41611",
+    "master": "2873:38560",
+    "componentKey": "1f10b9100d75c066ccab7661fc8514e1d227332a"
   },
   "decisions": [
     {
@@ -120,10 +140,11 @@
     }
   ],
   "openQuestions": [
-    "Описание Background/Accent «для свитчеров» — решено расширить (PD 2026-11-30), правку вносит владелец токенов Rider, общая с AID-116 (блок 8, вопрос 8, узел 2777:28138)"
+    "Анимация появления и исчезновения точки не задана; точка на фото и карте не разобрана — продукт (Product Logic), блоки 2 и 5 гайда"
   ],
   "status": "pending",
   "created": "2026-11-27",
   "author": "sergej",
-  "updated": "2026-11-30"
+  "updated": "2026-11-30",
+  "currentVersion": null
 }
