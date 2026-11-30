@@ -181,6 +181,7 @@ Designer компонентов, по порядку работы:
 |---|---|
 | Пишу код `use_figma` или бриф подагенту в Figma | `figma-prelude` |
 | Собираю пейдж аудита или сборки | `ds-figma-page-brief` — подагенту |
+| Rider Components: создана страница сборки (этап 6); сменился её значок или имя; мастер собран, а превью пустое | `ds-showcase-add` (`add` / `sync`) — когда страница Showcase принята Standards · Persefona; до этого не запускать |
 | Оформление страниц готово | `persefona-figma-lint` |
 | Аудит, сборка или правки по вердикту готовы | `ds-component-check` — подагентом; must пусты или закрыты отклонениями |
 | Запрашиваю приёмку у Standards | `ds-acceptance-request` — с отчётом `ds-component-check` |
