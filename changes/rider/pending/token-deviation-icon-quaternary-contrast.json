@@ -1,0 +1,21 @@
+{
+  "id": "token-deviation-icon-quaternary-contrast",
+  "type": "token",
+  "exceptionType": "accessibility",
+  "artifact": "Rider Colors/Semantic",
+  "product": "rider",
+  "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (UI components & graphics, WCAG 1.4.11)",
+  "actual": "Icon/Quaternary (VariableID:1925:219): Night #0F0F1F 54 % на #202024 — 1,10:1; Day #0F0F1F 26 % на #FFFFFF — 1,80:1. Figma: Rider Tokens yrfG6u9osujKX8e1B14lpT.",
+  "reason": "Ночь — решение PD 2026-11-30: значение как у Background/Quaternary, контраст 1,1:1 и варианты показаны. День — ждёт PD: значение задано решением 27.11, контраст 1,8:1 показан 30.11 в той же анкете, отдельного слова об отклонении нет.",
+  "quote": "#0F0F1F 54%",
+  "recommendation": "Standards: ночью шеврон практически не виден; если он единственный признак перехода, строка ночью его теряет. Значение Background/Quaternary описано «для оверлея» и для знака поверх тёмного фона не рассчитано.",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/rider/pending/token-deviation-icon-quaternary-contrast.json",
+  "decidedBy": "Principal Designer, 2026-11-30 (только Night); Day — ждёт PD",
+  "taskKey": "AID-119",
+  "issue": 672,
+  "pr": 678,
+  "created": "2026-11-30",
+  "author": "Sergey AI"
+}
