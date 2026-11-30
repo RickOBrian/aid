@@ -5,6 +5,9 @@
   "taskType": "evolve",
   "artifact": "Tab",
   "componentId": "tab",
+  "task": "designer-25",
+  "issue": 493,
+  "pr": 504,
   "product": "driver",
   "changeSummary": "Tab Driver — развитие (designer-25, issue #493, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Tab` 89:5270 (страница Tabs): 2 варианта, ось State = Active / Normal; родитель — Tabs 89:5279 (ось Quantity 2–5). В Web реализации нет. Токены совпадают с каноном Driver (Buttons/Primary, Buttons/Disabled, Texts/Primary, Texts/Primary Inverted, radius-20, space-2/8/12, Subtitles/Subtitle 1), новых не нужно. По сути это чип выбора смены: подпись «06:00 — 14:00» зашита в три текстовых слоя. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а»: компонент — ChipSelect с осью Selected (имя принято Standards, #506 п.4: Role + Entity, без пробелов); подпись — один слой label со свойством Label; фон невыбранного — Buttons/Secondary вместо Buttons/Disabled (визуал — дизайнеру); ось Selected (True / False) — долгосрочное состояние; недоступность — значение оси State (Default / Disabled), не BOOLEAN (#550): State (Default / Pressed / Disabled) × Selected × Size (недоступный — прозрачность 40 % на всём компоненте поверх выбранного и невыбранного вида, без токенов Buttons/Disabled и Texts/Disabled: одно из двух, не оба — #506 п.3, accessibility.md, ADR-006); Pressed — слой State 12 % цвета подписи варианта поверх заливки, 100–200 мс, затем смена Selected (states-guide §2.1, §6 п.4; решение arturuxui 30.11 вернуть Pressed вместо решения куратора 02.11 «отклик — смена Selected»); Focused и Hovered не поддерживаются — Driver мобильный, как у Switch, Balance и Button (states-guide §6.1; решение куратора arturuxui 02.11 по замечанию Standards, вместо кольца фокуса и Hover только для Web из ответа 27.10); высота 40, зона касания 44×44 — в спеке. Боевой макет: Copy_New-Driver-DEV XddnBR2XdC4l5HX7pPzTxF, Order History, «Menu / Orders» 6916:47752 → Frame 45 6916:46070 — ряд недель нарисован фреймами 32 px, Subtitle 2, выбранный — хексом; мастер не используется. Предложены в аудите, ответ куратора 28.10 «6а 7а 8а»: ось Size — M 40 · Subtitle 1 и S 32 · Subtitle 2 (S — как в Order History, выбранный на токенах вместо хекса); свой аудит Tabs 89:5279 (прокрутка на 360, слот вместо оси Quantity) — отдельной задачей; развести имена двух сетов Tabs (89:5279 и сегмент 89:5234) — сегмент отдельной задачей. Аудит — пейдж «👀 Tab · audit» 463:9568, блоки 0–8, день и ночь на 360, прототип выбора — рабочий компонент «.Tab · прототип» 465:512 на экземплярах, оси State (Default / Pressed) × Selected: касание показывает Pressed 150 мс и меняет Selected; мастер не правился. Текущей версии нет (currentVersion: null) — impact initial, первая версия 1.0.0 на границе релиза (#506 п.5, release-gate, component-gate). Заметка о миграции экземпляров Figma: сет Tab → ChipSelect, ось State (Active / Normal) → Selected (True / False), три текстовых слоя → свойство Label; в Tabs 89:5279 экземпляры перепривязать.",
   "currentVersion": null,
@@ -26,6 +29,23 @@
     "input": {
       "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
       "node": "6916:46070"
+    },
+    "auditSection": "463:9568",
+    "auditBlocks": {
+      "cover": "463:9569",
+      "0": "463:9666",
+      "1": "463:9757",
+      "2": "463:11233",
+      "3": "463:11444",
+      "4": "465:617",
+      "5": "465:757",
+      "6": "467:764",
+      "7": "467:909",
+      "8": "467:1041",
+      "8.1": "507:17753"
+    },
+    "auditPrototypes": {
+      ".Tab · прототип": "465:512"
     }
   },
   "proposal": {
@@ -117,5 +137,34 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "author": "arturuxui"
+  "author": "arturuxui",
+  "decisions": [
+    {
+      "date": "2026-10-27",
+      "by": "arturuxui",
+      "quote": "1а 2а 3а 4а 5а"
+    },
+    {
+      "date": "2026-10-28",
+      "by": "arturuxui",
+      "quote": "6а 7а 8а"
+    },
+    {
+      "date": "2026-11-02",
+      "by": "arturuxui",
+      "about": "Фокус и Hover — убрать; Pressed — «б) Не поддерживается»",
+      "status": "Pressed отменён 2026-11-30"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "arturuxui",
+      "quote": "30.10 я решил, что можно делать без Pressed состояний. Сейчас это надо отменить — нам нужно делать состояния Pressed. Если нет подходящего токена, то чаты должны говорить о том, что его нужно добавить.",
+      "replaces": "решение 2026-11-02 по Pressed",
+      "status": "цитата из чата Standards (arturuxui); в PR — RickOBrian/aid#504 issuecomment-7267576015"
+    }
+  ],
+  "openQuestions": [
+    "Аудит Tabs 89:5279 (прокрутка на 360, слот вместо оси Quantity) — отдельной задачей, строка на доске у ai-tasks (блок 8, вопрос 6)",
+    "Развести имена двух сетов Tabs (89:5279 и сегмент 89:5234) — отдельной задачей (блок 8, вопрос 7)"
+  ]
 }
