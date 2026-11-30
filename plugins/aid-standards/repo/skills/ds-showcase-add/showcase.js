@@ -44,7 +44,7 @@ const SC_entry = name => {
 // Мастер страницы: имя объекта, пробелы и регистр не различаются (`Icon Surface` и `IconSurface`); точное имя важнее.
 const SC_main = async (pg, object) => {
   await pg.loadAsync();
-  const k = v => v.replace(/[\s_-]/g, '').toLowerCase();
+  const k = v => v.replace(/\s/g, '').toLowerCase();
   const all = pg.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
     .filter(n => k(n.name) === k(object) && !(n.type === 'COMPONENT' && n.parent?.type === 'COMPONENT_SET'));
   const exact = all.filter(n => n.name === object);
