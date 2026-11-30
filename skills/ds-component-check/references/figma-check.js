@@ -89,7 +89,7 @@ if (mode === 'construction') {
         // имя аудита другого компонента — чужой id в pending; прочее — своя секция с именем не по форме
         const foreign = / · audit( · \d{4}-\d{2}-\d{2})?$/.test(cur.name);
         if (!foreign) own.push(cur);
-        add('D2', 'пейдж', cur, foreign ? `AUDIT_SECTION указывает на чужой аудит «${cur.name.slice(0, 50)}»` : `имя секции аудита «${cur.name.slice(0, 50)}» не по форме`, '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', foreign ? 'error' : 'warn');
+        add('D2', 'пейдж', cur, foreign ? `AUDIT_SECTION указывает на аудит с другим именем (чужой или компонент переименован) «${cur.name.slice(0, 50)}»` : `имя секции аудита «${cur.name.slice(0, 50)}» не по форме`, '«<Компонент> · audit · ГГГГ-ММ-ДД» (persefona-figma-pages §7.3)', foreign ? 'error' : 'warn');
       }
       if (!cur) add('D2', 'пейдж', arch, `в Archive нет секции аудита ${AUDIT_SECTION} из pending («${comp} · audit · ГГГГ-ММ-ДД»); найдено: ${own.map(n => n.id).join(', ') || 'ничего'}`, 'аудит этой задачи при сборке — в Archive, id тот же (§3.1 п.6, PD 2026-11-26)');
     } else if (!own.length && !auditSections.length) add('D2', 'пейдж', arch, `нет секции «${comp} · audit · ГГГГ-ММ-ДД» в Archive`, 'аудит при сборке — в Archive (§3.1 п.6, PD 2026-11-26)', 'warn');
@@ -107,6 +107,8 @@ if (mode === 'construction') {
 function topOf(n) { let p = n; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p; }
 // ближайший блок по имени фрейма «4. Сборка», иначе секция
 function blockOf(n) { let p = n.parent; while (p && p.type !== 'PAGE') { if (/^\d{1,2}\. /.test(p.name)) return (topOf(p).name.slice(0, 24) + ' › ' + p.name).slice(0, 50); p = p.parent; } return topOf(n).name.slice(0, 30); }
+// внутри блока 8 на любой глубине: ближайший номер может быть пунктом «3. Имя»
+function inBlock8(n) { let p = n.parent; while (p && p.type !== 'PAGE') { if (/^8\. /.test(p.name)) return true; p = p.parent; } return false; }
 function inAudit(n) { return auditSections.includes(topOf(n)); }
 
 const masters = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
@@ -276,7 +278,7 @@ for (const t of texts) {
   if (!t.visible) continue;
   const s = t.characters;
   for (const d of CONFIG.DEPRECATED) if (new RegExp(d.re).test(s)) add('D11', blockOf(t), t, `«${s.slice(0, 70)}»: ${d.why}`, 'действующее имя токена');
-  for (const d of CONFIG.FORBIDDEN_PHRASES) if (new RegExp(d.re).test(s) && (d.everywhere || !/› 8\. /.test(blockOf(t)))) add('D12', blockOf(t), t, `«${s.slice(0, 70)}»: ${d.why}`, 'только факт', 'warn');
+  for (const d of CONFIG.FORBIDDEN_PHRASES) if (new RegExp(d.re).test(s) && (d.everywhere || !inBlock8(t))) add('D12', blockOf(t), t, `«${s.slice(0, 70)}»: ${d.why}`, 'только факт', 'warn');
   if (ENT.test(s)) add('D11', blockOf(t), t, `HTML-сущность в тексте «${s.slice(0, 50)}»`, 'символы как есть');
 }
 
@@ -312,6 +314,7 @@ out.inventory.exampleTexts = [...exampleTexts.entries()].sort((a, b) => b[1] - a
   // блок — фрейм «N. Имя» с HeaderSection внутри (Kit §6.6); пронумерованные пункты внутри блоков не считаются
   // блоком бывает и экземпляр IslandBlock: у него HeaderSection лежит глубже, в слоте
   const isBlock = f => {
+    for (let q = f.parent; q && q.type !== 'PAGE'; q = q.parent) if (/^\d{1,2}\. /.test(q.name) && q.type !== 'SECTION') return false; // пункт внутри блока
     if (!/^\d{1,2}\. /.test(f.name)) return false;
     if (f.type === 'INSTANCE') return !!f.findOne(c => c.type === 'INSTANCE' && /^HeaderSection/.test(c.name));
     return (f.type === 'FRAME' || f.type === 'SECTION') && f.children.some(c => c.type === 'INSTANCE' && /^HeaderSection/.test(c.name));
@@ -346,7 +349,10 @@ for (const t of texts) {
       const ownAudit = mode === 'construction' && cleanName(pg.name) === 'Archive' && target.type === 'SECTION' &&
         isOwnAuditName(target.name) && (!AUDIT_SECTION || target.id === AUDIT_SECTION);
       if (ownAudit) continue;
-      const strictLink = / · audit/.test(target.name) || /› 8\. /.test(blockOf(t));
+      // чужой аудит — и сам узел, и любой слайд внутри него, и пейдж аудита
+      let insideAudit = false;
+      for (let q = target; q; q = q.parent) if (/ · audit( · \d{4}-\d{2}-\d{2})?$/.test(cleanName(q.name || ''))) { insideAudit = true; break; }
+      const strictLink = insideAudit || inBlock8(t);
       add('D16', blockOf(t), t, `якорь «${sg.characters.slice(0, 30)}» ведёт на пейдж «${pg.name}», узел «${target.name.slice(0, 40)}» (${h.value})`,
         strictLink ? 'якорь — на слайд этого пейджа (§3.1 блок 8); аудит — только свой, в Archive' : 'ссылка вне блока 8: проверить, что намеренная', strictLink ? 'error' : 'warn');
     }
