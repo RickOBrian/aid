@@ -73,6 +73,7 @@
       "disabled": "semantic-token",
       "colors": "semantic-token",
       "size104x56": "raw-value",
+      "size156x56TwoButtons": "raw-value",
       "longLabel": "one-line-ellipsis"
     },
     "confidence": "high",
