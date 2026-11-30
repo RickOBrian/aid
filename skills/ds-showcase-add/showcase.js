@@ -1,4 +1,4 @@
-// ds-showcase-add 0.3.0 · skills/ds-showcase-add/showcase.js — меняет страницу Showcase.
+// ds-showcase-add 0.3.1 · skills/ds-showcase-add/showcase.js — меняет страницу Showcase.
 // Вставлять ПОСЛЕ skills/figma-prelude/prelude.js (нужны byId, toPage, setText, ret).
 // Перед вызовом заменить CONFIG. Правило — persefona-figma-pages §6.10, справка — SKILL.md.
 // Вывод — JSON { mode, done[], warn[], missing[], bad[], dups[], orphans[] }.
@@ -68,10 +68,31 @@ const SC_rows = root => SC_all(root, n => /^Row · /.test(n.name) && /^Letter ·
 const S_key = s => s.toLowerCase();
 const S_letter = s => { const c = s.trim()[0]?.toUpperCase() || '#'; return /\p{L}/u.test(c) ? c : '#'; };
 
+// Шрифты всех текстов под root, и внутри экземпляров, и скрытых: без них Figma не даёт вставить или переставить узел.
+// hasMissingFont не годится: до загрузки, на нетекущей странице он бывает true. Вернёт незагруженные.
+const fontSeen = new Map();
+const loadFonts = async root => {
+  const skip = figma.skipInvisibleInstanceChildren, miss = new Set();
+  figma.skipInvisibleInstanceChildren = false;
+  try {
+    for (const t of root.findAllWithCriteria({ types: ['TEXT'] })) {
+      for (const f of t.characters.length ? t.getRangeAllFontNames(0, t.characters.length) : [t.fontName]) {
+        if (typeof f === 'symbol') continue;
+        const k = JSON.stringify(f);
+        if (!fontSeen.has(k)) fontSeen.set(k, await figma.loadFontAsync(f).then(() => true, () => false));
+        if (!fontSeen.get(k)) miss.add(`${f.family} ${f.style}`);
+      }
+    }
+  } finally { figma.skipInvisibleInstanceChildren = skip; }
+  return [...miss];
+};
+
 // ── разметка страницы Showcase ───────────────────────────────────────────────
 const S_page = figma.root.children.find(p => p.name.replace(/💬/g, '').trim() === 'Showcase');
 if (!S_page) throw new Error('нет страницы `Showcase` — сначала Designer · Persefona собирает её по §6.10');
 await figma.setCurrentPageAsync(S_page);
+const S_miss = await loadFonts(S_page); // карточки с превью переставляются вместе с текстами мастера
+if (S_miss.length) throw new Error(`Showcase: не загружаются шрифты ${S_miss.join(', ')} — карточки с ними не переставить`);
 let tplsRoot = null;
 const S_one = (root, name) => { // только своя разметка, не слои мастера в превью
   const r = root === tplsRoot ? root.children.filter(n => n.name === name) : SC_all(root, n => n.name === name);
@@ -109,7 +130,7 @@ const S_cat = cat => boxCats.children.find(n => n.name === 'Category · ' + cat)
 if (CONFIG.MODE === 'add' && S_cat(CONFIG.CATEGORY) && !cardsOf(S_cat(CONFIG.CATEGORY))) throw new Error(`Showcase: в «Category · ${CONFIG.CATEGORY}» нет рамки Cards (§6.10)`);
 const made = []; // созданное этим прогоном: при сбое убирается
 const moved = []; // стоявшее до прогона и переставленное: { node, parent, index }, первое место
-const born = n => { made.push(n); n.visible = true; return n; };
+const born = n => { made.push(n); if (!n.visible) n.visible = true; return n; };
 
 // Текст «<значок> <Компонент>», ссылка — только на имени (§6.10).
 const label = async (t, e, pageId) => {
@@ -140,7 +161,15 @@ const preview = async (card, pg, object) => {
   const W = pv.width, H = pv.height; // размер поля до вставки: Preview фиксированного размера (§6.10)
   const ms = await SC_main(pg, object), m = ms[0];
   if (ms.length !== 1) { out.warn.push(`${object}: мастеров с этим именем на странице — ${ms.length}, ждём 1; превью пустое, поставит sync`); return false; }
-  const inst = (m.type === 'COMPONENT_SET' ? m.defaultVariant : m).createInstance();
+  const src = m.type === 'COMPONENT_SET' ? m.defaultVariant : m;
+  const srcMiss = await loadFonts(src);
+  const inst = srcMiss.length ? null : born(src.createInstance());
+  const miss = inst ? await loadFonts(inst) : srcMiss; // у экземпляра режим переменных витрины: шрифт может быть не как у мастера
+  if (miss.length) {
+    if (inst) inst.remove();
+    out.warn.push(`${object}: не загружаются шрифты ${miss.join(', ')} — превью пустое`);
+    return false;
+  }
   pv.appendChild(inst);
   const pad = pv.layoutMode !== 'NONE' ? Math.max(pv.paddingLeft + pv.paddingRight, pv.paddingTop + pv.paddingBottom) : 0;
   const k = Math.min((W - pad) / inst.width, (H - pad) / inst.height, 1);

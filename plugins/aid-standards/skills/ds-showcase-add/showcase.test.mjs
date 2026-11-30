@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 const rd = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const SHOW = rd('showcase.js'), LINT = rd('../persefona-figma-lint/lint.js'), PRE = rd('../figma-prelude/prelude.js');
-let seq = 0, IDX = new Map();
+let seq = 0, IDX = new Map(), FONTS = null; // FONTS — загруженные шрифты прогона, null — проверка выключена
+const need = k => { if (FONTS) for (const t of [k, ...k._all()]) if (t.type === 'TEXT' && !FONTS.has(t.fontName.family)) throw new Error(`unloaded font ${t.fontName.family}`); };
 class N {
   constructor(type, name, kids = [], x = {}) {
     Object.assign(this, { id: 'n' + (++seq), type, name, parent: null, visible: true, x: 0, y: 0, width: 100, height: 50, layoutMode: 'NONE', removed: false });
@@ -13,15 +14,15 @@ class N {
     IDX.set(this.id, this); for (const k of kids) this.appendChild(k);
   }
   _det() { if (this.parent) { this.parent.children = this.parent.children.filter(c => c !== this); this.parent = null; } }
-  appendChild(k) { k._det(); this.children.push(k); k.parent = this; }
-  insertChild(i, k) { const was = this.children.indexOf(k); k._det(); if (was >= 0 && was < i) i--; this.children.splice(i, 0, k); k.parent = this; }
+  appendChild(k) { need(k); k._det(); this.children.push(k); k.parent = this; }
+  insertChild(i, k) { need(k); const was = this.children.indexOf(k); k._det(); if (was >= 0 && was < i) i--; this.children.splice(i, 0, k); k.parent = this; }
   _all() { return (this.children || []).flatMap(c => [c, ...c._all()]); }
   findAll(f = () => true) { return this._all().filter(f); } findOne(f) { return this._all().find(f) ?? null; }
   findChildren(f) { return this.children.filter(f); }
   findAllWithCriteria({ types }) { return this._all().filter(n => types.includes(n.type)); }
   remove() { this._det(); this.removed = true; } async loadAsync() {}
   clone() { const { id, parent, children, ...x } = this; const c = new N(this.type, this.name, [], x); for (const k of children || []) c.appendChild(k.clone()); c.parent = null; return c; }
-  createInstance() { const c = this.clone(); c.type = 'INSTANCE'; return c; }
+  createInstance() { const c = this.clone(); c.type = 'INSTANCE'; for (const t of c._all()) if (t.mode) t.fontName = { family: t.mode, style: 'Medium' }; return c; }
   rescale(k) { this.width *= k; this.height *= k; } resizeWithoutConstraints(w, h) { this.width = w; this.height = h; }
   getRangeAllFontNames() { return [this.fontName]; }
   setRangeHyperlink(a, b, v) { this.link = v ? v.value : null; }
@@ -37,11 +38,12 @@ function file(names = []) {
   const sc = n('PAGE', 'Showcase', [bc, az]);
   return { pages: [n('PAGE', 'Cover'), sc, ...names.map(x => n('PAGE', x))], sc, bc, az };
 }
-const api = f => ({ root: { children: f.pages, id: '0:0', name: 'x' }, currentPage: f.sc, setCurrentPageAsync: async () => {}, loadFontAsync: async () => {}, variables: {}, getStyleByIdAsync: async () => null,
+const api = f => ({ root: { children: f.pages, id: '0:0', name: 'x' }, currentPage: f.sc, setCurrentPageAsync: async () => {}, loadFontAsync: async f => { if (f.family === 'Нет') throw new Error('no font'); FONTS?.add(f.family); }, variables: {}, getStyleByIdAsync: async () => null,
   getNodeByIdAsync: async i => { const z = IDX.get(i); return z && !z.removed ? z : null; } });
 async function run(f, mode, pg, cat) {
   const s = SHOW.replace("'__MODE__'", `'${mode}'`).replace("'__PAGE_ID__'", `'${pg?.id ?? 'x'}'`).replace("'__CATEGORY__'", `'${cat ?? 'x'}'`);
-  try { return await new Fn('figma', PRE + '\n' + s)(api(f)); } catch (e) { return { THROW: e.message }; }
+  FONTS = new Set();
+  try { return await new Fn('figma', PRE + '\n' + s)(api(f)); } catch (e) { return { THROW: e.message }; } finally { FONTS = null; }
 }
 async function lint(f) {
   const s = LINT.replace(/MODE: '[^']*'/, "MODE: 'file'").replace(/PRODUCT: '[^']*'/, "PRODUCT: 'Rider'").replace(/KIND: '[^']*'/, "KIND: 'components'").replace('SHOWCASE: false', 'SHOWCASE: true');
@@ -134,4 +136,12 @@ for (const [t, edit] of [
   eq('33 правленая буква остаётся', [!!f.az.findOne(x => x.name === 'Letter · C'), r.warn.length], [true, 1]); }
 { f = file(); p = mk('🚧 Chip · construction', 'Chip'); const z3 = mk('✅ Chip', 'Chip'); f.pages.push(p, z3); await run(f, 'add', p, 'Controls'); const a3 = await run(f, 'add', z3, 'Controls'); eq('34а то же в add', a3.dups.map(d => d.nodes.length), [2]); r = await run(f, 'sync');
   eq('34 две страницы одного компонента — dups и L22', [r.dups.map(d => d.what), (await lint(f)).map(x => x.split(' ')[0])], [['страниц одного компонента'], ['warn']]); }
+// Шрифты мастера (первый add в Rider Components, TabBar на SF Pro)
+const sf = (nm = 'SF Pro') => { const t = T('Label', { characters: 'x' }); t.fontName = { family: nm, style: 'Medium' }; return t; };
+{ const { f, p, first: a } = await one(F('Tab', sf())); eq('35 шрифт мастера загружен до вставки', [a.THROW, a.done?.[0].result, a.warn], [undefined, 'added', []]);
+  const q5 = mk('🚧 Alt · construction', 'Alt'); f.pages.push(q5); eq('36 перестановка карточки с текстом мастера', [(await run(f, 'add', q5, 'Controls')).THROW, (await run(f, 'sync')).THROW, (await run(f, 'add', p, 'Inputs')).THROW, uc(f).cards.length], [undefined, undefined, undefined, 2]); }
+{ const { f, first: a } = await one(F('Tab', sf('Нет'))); eq('37 шрифта нет — warn, превью пустое', [a.THROW, a.warn.length, f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children.length], [undefined, 1, 0]); }
+{ const t = sf('Roboto'); t.mode = 'SF Pro'; const { f, first: a } = await one(F('Tab', t)); eq('37а у экземпляра другой шрифт (режим) — загружен', [a.THROW, a.warn, f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children.length], [undefined, [], 1]); }
+{ const t = sf('Roboto'); t.mode = 'Нет'; const { f, first: a } = await one(F('Tab', t)); eq('37б шрифта экземпляра нет — warn, экземпляр убран', [a.THROW, a.warn.length, f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').children.length], [undefined, 1, 0]); }
+{ const { f, p } = await one(); f.bc.findOne(x => x.name === 'Preview' && x.parent.name === 'Card · Chip').appendChild(sf('Нет')); eq('38 незагружаемый шрифт на витрине — отказ до записи', [/Нет Medium/.test((await run(f, 'add', p, 'Inputs')).THROW), cats(f).children.map(c => c.name)], [true, ['Category · Controls']]); }
 console.log(fails ? `ошибок: ${fails}` : 'все случаи прошли'); process.exit(fails ? 1 : 0);
