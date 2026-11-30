@@ -54,6 +54,9 @@
     "auditPrototypes": {
       "Прототип · OptionRow · день": "2804:1504",
       "Прототип · OptionRow · ночь": "2804:1646"
+    },
+    "auditPrototypeSet": {
+      ".OptionRow Switch · prototype": "2875:2978"
     }
   },
   "decisions": [
@@ -97,19 +100,21 @@
     }
   ],
   "openQuestions": [
-    "Тон строки отмены: нейтральная или Destructive (в.1) — PD",
+    "Тон строки отмены: нейтральная или Destructive, только у строки с шевроном (в.1) — PD",
     "Вертикальные отступы: space-16 / 12 / 20 — Standards",
     "Минимальная высота (токена зоны нажатия нет) — Standards",
     "Логотип карты в Leading — пробел Rider Icons",
-    "Trailing Button: ButtonInline 36 вместо Button (строка 68 против 88) — Standards",
+    "Trailing Button: ButtonInline 36 вместо Button (строка 56 против 88) — Standards",
     "Show Trailing или Show Chevron — Standards",
-    "Стык с MenuRow (AID-118)"
+    "Стык с MenuRow (AID-118)",
+    "Состояния Disabled и Skeleton (в.7) — PD",
+    "Нажатие на строку «Показать водителю, где я»: сразу переключает Switch или открывает шторку (Product Logic C10) — не решено"
   ],
   "reviewRoute": null,
   "sourcePath": null,
   "status": "pending",
   "created": "2026-11-27",
   "author": "sergej",
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "pr": 667
 }
