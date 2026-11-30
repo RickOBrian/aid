@@ -107,8 +107,8 @@ if (mode === 'construction') {
 function topOf(n) { let p = n; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p; }
 // ближайший блок по имени фрейма «4. Сборка», иначе секция
 function blockOf(n) { let p = n.parent; while (p && p.type !== 'PAGE') { if (/^\d{1,2}\. /.test(p.name)) return (topOf(p).name.slice(0, 24) + ' › ' + p.name).slice(0, 50); p = p.parent; } return topOf(n).name.slice(0, 30); }
-// внутри блока 8 на любой глубине: ближайший номер может быть пунктом «3. Имя»
-function inBlock8(n) { let p = n.parent; while (p && p.type !== 'PAGE') { if (/^8\. /.test(p.name)) return true; p = p.parent; } return false; }
+// блок — самый внешний нумерованный предок: «3. Пункт» в блоке 8 — блок 8, «8. Пункт» в блоке 5 — блок 5
+function inBlock8(n) { let outer = ''; for (let p = n.parent; p && p.type !== 'PAGE'; p = p.parent) if (/^\d{1,2}\. /.test(p.name)) outer = p.name; return /^8\. /.test(outer); }
 function inAudit(n) { return auditSections.includes(topOf(n)); }
 
 const masters = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
