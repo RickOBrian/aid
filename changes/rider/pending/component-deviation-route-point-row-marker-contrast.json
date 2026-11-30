@@ -18,8 +18,9 @@
   "pr": 611,
   "figma": {
     "fileKey": "79UryRdexwKAv8vDIV5v4v",
-    "auditPrototypes": {
-      ".Route Point Row · audit": "2341:95"
+    "constructionPage": "2520:4949",
+    "components": {
+      "Route Point Row": "2520:4951"
     }
   },
   "created": "2026-11-30",

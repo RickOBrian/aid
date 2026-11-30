@@ -11,15 +11,16 @@
   "status": "temporary",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-route-point-row.json",
-  "decidedBy": "sergej, 2026-11-26: «пока нет, будет исключением»; исключение принято Standards 26.11",
+  "decidedBy": "sergej, 2026-11-26: «пока нет, будет исключением»; Standards приняла исключение 26.11; слова PD нет — вопрос PD через Штаб 2026-11-30, до ответа temporary",
   "task": "designer-34",
   "taskKey": "AID-95",
   "issue": 598,
   "pr": 611,
   "figma": {
     "fileKey": "79UryRdexwKAv8vDIV5v4v",
-    "auditPrototypes": {
-      ".Route Point Row · audit": "2341:95"
+    "constructionPage": "2520:4949",
+    "components": {
+      "Route Point Row": "2520:4951"
     }
   },
   "created": "2026-11-26",
