@@ -1,7 +1,7 @@
 ---
 name: persefona-figma-lint
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   kind: protocol
   status: draft
   owner: design-system-team
@@ -19,7 +19,7 @@ description: >
 
 # persefona-figma-lint
 
-> Статус: Draft · v0.3.0 · обновлено 2026-11-30
+> Статус: Draft · v0.3.1 · обновлено 2026-11-30
 
 Задача persefona-11 / AID-110 (issue #638). Слово PD 2026-11-26 «1, 8, 2,
 5 — заводи». Куратор — PD. Закрывает «Автоматизацию» §9
@@ -149,6 +149,8 @@ D3), `figmaTable` в JSON и колонки таблицы (`changelog-guide`), 
 
 ## 5. Changelog
 
+- **0.3.1** — 2026-11-30. Сравнение имён вынесено в `SC_key` общего блока
+  отбора, поведение прежнее.
 - **0.3.0** — 2026-11-30. L22: отбор страниц общий с `ds-showcase-add`
   (§6.10), поиск без захода в экземпляры, ⚠️ у устаревшего, опубликованные
   без карточки — `error` (PD 2026-11-30). Флаг `SHOWCASE` по-прежнему
