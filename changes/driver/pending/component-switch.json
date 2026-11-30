@@ -109,7 +109,8 @@
     "auditPage": null,
     "componentPage": "194:3098",
     "components": {
-      "switch": "89:3083"
+      ".Switch": "570:124",
+      "switch (библиотечный, не трогать)": "89:3083"
     },
     "input": {
       "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
@@ -138,6 +139,22 @@
       "must": 0,
       "verdict": "принято",
       "block10": "633:10982"
+    },
+    "auditSection": "620:1154",
+    "componentKey": "16fb1bd506e0a871ca417e59472a500e163a41b1",
+    "guide": "570:125",
+    "guideBlocks": {
+      "1": "570:135",
+      "2": "633:10920",
+      "3": "633:10932",
+      "4": "570:166",
+      "5": "633:10942",
+      "6": "633:10952",
+      "7": "633:10962",
+      "8": "633:10972",
+      "10": "633:10982",
+      "11": "633:10992",
+      "cover": "570:127"
     }
   },
   "relatedTokenChanges": [],
@@ -145,5 +162,25 @@
   "sourcePath": "pages/aid-portal/components/Switch.tsx",
   "status": "pending",
   "created": "2026-10-27",
-  "author": "arturuxui"
+  "author": "arturuxui",
+  "taskKey": "AID-LU-22",
+  "issue": 482,
+  "task": "designer-16",
+  "pr": 484,
+  "decisions": [
+    {
+      "date": "2026-11-30",
+      "by": "arturuxui",
+      "quote": "Да, добавь Pressed",
+      "where": "чат Designer · Switch"
+    },
+    {
+      "date": "2026-10-30",
+      "by": "arturuxui",
+      "quote": "цитаты нет, решение из блока 8 аудита (620:1154): Disabled — значение оси State; Focused и Hovered в Figma не делаем"
+    }
+  ],
+  "openQuestions": [
+    "Контраст thumb на треке Checked=False < 4,5:1 (tokenGaps) — хозяин PD, блок 3/5"
+  ]
 }
