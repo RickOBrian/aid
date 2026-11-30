@@ -1,0 +1,48 @@
+{
+  "id": "token-rider-icon-quaternary",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Rider Colors/Semantic",
+  "collectionName": "rider-colors-semantic",
+  "product": "rider",
+  "task": "designer-47 · AID-119 (issue #672)",
+  "changeSummary": "Новая переменная Icon/Quaternary — цвет шеврона (компонент MenuRow, AID-118). Значения Day и Night — как у Background/Quaternary. Шевроны других компонентов сейчас не переводятся.",
+  "status": "pending",
+  "created": "2026-11-30",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "minor",
+  "questionnaire": {
+    "artifact": "Rider Colors/Semantic (color-sem)",
+    "semverType": "minor — предложение исполнителя, отдельным словом PD не подтверждено; итог на release-gate",
+    "proposedVersion": "2.2.0 → 2.3.0 (в Figma последняя версия 2.2.0, в репо 1.12.0 — догоняет PR #589)",
+    "changelog": true,
+    "dependencies": "Core не меняется; зависимых компонентов до сборки MenuRow нет"
+  },
+  "decisions": [
+    {
+      "by": "PD",
+      "date": "2026-11-27",
+      "quote": "Нужен новый токен (в будущем шевроны на него переведем). Это будет Icon/Quaternary, он в лайт и дарк моде будет по значениям аналогично Background/Quaternary. Красить MenuRow будем в Icon/Quaternary"
+    },
+    {
+      "by": "PD",
+      "date": "2026-11-30",
+      "quote": "#0F0F1F 54%",
+      "about": "Ночное значение, ответ на анкету: предупреждение о контрасте 1,1:1 на #202024 и варианты (#FFFFFF 26 %, #FFFFFF 38 %, Icon/Tertiary) показаны"
+    }
+  ],
+  "proposedChanges": [
+    {
+      "kind": "added",
+      "description": "Добавлена переменная Icon/Quaternary — цвет шеврона (компонент MenuRow)",
+      "details": "Icon/Quaternary: Day #0F0F1F 26%, Night #0F0F1F 54% (значения как у Background/Quaternary)\nscopes SHAPE_FILL"
+    }
+  ],
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableId": "VariableID:1925:219",
+    "tableRow": "1925:220",
+    "changelogRow": "1908:296"
+  },
+  "publish": "Rider Tokens не опубликован; публикует инженер-человек."
+}
