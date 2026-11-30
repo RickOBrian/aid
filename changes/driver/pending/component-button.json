@@ -251,7 +251,25 @@
       "ButtonTextFloating": "635:6210",
       "ButtonIconFloating": "635:6284"
     },
-    "changelogSection": "635:6136"
+    "changelogSection": "635:6136",
+    "block8Screens": {
+      "fileKey": "DWkoFKuKOwhHDHlfJmz1qG",
+      "screens": {
+        "Платное ожидание": [
+          "4432:21101",
+          "4432:22799"
+        ],
+        "Отмена заказа": [
+          "4432:19911",
+          "4432:22784"
+        ],
+        "Предложение заказа": [
+          "4432:23262",
+          "4432:22825"
+        ]
+      }
+    },
+    "checkTable": "I555:1016;61:266;641:1089"
   },
   "relatedTokenChanges": [],
   "reviewRoute": "/components/button",
@@ -290,6 +308,12 @@
       "by": "arturuxui",
       "quote": "Да, оба",
       "about": "Pressed в наборах и публикация «соответствует»"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "arturuxui",
+      "quote": "Давай полностью придерживаться стандартов PD. … Разошли чатам задание довести сборки до гайда.",
+      "about": "передано через Designer · Rework"
     }
   ],
   "openQuestions": [
