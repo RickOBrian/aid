@@ -108,7 +108,7 @@
     "Show Trailing или Show Chevron — Standards",
     "Стык с MenuRow (AID-118)",
     "Состояния Disabled и Skeleton (в.7) — PD",
-    "Нажатие на строку «Показать водителю, где я»: сразу переключает Switch или открывает шторку (Product Logic C10) — не решено"
+    "Trailing=Switch: сверка с Product Logic C10 — открыта"
   ],
   "reviewRoute": null,
   "sourcePath": null,
