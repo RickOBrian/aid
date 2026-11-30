@@ -9,7 +9,9 @@
   "changeSummary": "BadgeDot Rider: точка-индикатор без числа (алиасы MiniNotification / mini_notification, как в Driver). Один тон — Accent, размер 12×12, без отбивки; место точки решает компонент-носитель, не BadgeDot. Предаудит 2026-11-27: черновик 2696:28840 — фрейм 12×12 на Archive, аналога в Rider Components нет. Пара к BadgeCount (AID-116): общий токен фона Background/Accent.",
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
-  "relatedTokenChanges": [],
+  "relatedTokenChanges": [
+    "token-rider-background-accent-description"
+  ],
   "task": "designer-45",
   "taskKey": "AID-117",
   "issue": 657,
@@ -140,7 +142,8 @@
     }
   ],
   "openQuestions": [
-    "Анимация появления и исчезновения точки не задана; точка на фото и карте не разобрана — продукт (Product Logic), блоки 2 и 5 гайда"
+    "Анимация появления и исчезновения точки не задана; точка на фото и карте не разобрана — продукт (Product Logic), блоки 2 и 5 гайда",
+    "Контраст точки к иконке под ней днём: Background/Accent к Icon/Primary 2,37:1 < 3:1 — ждёт PD (в вопрос 6 эта пара не входила)"
   ],
   "status": "pending",
   "created": "2026-11-27",

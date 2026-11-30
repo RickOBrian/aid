@@ -5,7 +5,7 @@
   "artifact": "badge-dot",
   "product": "rider",
   "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (WCAG 1.4.11)",
-  "actual": "Night: точка Background/Accent #8548FF к Background/Secondary — 2,96:1, к Background/Primary — 3,38:1. Day — в норме. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v, блок 3 аудита 2777:27930.",
+  "actual": "Night: точка Background/Accent #8548FF к Background/Secondary — 2,96:1, к Background/Primary — 3,38:1. Day к фону — в норме: 5,65:1 и 5,18:1. Не входит в отклонение и ждёт PD: Day, точка #8526FF к иконке под ней Icon/Primary (#0F0F1F 87 %) — 2,37:1. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v, блок 3 аудита 2777:27930.",
   "reason": "Решение PD: ночью на Background/Secondary точка остаётся как есть, без отдельного ночного тона и без отбивки (AID-117, блок 8 аудита, вопрос 6).",
   "quote": "Оставляем",
   "status": "accepted",
@@ -16,5 +16,6 @@
   "issue": 657,
   "pr": 671,
   "created": "2026-11-30",
-  "author": "sergej"
+  "author": "sergej",
+  "updated": "2026-11-30"
 }
