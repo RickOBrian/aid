@@ -151,6 +151,12 @@
       "by": "пользователь (чат Designer)",
       "quote": "Внеси два коммента Вали в секции",
       "replaces": "зазор линии до флажка (палочка на пиксель раньше: Finish Line Top paddingBottom space-1); маркеры Icon/Secondary → Icon/Tertiary — контраст ниже нормы днём, открыто"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "пользователь (чат Designer)",
+      "quote": "Все три Tertiary",
+      "replaces": "маркеры Icon/Secondary (Standards 26.11) — временное исключение до слова PD"
     }
   ],
   "updated": "2026-11-30"
