@@ -122,7 +122,7 @@
   ],
   "openQuestions": [
     "Описание Background/Accent «для свитчеров» — заявка token-change-gate, хозяин Designer · Components (блок 8, вопрос 9, узел 2717:660)",
-    "Стык с MenuRow AID-106: экземпляр перед шевроном или слот trailing — решает аудит MenuRow (блок 8, вопрос 10, узел 2717:672)"
+    "Стык с MenuRow AID-118: экземпляр перед шевроном или слот trailing — решает аудит MenuRow (блок 8, вопрос 10, узел 2717:672)"
   ],
   "status": "pending",
   "created": "2026-11-27",
