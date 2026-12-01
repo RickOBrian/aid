@@ -86,7 +86,9 @@
     }
   ],
   "openQuestions": [
-    "Размеры 16 / 32 и длительности — пробелы токенов, одной анкетой PD"
+    "Размеры 16 / 32 и длительности — пробелы токенов, одной анкетой PD",
+    "Кадры .Spinner/Arc с переходами After delay → Smart Animate в мастере (как у Rider) при правиле «анимация — кнопкой Превью в Presentbook, без прототипов» (persefona-figma-pages §6.9); превью в Presentbook — задача Developer. Хозяин — Standards",
+    "Переход кадров через ±180° (Rotor −180° → +120°): проверить в Present на сборке, что Smart Animate не откатывает дугу назад"
   ],
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
