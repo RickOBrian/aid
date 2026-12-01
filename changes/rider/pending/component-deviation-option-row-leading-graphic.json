@@ -1,0 +1,21 @@
+{
+  "id": "component-deviation-option-row-leading-graphic",
+  "type": "component",
+  "exceptionType": "architecture",
+  "artifact": "option-row",
+  "product": "rider",
+  "standard": "skills/_shared — ds-component-architecture-guide §6 ListRow: в leading Icon 24 или IconSurface",
+  "actual": "Leading допускает графику 24 (логотип платёжной карты) вместо Icon 24 / IconSurface. До логотипов (AID-126) — ic_placeholder. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v, мастер аудита 2799:893, блок 3 2798:70.",
+  "reason": "Решение PD 2026-11-27 на анкету 2, пункт 2а: leading — слот (Icon 24 или графика 24).",
+  "quote": "2 а",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/rider/pending/component-deviation-option-row-leading-graphic.json",
+  "decidedBy": "Principal Designer, 2026-11-27 («2 а»); запись — по ответу Standards 2026-12-01, «соответствует» ждёт Standards",
+  "taskKey": "AID-106",
+  "issue": 624,
+  "pr": 667,
+  "created": "2026-12-01",
+  "author": "sergej",
+  "updated": "2026-12-01"
+}

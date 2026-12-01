@@ -129,42 +129,42 @@
       "date": "2026-12-01",
       "by": "Standards",
       "about": "в.4 отступы — ответ Standards 2026-12-01 на запрос приёмки аудита (блок 8)",
-      "quote": "а, space-16",
+      "quote": "а, space-16: норма числа не задаёт, ряд с отступом адреса Route Point Row; MenuRow space-20 — решение PD 6а, не образец.",
       "status": "Принято"
     },
     {
       "date": "2026-12-01",
       "by": "Standards",
       "about": "в.5 минимальная высота — ответ Standards 2026-12-01 на запрос приёмки аудита (блок 8)",
-      "quote": "ни а, ни б: space-48 — не size-токен (core-space-tokens-guide: spacing-N ≠ size-N). Убери minHeight: при space-16 строка и так ≥ 56",
+      "quote": "ни а, ни б: space-48 — не size-токен (core-space-tokens-guide: spacing-N ≠ size-N). Убери minHeight: при space-16 строка и так ≥ 56.",
       "status": "Принято"
     },
     {
       "date": "2026-12-01",
       "by": "Standards",
       "about": "в.6 логотип, задача AID-126 — ответ Standards 2026-12-01 на запрос приёмки аудита (блок 8)",
-      "quote": "а: заявка на иконку с номером AID; до неё Show Leading=False или ic_placeholder",
+      "quote": "а: заявка на иконку с номером AID; до неё Show Leading=False или ic_placeholder. «Графика 24» вместо Icon 24 / IconSurface — should, запись по слову PD 2а.",
       "status": "Принято"
     },
     {
       "date": "2026-12-01",
       "by": "Standards",
       "about": "в.7 кнопка — ответ Standards 2026-12-01 на запрос приёмки аудита (блок 8)",
-      "quote": "а, ButtonInline",
+      "quote": "а, ButtonInline; пробел списка slot-content в §6 — правлю я. Зона касания не меньше 44 / 48 — расширять.",
       "status": "Принято"
     },
     {
       "date": "2026-12-01",
       "by": "Standards",
       "about": "в.8 свойство — ответ Standards 2026-12-01 на запрос приёмки аудита (блок 8)",
-      "quote": "а, Show Trailing (listrow-zones), в мастер сейчас",
+      "quote": "а, Show Trailing (listrow-zones), в мастер сейчас.",
       "status": "Принято"
     },
     {
       "date": "2026-12-01",
       "by": "Standards",
       "about": "в.9 контраст — ответ Standards 2026-12-01 на запрос приёмки аудита (блок 8)",
-      "quote": "а: should, запись + моё «соответствует» при сдаче записи, слово PD не нужно",
+      "quote": "а: should, запись + моё «соответствует» при сдаче записи, слово PD не нужно.",
       "status": "Принято"
     }
   ],
