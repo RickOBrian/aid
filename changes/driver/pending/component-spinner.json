@@ -164,7 +164,13 @@
     "auditArchive": "717:4458",
     "changelogSection": "724:1038",
     "changelogTable": "724:1109",
-    "auditSectionInner": "690:3"
+    "auditSectionInner": "690:3",
+    "usedIn": {
+      ".ButtonText": "550:520",
+      ".ButtonTextFloating": "564:4159",
+      ".ButtonIconFloating": "551:118",
+      "note": "Button AID-LU-23 перевёл State=Loading на Spinner Size=24, 30 экземпляров (737:2417…737:2533), 2026-12-01"
+    }
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
