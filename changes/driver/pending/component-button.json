@@ -171,8 +171,17 @@
           "property": "rotation 0→360°",
           "easing": "linear",
           "repeat": "infinite",
-          "duration": "нет токена — loading-spinner-cycle, ждёт PD"
-        }
+          "duration": "нет токена — loading-spinner-cycle, ждёт PD",
+          "reducedMotion": "без вращения"
+        },
+        "mechanism": "иконка spinner Driver Icons 1711:8 цвета содержимого варианта по центру; подпись, иконка и бейдж — opacity 0; ширина кнопки сохраняется; нажатия заблокированы",
+        "a11y": "занято: aria-busy / iOS updatesFrequently + label / Compose semantics; подпись для скринридера не меняется",
+        "motion": "время цикла — пробел токена tokenGaps[loading-spinner-cycle] (аналог Rider Duration/Loop, значения нет, решение PD); при reduced-motion — без вращения",
+        "appliesTo": [
+          "ButtonText",
+          "ButtonTextFloating",
+          "ButtonIconFloating"
+        ]
       }
     },
     "componentGaps": [],
