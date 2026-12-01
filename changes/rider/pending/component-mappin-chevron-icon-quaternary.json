@@ -1,0 +1,45 @@
+{
+  "id": "component-mappin-chevron-icon-quaternary",
+  "type": "component",
+  "product": "rider",
+  "status": "pending",
+  "changeType": "changed",
+  "artifact": "MapPin",
+  "componentId": "map-pin",
+  "changeSummary": "Шеврон Arrow в подписи адреса MapPin — Icon/Quaternary вместо Icon/Tertiary у eta/default, eta/loading, no-eta/default и question/default. Свойства, размеры и варианты прежние. Мастер ещё не опубликован («Не опубликовано» в чейнжлоге Figma): при первом релизе изменение может войти в него, итоговый импакт — на границе релиза (release-gate).",
+  "currentVersion": null,
+  "proposedSemVerImpact": "patch",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "changed",
+    "impact": "patch",
+    "description": "MapPin: шеврон в подписи адреса — Icon/Quaternary вместо Icon/Tertiary"
+  },
+  "relatedTokenChanges": [
+    "token-rider-icon-quaternary",
+    "token-deviation-icon-quaternary-contrast"
+  ],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "task": "designer-49",
+  "taskKey": "AID-122",
+  "issue": 692,
+  "decisions": [
+    {
+      "date": "2026-11-30",
+      "by": "Principal Designer",
+      "quote": "4 да",
+      "question": "Тип версии MapPin: patch (совет), minor или решить на релизе"
+    }
+  ],
+  "created": "2026-11-30",
+  "author": "Sergey AI",
+  "pr": 702,
+  "figma": {
+    "fileKey": "79UryRdexwKAv8vDIV5v4v",
+    "components": {
+      "MapPin": "1011:9348"
+    },
+    "changelogSection": "1021:10259"
+  }
+}
