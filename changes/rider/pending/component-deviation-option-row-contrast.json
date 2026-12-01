@@ -11,7 +11,7 @@
   "status": "accepted",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-deviation-option-row-contrast.json",
-  "decidedBy": "Standards, 2026-12-01 (ответ на вопрос 9 аудита); «соответствует» по этой записи — ждёт Standards",
+  "decidedBy": "Standards, 2026-12-01 (ответ на вопрос 9 аудита); «соответствует» — Standards, 2026-12-01",
   "taskKey": "AID-106",
   "issue": 624,
   "pr": 667,
