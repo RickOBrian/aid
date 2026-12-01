@@ -11,7 +11,8 @@
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
   "relatedTokenChanges": [
-    "token-rider-icon-quaternary"
+    "token-rider-icon-quaternary",
+    "token-rider-background-secondary-pressed"
   ],
   "task": "designer-46",
   "taskKey": "AID-118",
@@ -146,12 +147,20 @@
       "date": "2026-12-01",
       "by": "куратор задачи, в чате AID-118",
       "about": "Слой Pressed 12 % — над заливкой, под содержимым, во всех вариантах (component-states-guide §2.1); ответ на «Снять вопросы 11, 15, 23, 31, взять 14а и 17а, опустить слой Pressed?» (блок 8, вопрос 33, узел 3099:3359)",
-      "quote": "Да, всё так"
+      "quote": "Да, всё так",
+      "status": "заменено решением PD 2026-12-01 (AID-124)"
     },
     {
       "date": "2026-11-30",
       "by": "исполнитель",
       "about": "Вопрос 9 снят: токен Icon/Quaternary создан и опубликован в AID-119 (PR #678), сверено в подключённой библиотеке (блок 8, вопрос 9, узел 2819:1913)"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "PD",
+      "about": "Pressed у Row — токен Background/Secondary Pressed наложением вместо слоя 12 %; на вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?» (Row: MenuRow, OptionRow, Route Point Row) — «Да, на Primary»; чат 🎨 Rider, запись token-rider-background-secondary-pressed.json (PR #718, #719)",
+      "quote": "нужно еще во все Row подставить",
+      "replaces": "Слой Pressed под содержимым (блок 8, вопрос 33)"
     }
   ],
   "openQuestions": [
