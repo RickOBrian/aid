@@ -6,7 +6,7 @@
   "artifact": "Spinner",
   "componentId": "spinner",
   "product": "driver",
-  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские. Tone — на переменных Icons/* (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*).",
+  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -20,22 +20,39 @@
     "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9; образец — Rider Components 79UryRdexwKAv8vDIV5v4v, набор Spinner 1033:150, .Spinner/Arc 1033:4; геометрия дуги — Driver Icons AwRpEGfyeNjRbZP8KGG1wy, spinner 1711:8",
     "tokensRequired": [
       "Icons/Primary",
+      "Icons/Primary Inverted",
       "Icons/Secondary",
       "Icons/Accent",
+      "Icons/Warning",
       "Icons/Primary Light Ind",
       "Icons/Primary Dark Ind"
     ],
     "variants": {
       "Spinner": {
-        "Size": ["16", "24", "32"],
-        "Tone": ["Primary", "Secondary", "Accent", "Primary Light Ind", "Primary Dark Ind"]
+        "Size": [
+          "16",
+          "24",
+          "32"
+        ],
+        "Tone": [
+          "Primary",
+          "Primary Inverted",
+          "Secondary",
+          "Accent",
+          "Warning",
+          "Primary Light Ind",
+          "Primary Dark Ind"
+        ]
       },
       ".Spinner/Arc": {
         "Step": "00–23"
       },
-      "note": "Неинтерактивный компонент: состояний нет (Pressed, Disabled не применимы). Соответствие тонов Rider → Driver: Icon/Primary → Icons/Primary, Icon/Secondary → Icons/Secondary, Icon/Accent → Icons/Accent, Icon/Constant White → Icons/Primary Light Ind, Icon/Constant Black → Icons/Primary Dark Ind. Тоны Primary Inverted и Warning (нужны Button) — вопрос аудита."
+      "note": "Неинтерактивный компонент: состояний нет (Pressed, Disabled не применимы). Соответствие тонов Rider → Driver: Icon/Primary → Icons/Primary, Icon/Secondary → Icons/Secondary, Icon/Accent → Icons/Accent, Icon/Constant White → Icons/Primary Light Ind, Icon/Constant Black → Icons/Primary Dark Ind. Сверх аналогов Rider — Primary Inverted и Warning (нужны Button: Loading на primary и destructive). Концы дуги плоские, как у иконки Driver (у Rider — круглые)."
     },
-    "modes": ["day", "night"],
+    "modes": [
+      "day",
+      "night"
+    ],
     "valueKinds": {
       "colors": "semantic-token",
       "size": "token-gap",
@@ -45,7 +62,12 @@
       "icon-size: размеры 16 / 24 / 32 — в Driver нет коллекции Icon Size (у Rider — Icon Size)",
       "motion: цикл вращения и цикл дуги — в Driver нет Duration/* (у Rider — Duration/Loop 2000 мс linear, Duration/Loop Pulse 1500 мс); связано с #582 и пробелом loading-spinner-cycle Button"
     ],
-    "unsupportedStates": ["Pressed", "Disabled", "Hovered", "Focused"],
+    "unsupportedStates": [
+      "Pressed",
+      "Disabled",
+      "Hovered",
+      "Focused"
+    ],
     "namingException": false,
     "architectureException": false,
     "confidence": "medium",
@@ -56,10 +78,14 @@
       "date": "2026-12-01",
       "by": "arturuxui",
       "quote": "Давай сделаем так же, как в Rider: 1. Отдельно анимированная версия .Spinner/Arc. Векторы можешь отрисовать сам, взяв за основу иконку spinner, как пример дуги и ее исходных размеров. 2. Отдельно компонент Spinner с размерами 16, 24 и 32 и цветами. У нас имена переменных отличаются, но попробуй найти соответствующие. Если что, спроси у меня. И да, заводи страницу 👀 Spinner · audit"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Добавь Primary Inverted и Warning, концы плоские"
     }
   ],
   "openQuestions": [
-    "Тоны Primary Inverted и Warning сверх аналогов Rider — нужны Button (Loading на primary и destructive)",
     "Размеры 16 / 32 и длительности — пробелы токенов, одной анкетой PD"
   ],
   "figma": {
@@ -68,6 +94,7 @@
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
+  "pr": 712,
   "status": "pending",
   "created": "2026-12-01",
   "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui"
