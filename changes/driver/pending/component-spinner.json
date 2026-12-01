@@ -90,12 +90,46 @@
   ],
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "url": "https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/"
+    "url": "https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/",
+    "auditPage": "690:2",
+    "auditSection": "690:3",
+    "auditBlocks": {
+      "header": "690:96",
+      "cover": "691:38",
+      "0": "691:48",
+      "1": "691:58",
+      "2": "691:68",
+      "3": "691:78",
+      "4": "691:88",
+      "5": "691:98",
+      "6": "691:108",
+      "7": "691:118",
+      "8": "691:128"
+    },
+    "auditPrototypes": {
+      ".Spinner · audit": "692:99",
+      "prototype": "694:465"
+    },
+    "input": [
+      {
+        "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+        "node": "672:1247"
+      },
+      {
+        "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
+        "node": "1711:8"
+      },
+      {
+        "fileKey": "79UryRdexwKAv8vDIV5v4v",
+        "node": "1033:150"
+      }
+    ]
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
   "pr": 712,
   "status": "pending",
   "created": "2026-12-01",
-  "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui"
+  "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui",
+  "updated": "2026-12-01"
 }
