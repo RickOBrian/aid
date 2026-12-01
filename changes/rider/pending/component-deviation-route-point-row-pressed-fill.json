@@ -7,11 +7,11 @@
   "standard": "skills/_shared/standards/component-states-guide.md 1.4.0 §2.1 — Pressed: слой цвета содержимого 12 % поверх фона, не отдельная заливка",
   "actual": "Route Point Row (код RoutePointRow), State=Pressed: заливка строки Background/Secondary — мастер 2520:5004 / 2520:5020 / 2520:5040, цвет фейда 2520:5017 / 2520:5037 / 2520:5053 (в аудите — прототип 2341:50 / 2341:65 / 2341:80, теперь в Archive). Действует на iOS и web; Android — ripple по §2.1, под исключение не попадает.",
   "reason": "Как у List Item 259:3755 — единый вид нажатия ячеек Rider, пока Row-ячейки не приведены к component-states-guide §2.1.",
-  "recommendation": "Снимается одним шагом с приведением Row-ячеек Rider — OptionRow (AID-106), MenuRow (AID-118), RoutePointRow — к component-states-guide §2.1. Утверждает и вносит в реестр отличий Rider Standards (после #329). Standards 2026-12-01 правит listrow-states (токен заливки вместо слоя разрешён PD), токен — AID-124: после них свериться, нужно ли исключение.",
+  "recommendation": "Снимается одним шагом с приведением Row-ячеек Rider — OptionRow (AID-106), MenuRow (AID-118), RoutePointRow — к component-states-guide §2.1. Вносит в реестр отличий Rider Standards (после #329). Правило строк #714 (слой или токен заливки) исключения не отменяет: Background/Secondary — не токен состояния. Публикация и версия — отдельным словом PD.",
   "status": "temporary",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-route-point-row.json",
-  "decidedBy": "sergej, 2026-11-26: «пока нет, будет исключением»; Standards приняла исключение 26.11; PD 2026-12-01 в чате Штаба на вопрос «исключения для публикации: 1) Pressed на Background/Secondary вместо слоя 12 %, пока не приведён Row; 2) маркеры Icon/Tertiary — контраст 2,49:1 при норме 3:1. Какие принять?» — «Принять оба» (передано Штабом, запись в «Решения PD» — PR Штаба; на 2026-12-01 на main её нет — статус accepted после неё).",
+  "decidedBy": "Principal Designer, 2026-12-01 (вопрос 55, через Штаб): принято, по Pressed — временно, пока не приведён Row; docs/hub/BOARD.md «Решения PD» 2026-12-01 (#715). До этого: sergej, 2026-11-26 «пока нет, будет исключением»; Standards приняла исключение 26.11",
   "task": "designer-34",
   "taskKey": "AID-95",
   "issue": 598,
@@ -26,5 +26,5 @@
   "created": "2026-11-26",
   "author": "sergej",
   "updated": "2026-12-01",
-  "quote": "Принять оба"
+  "quote": "«Принять оба» — на вопрос «Route Point Row (AID-95), исключения для публикации: 1) Pressed на Background/Secondary вместо слоя 12 %, пока не приведён Row; 2) маркеры Icon/Tertiary — контраст 2,49:1 при норме 3:1. Какие принять?»"
 }
