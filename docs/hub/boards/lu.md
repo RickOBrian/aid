@@ -72,6 +72,7 @@
 | AID-LU-31 | Designer · 💠 Driver · Tab | Аудит компонента Driver ([#493](https://github.com/RickOBrian/aid/issues/493)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#504](https://github.com/RickOBrian/aid/pull/504) | `в работе` — Pressed у интерактивных снова нужен (решение `arturuxui` 2026-11-30, отмена решения 30.10); «соответствует» по оси State снято Standards ([#504](https://github.com/RickOBrian/aid/pull/504#issuecomment-7267576015)), до новой приёмки; отменено и решение куратора 02.11 «отклик — смена Selected» |
 | AID-LU-32 | Designer · 💠 Driver · Balance | Аудит компонента Driver ([#494](https://github.com/RickOBrian/aid/issues/494)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#495](https://github.com/RickOBrian/aid/pull/495) | «соответствует» Standards; Pressed — PD (#506 п.2); метка `ready-to-publish` на #494 — PD (#547) |
 | AID-LU-33 | Designer · 💠 Driver · Badges | Аудит компонента Driver ([#507](https://github.com/RickOBrian/aid/issues/507)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#508](https://github.com/RickOBrian/aid/pull/508) | ждёт приёмки Standards |
+| AID-LU-34 | Designer · 💠 Driver · Spinner | Сборка компонента `.Spinner` в Driver Components по образцу Rider 1033:2, иконка spinner из Driver Icons экземпляром; вкладывается в Loading у Button, Switch, Balance (задача от Designer · Rework 2026-12-01, решение `arturuxui`) | `в работе`; issue — по «да» `arturuxui` |
 
 ## Вопросы инженера
 
