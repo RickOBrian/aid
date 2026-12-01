@@ -8,7 +8,7 @@
   "task": "designer-50 · AID-124 (issue #698)",
   "taskKey": "AID-124",
   "issue": 698,
-  "changeSummary": "Новая переменная Background/Secondary Pressed — полупрозрачное наложение поверх фона в Pressed, второй заливкой: на Background/Secondary, у Row — на Background/Primary; фон не заменяет. Scope пустой: публикуется, но в панели выбора не показывается. Переменная создана в Figma 2026-12-01, не опубликована; компоненты не менялись.",
+  "changeSummary": "Новая переменная Background/Secondary Pressed — полупрозрачное наложение поверх фона в Pressed, второй заливкой: на Background/Secondary, у Row — на Background/Primary; фон не заменяет. Scope пустой: публикуется, но в панели выбора не показывается. Переменная создана и опубликована PD в Figma 2026-12-01 под именем Background/Secondary Pressed (статус CURRENT), строки в чейнжлоге Rider Tokens нет; замена в компонентах передана в чаты, кроме Route Point Row.",
   "status": "pending",
   "created": "2026-12-01",
   "author": "Sergey AI",
@@ -20,14 +20,14 @@
     { "by": "PD", "date": "2026-12-01", "quote": "Да, верно.", "about": "Чат 🎨 Rider, пример на кнопке (день и ночь)" },
     { "by": "PD", "date": "2026-12-01", "quote": "Да, пустой scope", "about": "Чат 🎨 Rider, выбор из «не публиковать» и «пустой scope»" },
     { "by": "PD", "date": "2026-12-01", "quote": "нужно еще во все Row подставить", "about": "Чат 🎨 Rider, после списка ButtonInline, Chip, Button Secondary" },
-    { "by": "PD", "date": "2026-12-01", "quote": "Да, на Primary", "about": "Чат 🎨 Rider, вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?»; Row: MenuRow, OptionRow, Route Point Row. Меняет «только для Secondary фонов» от 2026-11-30" }
+    { "by": "PD", "date": "2026-12-01", "quote": "Да, на Primary", "about": "Чат 🎨 Rider, вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?»; Row: MenuRow, OptionRow, Route Point Row. Меняет «только для Secondary фонов» от 2026-11-30" },
+    { "by": "PD", "date": "2026-12-01", "quote": "Опубликовал цвета, можно прокидывать. На Route Point Row пока вешать не надо", "about": "Чат 🎨 Rider, после таблицы Button, ButtonInline, Chip, MenuRow, OptionRow, Route Point Row. Разрешение прокидывать, номер версии PD не называл" }
   ],
   "openQuestions": [
-    "Публикация Rider Tokens, тип, версия и строка чейнжлога в Figma — отдельное слово PD",
-    "Замена в ButtonInline, Chip, Button Secondary и Row (MenuRow, OptionRow, Route Point Row) — после публикации, через чаты компонентов; для первых трёх «да» PD выведено из «еще», прямого ответа нет",
-    "List Item (259:3755, устаревает): автор предложил не трогать, прямого ответа PD нет",
-    "Имя Secondary Pressed для Row на Primary неточное: менять ли до публикации — PD не ответил",
-    "Контраст на Pressed у Row: Text/Secondary 3,79 ниже 4,5, Icon/Tertiary 2,39 / 2,86 ниже 3 — нужна ли запись отклонения, решает Standards"
+    "Тип, версия (предложено 2.4.0, minor) и строка чейнжлога в Figma — отдельное слово PD; запись в tokens/ — после мержа #589, одним PR с 2.3.0 и 2.3.1",
+    "Замена в Button Secondary, ButtonInline, Chip, MenuRow, OptionRow — через чаты компонентов; контраст — should, запись отклонения у каждого (Standards 2026-12-01)",
+    "Route Point Row — пока не вешать (PD 2026-12-01); исключение Pressed (temporary) действует. В описание переменной при следующей правке — «кроме Route Point Row»",
+    "List Item (259:3755, устаревает): автор предложил не трогать, прямого ответа PD нет"
   ],
   "proposedChanges": [
     {
