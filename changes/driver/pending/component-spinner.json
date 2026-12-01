@@ -6,7 +6,7 @@
   "artifact": "Spinner",
   "componentId": "spinner",
   "product": "driver",
-  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*).",
+  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*). Сборка 2026-12-01: пейдж 🚧 Spinner · construction 709:2, мастера Spinner 709:186 (21 вариант, по умолчанию Size=24, Tone=Primary) и .Spinner/Arc 709:77 (24 кадра); гайд — секция 709:3, блоки 1–8, 10, 11; Changelog · Spinner 724:1038. Аудит — в Archive 619:3734, секция «Spinner · audit · 2026-12-01» 717:4458 (секция аудита 690:3, пейдж 690:2 удалён 2026-12-01 после сверки: узлы 840/840, тексты 267/267).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -98,7 +98,7 @@
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
     "url": "https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/",
-    "auditPage": "690:2",
+    "auditPage": null,
     "auditSection": "690:3",
     "auditBlocks": {
       "header": "690:96",
@@ -134,7 +134,17 @@
     "constructionPage": "709:2",
     "guideSection": "709:3",
     "guideBlocks": {
-      "1": "709:4"
+      "header": "719:44",
+      "1": "709:4",
+      "2": "722:84",
+      "3": "722:181",
+      "4": "722:352",
+      "5": "724:556",
+      "6": "724:634",
+      "7": "724:828",
+      "8": "724:886",
+      "10": "724:959",
+      "11": "724:975"
     },
     "components": {
       "Spinner": {
@@ -148,7 +158,10 @@
         "variants": 24
       }
     },
-    "componentKey": "c8008bdff209ced781271b4b5a65afc829c3dd10"
+    "componentKey": "c8008bdff209ced781271b4b5a65afc829c3dd10",
+    "auditArchive": "717:4458",
+    "changelogSection": "724:1038",
+    "changelogTable": "724:1109"
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
