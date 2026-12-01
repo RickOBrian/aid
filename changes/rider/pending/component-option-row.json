@@ -15,7 +15,10 @@
     "impact": "initial",
     "description": "OptionRow: строка опции — иконка или графика слева, подпись над заголовком, справа шеврон, переключатель, кнопка или значение"
   },
-  "relatedTokenChanges": [],
+  "relatedTokenChanges": [
+    "token-rider-background-secondary-pressed",
+    "token-rider-icon-quaternary"
+  ],
   "task": "designer-40",
   "taskKey": "AID-106",
   "issue": 624,
@@ -97,24 +100,30 @@
       "about": "Имя OptionRow (с учётом слова PD 25.11 о ListRow): строка опции с контролом справа на острове заказа; MenuRow занят ячейкой меню AID-118 (переход в раздел, только шеврон)",
       "replaces": "2026-11-27 Standards, имя ListRow",
       "status": "Принято"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "PD",
+      "about": "Pressed — Background/Secondary Pressed второй заливкой поверх Background/Primary вместо слоя 12 %; источник — token-rider-background-secondary-pressed, чат 🎨 Rider. «Да, на Primary» — ответ на «Накладывать Secondary Pressed в Row прямо на Background/Primary?»",
+      "quote": "нужно еще во все Row подставить / Да, на Primary"
     }
   ],
   "openQuestions": [
-    "Тон строки отмены: нейтральная или Destructive, только у строки с шевроном (в.1) — PD",
-    "Вертикальные отступы: space-16 / 12 / 20 — Standards",
-    "Минимальная высота (токена зоны нажатия нет) — Standards",
-    "Логотип карты в Leading — пробел Rider Icons",
-    "Trailing Button: ButtonInline 36 вместо Button (строка 56 против 88) — Standards",
-    "Show Trailing или Show Chevron — Standards",
-    "Стык с MenuRow (AID-118)",
-    "Состояния Disabled и Skeleton (в.7) — PD",
-    "Trailing=Switch: сверка с Product Logic C10 — открыта"
+    "Блок 8 в.1: тон строки отмены — нейтральная или Destructive, только у строки с шевроном — PD",
+    "Блок 8 в.2: вертикальные отступы space-16 / 12 / 20 — Standards",
+    "Блок 8 в.3: минимальная высота (токена зоны нажатия нет) — Standards",
+    "Блок 8 в.4: логотип карты в Leading, пробел Rider Icons — Designer, Standards",
+    "Блок 8 в.5: ButtonInline 36 вместо Button в Trailing (строка 56 против 88) — Standards",
+    "Блок 8 в.6: Show Trailing или Show Chevron — Standards",
+    "Блок 8 в.7: состояния Disabled и Skeleton — PD, Standards",
+    "Блок 8 в.8: нажатие на строку со Switch, Product Logic C10 — PD",
+    "Блок 8 в.9: контраст текста ниже 4,5 — Standards"
   ],
   "reviewRoute": null,
   "sourcePath": null,
   "status": "pending",
   "created": "2026-11-27",
   "author": "sergej",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "pr": 667
 }
