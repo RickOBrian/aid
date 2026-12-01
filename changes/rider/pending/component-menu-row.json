@@ -158,7 +158,7 @@
     {
       "date": "2026-12-01",
       "by": "PD",
-      "about": "Pressed у Row — токен Background/Secondary Pressed наложением вместо слоя 12 %; на вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?» (Row: MenuRow, OptionRow, Route Point Row) — «Да, на Primary»; чат 🎨 Rider, запись token-rider-background-secondary-pressed.json (PR #718, #719)",
+      "about": "Pressed у Row — токен Background/Secondary Pressed наложением вместо слоя 12 %; на вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?» (Row: MenuRow, OptionRow, Route Point Row) — «Да, на Primary»; чат 🎨 Rider, запись token-rider-background-secondary-pressed.json (PR #718, #719) (блок 8, вопрос 34, узел 3134:7851)",
       "quote": "нужно еще во все Row подставить",
       "replaces": "Слой Pressed под содержимым (блок 8, вопрос 33)"
     }
@@ -171,14 +171,15 @@
     "Обрезка заголовка и 2-й строки: а★ затухание по component-standards §10.1; б многоточие с оговоркой — Standards (блок 8, вопрос 19, узел 2827:2155)",
     "Литералы экрана «Стало» (вне компонента): Handle 24×4, круглые кнопки шапки 48; колокольчика в Rider Icons нет (блок 7)",
     "Trailing при выключенных Show Value, Show BadgeCount и Show Chevron: фрейм в Figma сохраняет прежнюю ширину (замер 69) — ограничение или запрет сочетания, Standards (блок 8, вопрос 20, узел 2854:34990)",
-    "Text/Secondary у Subtitle и Value: днём 4,06:1, Pressed 3,82 днём и 4,15 ночью при норме 4,5 (блок 8, вопрос 24, узел 2871:12319)",
+    "Text/Secondary у Subtitle и Value при норме 4,5: Default днём 4,06, ночью 5,06; Pressed (Background/Secondary Pressed) на Background/Primary 3,79 / 3,79, на Background/Secondary 3,69 / 3,49 (блок 8, вопрос 24, узел 2871:12319)",
     "Выравнивание leading и trailing при высоте 80/84 (блок 8, вопрос 25, узел 2871:12343)",
     "Число строк Subtitle: одна (PD 2а) против правила ListRow (блок 8, вопрос 26, узел 2871:12365)",
     "Disabled и focused: есть ли (блок 8, вопрос 27, узел 2871:12387)",
     "Ссылки в шапке аудита — Standards · Persefona (блок 8, вопрос 28, узел 2871:12409)",
     "Роль и чтение счётчика для доступности (блок 8, вопрос 29, узел 2871:12431)",
     "Длительность Pressed: 100 мс Ease out — допущение аудита (блок 8, вопрос 30, узел 2871:12453)",
-    "Предел ширины Value по ответу 17а: токена и нормы нет; архитектура §6 ListRow (should) «trailing не сжимается» с 17а расходится — Standards (блок 8, вопрос 32, узел 3099:3337)"
+    "Предел ширины Value по ответу 17а: токена и нормы нет; архитектура §6 ListRow (should) «trailing не сжимается» с 17а расходится — Standards (блок 8, вопрос 32, узел 3099:3337)",
+    "Имя токена Background/Secondary Pressed у Row, лежащей на Primary: менять ли — PD не ответил, хозяин куратор (PD) (блок 8, вопрос 35, узел 3134:7874)"
   ],
   "status": "pending",
   "created": "2026-11-27",
