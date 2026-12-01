@@ -5,17 +5,17 @@
   "artifact": "badge-dot",
   "product": "rider",
   "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (WCAG 1.4.11)",
-  "actual": "Night: точка Background/Accent #8548FF к Background/Secondary — 2,96:1, к Background/Primary — 3,38:1. Day к фону — в норме: 5,65:1 и 5,18:1. Day, точка #8526FF к иконке под ней Icon/Primary (#0F0F1F 87 %) — 2,37:1. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v — фон: блок 3 аудита 2777:27930; фон и иконка: блок 4 сборки 2873:38405.",
-  "reason": "Решение PD: ночью на Background/Secondary точка остаётся как есть, без отдельного ночного тона и без отбивки (AID-117, блок 8 аудита, вопрос 6); днём точка к иконке под ней остаётся как есть — ответ PD 2026-11-30 «Да, оставить».",
-  "quote": "6 Оставляем",
+  "actual": "Night: точка Background/Accent #8548FF к Background/Secondary — 2,96:1; в Pressed (слой Icon/Primary 12 % поверх подложки) к Background/Primary — 2,35:1, к Background/Secondary — 2,04:1. Без Pressed к Background/Primary — 3,38:1. Day — в норме: 5,65:1 и 5,18:1, в Pressed 4,53:1 и 4,16:1. Иконки точка не касается (зазор 2), пары точка—иконка нет. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v — блок 4 сборки 2873:38405.",
+  "reason": "Решение PD: ночью на Background/Secondary точка остаётся как есть, без отдельного ночного тона (2026-11-30, «6 Оставляем»; AID-117, блок 8 аудита, вопрос 6); на Pressed ночью — принять (2026-12-01, «Да, принять»). Смысл «есть новое» дублирует подпись носителя.",
+  "quote": "Да, принять",
   "status": "accepted",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-deviation-badge-dot-contrast.json",
-  "decidedBy": "Principal Designer, 2026-11-30",
+  "decidedBy": "Principal Designer, 2026-11-30 и 2026-12-01",
   "taskKey": "AID-117",
   "issue": 657,
   "pr": 671,
   "created": "2026-11-30",
   "author": "sergej",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
