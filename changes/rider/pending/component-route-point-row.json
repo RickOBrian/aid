@@ -70,8 +70,7 @@
   "openQuestions": [
     "Иконка промежуточной точки — заявка Rider Icons ic_circle_dot (рамка 24, круг Ø12), в ячейке 12 (блок 7, вопрос 4 — принято); до публикации — заглушка",
     "Правый слот строки: в PRD шеврона нет (Product Logic: Order Flow гл. 4.1/4.2/5/8, OF-4.2, OF-2.7, B21, D15) — решает продакт; вместе с ним поведение строки без шеврона (Show Chevron=False): нажатие, роль кнопки, Pressed. До ответа Show Chevron=False в макетах не использовать как «нельзя открыть»",
-    "Исключение Pressed заливкой (component-deviation-route-point-row-pressed-fill) — нужно слово PD до публикации",
-    "Маркеры Icon/Tertiary по комментарию 2026-11-30 (контраст днём 2,49:1 < 3:1, запись component-deviation-route-point-row-marker-contrast) — Standards и PD; пересматривает ответ Standards 26.11 «Icon/Secondary»"
+    "Исключение Pressed заливкой: нужно ли после правки listrow-states (Standards) и AID-124 — сверить"
   ],
   "relatedTokenChanges": [],
   "reviewRoute": null,
@@ -157,7 +156,13 @@
       "by": "пользователь (чат Designer)",
       "quote": "Все три Tertiary",
       "replaces": "маркеры Icon/Secondary (Standards 26.11) — временное исключение до слова PD"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "PD",
+      "quote": "Принять оба",
+      "replaces": "исключения Pressed заливкой и маркеры Icon/Tertiary; публикация и версия этим не разрешены. Дано в чате Штаба, запись в «Решения PD» — PR Штаба"
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

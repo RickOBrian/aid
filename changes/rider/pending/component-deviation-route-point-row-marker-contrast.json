@@ -7,11 +7,11 @@
   "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (UI components & graphics, WCAG 1.4.11)",
   "actual": "Route Point Row, маркеры Start / Stop / Finish — Icon/Tertiary (мастер 2520:4951): день 2,49:1, Pressed 2,46:1; ночь 3,52:1, Pressed 3,38:1. До этого — Icon/Secondary (4,06 / 5,06).",
   "reason": "Комментарий дизайнера в Figma 2026-11-30 (id 2028117301) «Icon/Tertiary» у маркера в блоке 1; слово пользователя в чате Designer 2026-11-30 «Внеси два коммента Вали в секции». Ко всем трём маркерам — слово пользователя в чате Designer «Все три Tertiary» после показа контраста 2,49 < 3:1 и рекомендации Standards Icon/Secondary.",
-  "recommendation": "Standards 2026-11-26 рекомендовал Icon/Secondary (норма 3:1 есть). Решить до публикации: вернуть Icon/Secondary или принять исключение — слово PD (decision:pd, «Только PD» п.4).",
+  "recommendation": "Standards 2026-11-26 рекомендовала Icon/Secondary. Публикация и версия словом PD 2026-12-01 не разрешены — отдельно.",
   "status": "temporary",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-route-point-row.json",
-  "decidedBy": "пользователь (чат Designer), 2026-11-30: «Все три Tertiary»; Standards рекомендует Icon/Secondary; слова PD нет",
+  "decidedBy": "пользователь (чат Designer), 2026-11-30: «Все три Tertiary»; PD 2026-12-01 в чате Штаба на вопрос «исключения для публикации: 1) Pressed на Background/Secondary вместо слоя 12 %, пока не приведён Row; 2) маркеры Icon/Tertiary — контраст 2,49:1 при норме 3:1. Какие принять?» — «Принять оба», описание варианта: «Маркеры остаются Tertiary (ты выбрал «Все три Tertiary» 30.11), контраст ниже нормы» (передано Штабом, запись в «Решения PD» — PR Штаба; на 2026-12-01 на main её нет — статус accepted после неё).",
   "task": "designer-34",
   "taskKey": "AID-95",
   "issue": 598,
@@ -25,5 +25,6 @@
   },
   "created": "2026-11-30",
   "author": "sergej",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01",
+  "quote": "Принять оба"
 }
