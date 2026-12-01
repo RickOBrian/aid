@@ -530,7 +530,7 @@
       "kind": "protocol",
       "humanFile": "skills/_shared/protocols/external-repo-standards.md",
       "machineFile": null,
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "draft",
       "wave": null,
       "core": false,
