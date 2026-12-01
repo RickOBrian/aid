@@ -6,10 +6,10 @@
   "artifact": "Spinner",
   "componentId": "spinner",
   "product": "driver",
-  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*). Сборка 2026-12-01: пейдж 🚧 Spinner · construction 709:2, мастера Spinner 709:186 (21 вариант, по умолчанию Size=24, Tone=Primary) и .Spinner/Arc 709:77 (24 кадра); гайд — секция 709:3, блоки 1–8, 10, 11; Changelog · Spinner 724:1038. Аудит — в Archive 619:3734, секция «Spinner · audit · 2026-12-01» 717:4458 (секция аудита 690:3, пейдж 690:2 удалён 2026-12-01 после сверки: узлы 840/840, тексты 267/267).",
+  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*). Сборка 2026-12-01: пейдж 🚧 Spinner · construction 709:2 (описание набора — «Spinner · не опубликовано», номер версии — на релизе), мастера Spinner 709:186 (21 вариант, по умолчанию Size=24, Tone=Primary) и .Spinner/Arc 709:77 (24 кадра); гайд — секция 709:3, блоки 1–8, 10, 11; Changelog · Spinner 724:1038. Аудит — в Archive 619:3734, секция «Spinner · audit · 2026-12-01» 717:4458 (секция аудита 690:3, пейдж 690:2 удалён 2026-12-01 после сверки: узлы 840/840, тексты 267/267).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
-  "proposedVersion": "1.0.0",
+  "proposedVersion": null,
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
@@ -71,9 +71,19 @@
       "Focused"
     ],
     "namingException": false,
-    "architectureException": false,
+    "architectureException": true,
     "confidence": "medium",
-    "reviewAt": "release"
+    "reviewAt": "release",
+    "exceptionNote": "Анимация вшита в мастер .Spinner/Arc (After delay → Smart Animate у 24 кадров), как у Rider 1033:4 — против figma-library-workflow §4.1; ждёт decision:pd",
+    "exceptions": [
+      {
+        "id": "component-deviation-spinner-arc-animation",
+        "type": "architecture",
+        "status": "temporary",
+        "reviewAt": "release",
+        "pendingRef": "changes/driver/pending/component-deviation-spinner-arc-animation.json"
+      }
+    ]
   },
   "decisions": [
     {
@@ -90,12 +100,30 @@
       "date": "2026-12-01",
       "by": "arturuxui",
       "quote": "Да, переходи к сборке"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Сделай 24 по умолчанию."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "иконки никогда не должны краситься токенами текста или фона или еще чего-либо, кроме как токенами Icons! … Просто надо соотнести цвет текста с цветом иконки в данном случае, но всегда смотри на скоупы, имена и режимы (день/ночь).",
+      "about": "Правило цвета иконок, PR #711 (component-standards 3.3.0)"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Оставить, спросить PD",
+      "about": "Анимация в мастере .Spinner/Arc; сказано в чате Standards, передано Standards",
+      "status": "ждёт decision:pd"
     }
   ],
   "openQuestions": [
     "Размеры 16 / 32 и длительности — пробелы токенов, одной анкетой PD",
-    "Кадры .Spinner/Arc с переходами After delay → Smart Animate в мастере (как у Rider) при правиле «анимация — кнопкой Превью в Presentbook, без прототипов» (persefona-figma-pages §6.9); превью в Presentbook — задача Developer. Хозяин — Standards",
-    "Переход кадров через ±180° (Rotor −180° → +120°): проверить в Present на сборке, что Smart Animate не откатывает дугу назад"
+    "Переход кадров через ±180° (Rotor −180° → +120°): проверить в Present на сборке, что Smart Animate не откатывает дугу назад",
+    "Анимация в мастере .Spinner/Arc — отклонение component-deviation-spinner-arc-animation, ждёт decision:pd (вопрос общий для Rider и Driver, отправляет Standards через Штаб LU)"
   ],
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
@@ -193,5 +221,6 @@
         "Переход ±180° — проверить в Present"
       ]
     }
-  }
+  },
+  "relatedTokenChanges": []
 }
