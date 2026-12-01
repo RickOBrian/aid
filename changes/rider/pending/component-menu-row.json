@@ -161,6 +161,12 @@
       "about": "Pressed у Row — токен Background/Secondary Pressed наложением вместо слоя 12 %; на вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?» (Row: MenuRow, OptionRow, Route Point Row) — «Да, на Primary»; чат 🎨 Rider, запись token-rider-background-secondary-pressed.json (PR #718, #719) (блок 8, вопрос 34, узел 3134:7851)",
       "quote": "нужно еще во все Row подставить",
       "replaces": "Слой Pressed под содержимым (блок 8, вопрос 33)"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "PD",
+      "about": "Токен опубликован, можно прокидывать; вопрос 35 об имени отпал (отдельного ответа про имя не было), чат 🎨 Rider, запись token-rider-background-secondary-pressed.json на main (блок 8, вопрос 35, узел 3134:7874)",
+      "quote": "Опубликовал цвета, можно прокидывать. На Route Point Row пока вешать не надо"
     }
   ],
   "openQuestions": [
@@ -178,8 +184,7 @@
     "Ссылки в шапке аудита — Standards · Persefona (блок 8, вопрос 28, узел 2871:12409)",
     "Роль и чтение счётчика для доступности (блок 8, вопрос 29, узел 2871:12431)",
     "Длительность Pressed: 100 мс Ease out — допущение аудита (блок 8, вопрос 30, узел 2871:12453)",
-    "Предел ширины Value по ответу 17а: токена и нормы нет; архитектура §6 ListRow (should) «trailing не сжимается» с 17а расходится — Standards (блок 8, вопрос 32, узел 3099:3337)",
-    "Имя токена Background/Secondary Pressed у Row, лежащей на Primary: менять ли — PD не ответил, хозяин куратор (PD) (блок 8, вопрос 35, узел 3134:7874)"
+    "Предел ширины Value по ответу 17а: токена и нормы нет; архитектура §6 ListRow (should) «trailing не сжимается» с 17а расходится — Standards (блок 8, вопрос 32, узел 3099:3337)"
   ],
   "status": "pending",
   "created": "2026-11-27",
