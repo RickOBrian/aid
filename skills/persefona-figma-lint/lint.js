@@ -1,4 +1,4 @@
-// persefona-figma-lint 0.2.0 · skills/persefona-figma-lint/lint.js — только чтение.
+// persefona-figma-lint 0.3.1 · skills/persefona-figma-lint/lint.js — только чтение.
 // Вставлять ПОСЛЕ skills/figma-prelude/prelude.js (нужны byId, toPage, pageOf, walk, box,
 // overlaps, paints, sget, ret). Перед вызовом заменить CONFIG. Справка и коды — SKILL.md.
 // Вывод — JSON { meta, findings[{code, level, page, pageId, node, name, msg, fix}], pages? }.
@@ -63,6 +63,52 @@ const L_zone = p => {
 };
 const L_key = s => s.toLowerCase();
 const L_sorted = arr => arr.every((x, i) => i === 0 || L_key(arr[i - 1]).localeCompare(L_key(x)) <= 0);
+
+// ── отбор витрины ── один блок в showcase.js и persefona-figma-lint/lint.js, сверяет showcase.test.mjs
+// Страница → { object, status, needMain } — на витрину; { bad } — в отчёт, имя не по §4.1; { skip } — не для витрины.
+const SC_SERVICE = ['Cover', 'Showcase', 'Mapping', 'Маппинг', 'Doc blocks', 'Drafts', 'Archive', 'Thumbnail',
+  'Обложка', 'Оформление', 'Черновики', 'Draft', 'Идеи', 'Архив', '_archive'];
+const SC_entry = name => {
+  const raw = name.replace(/💬/g, '').replace(/\s+/g, ' ').trim();
+  if (/^-{3,}$/.test(raw) || SC_SERVICE.includes(raw) || /^Changes( |$)/.test(raw) || /^(🔍 PRD audit|💡 PRD idea) · /.test(raw)) return { skip: true };
+  let rest = raw, st = '';
+  for (const s of ['✅', '🚧', '👀', '⚠️']) if (rest.startsWith(s + ' ')) { st = s; rest = rest.slice(s.length + 1); break; }
+  const m = rest.match(/^(.+) · ([^·]+)$/), object = m ? m[1] : rest, kind = m ? m[2] : null;
+  if (['audit', 'update', 'proposals', 'аудит', 'правка', 'предложения'].includes(kind)) return { skip: true };
+  if (!/^[\p{L}\d]/u.test(object) || /\p{Extended_Pictographic}/u.test(object)) return { object, bad: 'значок не из §5 или объект не с буквы' };
+  if (kind === 'construction' && ['🚧', '✅'].includes(st)) return { object, status: st };
+  if (kind === 'readyfordev' && st === '✅') return { object, status: '✅' };
+  if (kind === 'construction' || kind === 'readyfordev') return { object, bad: `у «${kind}» значок «${st || 'нет'}» (§5)` };
+  if (kind) return { object, bad: `вид «${kind}» не из словаря (§4.2)` };
+  if (st === '🚧' || st === '👀') return { object, bad: `${st} без вида (§4.1)` };
+  // без вида — опубликованное; ✅ без вида — опубликованное до правила (PD 2026-11-30, вопрос 14)
+  return { object, status: st === '⚠️' ? '⚠️' : '✅', needMain: true, legacy: st === '✅' };
+};
+// Мастер страницы: имя объекта, пробелы и регистр не различаются (`Icon Surface` и `IconSurface`); точное имя важнее.
+const SC_key = v => v.replace(/\s/g, '').toLowerCase();
+const SC_main = async (pg, object) => {
+  await pg.loadAsync();
+  const all = pg.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
+    .filter(n => SC_key(n.name) === SC_key(object) && !(n.type === 'COMPONENT' && n.parent?.type === 'COMPONENT_SET'));
+  const exact = all.filter(n => n.name === object);
+  return exact.length ? exact : all;
+};
+// Окончательный отбор: у страницы без вида нужен мастер с её именем, иначе это не страница компонента.
+const SC_pick = async pg => {
+  const e = SC_entry(pg.name);
+  if (e.needMain && !(await SC_main(pg, e.object)).length) return { object: e.object, bad: `нет мастера «${e.object}» — не страница компонента или имя не как у мастера (§4.1)` };
+  return e;
+};
+// Узлы своей разметки витрины: в экземпляры (превью-мастер) и в _templates не заходит.
+const SC_all = (root, pred) => { const r = []; walk(root, n => {
+  if (n === root) return;
+  if (n.name === '_templates') return false;
+  if (pred(n)) r.push(n);
+  if (n.type === 'INSTANCE') return false;
+}); return r; };
+const SC_cards = root => SC_all(root, n => /^Card · /.test(n.name) && n.parent?.name === 'Cards');
+const SC_rows = root => SC_all(root, n => /^Row · /.test(n.name) && /^Letter · /.test(n.parent?.name || ''));
+// ── конец отбора витрины ──
 
 // ══ MODE file — список страниц, зоны, порядок, имена, Cover ═════════════════
 if (CONFIG.MODE === 'file') {
@@ -198,7 +244,7 @@ if (CONFIG.MODE === 'file') {
     const order = want.filter(pg => inWant.includes(pg.id)).map(pg => pg.id);
     if (inWant.join() !== order.join()) L_add('L9', 'error', cover.pg, null, 'порядок содержания не совпадает с порядком страниц', 'обновить содержание по списку страниц (§6.1)');
   }
-  // L22 витрина: карточка и строка у каждого компонента со сборкой, readyfordev или в зоне 2 (§6.10)
+  // L22 витрина: карточка и строка у каждого компонента — отбор SC_pick (§6.10)
   const sc = named.find(x => x.p.service === 'Showcase');
   if (sc && CONFIG.KIND !== 'components') L_add('L22', 'error', sc.pg, null, '`Showcase` вне файла компонентов', 'витрина — только в файле компонентов (§6.10)');
   if (CONFIG.SHOWCASE && CONFIG.KIND === 'components') {
@@ -207,31 +253,35 @@ if (CONFIG.MODE === 'file') {
     else if (ci >= 0 && named[ci + 1] !== sc) L_add('L22', 'error', sc.pg, null, '`Showcase` не сразу после `Cover`', 'переставить (§3, §6.10)');
     if (sc) {
       await sc.pg.loadAsync();
-      const wantS = new Map(); // id страницы → { st, obj, old }: значок, имя, зона 2 без сборки (§8, вопрос 14 — warn)
+      const wantS = new Map(), badS = new Map(); // id страницы → { st, obj }; id → почему имя не по §4.1
       for (const x of named) {
-        const { p } = x;
-        if (p.kind === 'construction' && p.status === '🚧') wantS.set(x.pg.id, { st: '🚧', obj: p.object });
-        else if ((p.kind === 'construction' || p.kind === 'readyfordev') && p.status === '✅') wantS.set(x.pg.id, { st: '✅', obj: p.object });
-        else if (x.z === 2 && !p.kind) wantS.set(x.pg.id, { st: '✅', obj: p.object, old: true });
+        const e = await SC_pick(x.pg);
+        if (e.bad) badS.set(x.pg.id, e.bad);
+        else if (e.status) wantS.set(x.pg.id, { st: e.status, obj: e.object });
       }
-      for (const [sec, unit, what] of [['By category', /^Card · /, 'карточки'], ['A–Z', /^Row · /, 'строки']]) {
+      const sameS = new Map();
+      for (const [id, w] of wantS) { const k = SC_key(w.obj); sameS.set(k, [...(sameS.get(k) || []), id]); }
+      for (const ids of sameS.values()) if (ids.length > 1) L_add('L22', 'warn', null, null, `страниц одного компонента — ${ids.length}: ${ids.map(id => all.find(q => q.id === id)?.name).join(' | ')}`, 'один компонент — одна карточка: решить, какая страница остаётся (§6.10)');
+      if (badS.size) L_add('L22', 'info', null, null, `не на витрине, имя не по §4.1 — страниц ${badS.size}: ${named.filter(x => badS.has(x.pg.id)).map(x => x.pg.name).slice(0, 5).join(' | ')}${badS.size > 5 ? ' …' : ''}`, 'компонент — переименовать по §4.1 и `ds-showcase-add` add; не компонент — ничего');
+      for (const [sec, unit, what] of [['By category', SC_cards, 'карточки'], ['A–Z', SC_rows, 'строки']]) {
         const s = sc.pg.findChildren(n => n.type === 'SECTION' && n.name === sec)[0];
         if (!s) { L_add('L22', 'error', sc.pg, null, `нет секции \`${sec}\``, 'разметка витрины — §6.10'); continue; }
         const got = new Map();
-        for (const u of s.findAll(n => unit.test(n.name) && !/_template$/.test(n.name) && n.visible !== false)) {
+        for (const u of unit(s).filter(n => n.visible !== false)) {
           let t = u.type === 'TEXT' ? u : null; // текст Name своей разметки, не внутри экземпляра превью
           if (!t) walk(u, n => { if (t) return false; if (n !== u && n.type === 'TEXT' && n.name === 'Name') { t = n; return false; } if (n !== u && n.type === 'INSTANCE') return false; });
           let id = null; try { id = t?.getStyledTextSegments(['hyperlink']).find(g => g.hyperlink?.type === 'NODE')?.hyperlink.value ?? null; } catch (e) {}
           if (!id) { L_add('L22', 'error', sc.pg, u, `у ${what} нет ссылки на страницу`, 'гиперссылка на имени — скилл `ds-showcase-add` (§6.10)'); continue; }
           const tg = await figma.getNodeByIdAsync(id);
           if (!tg) { L_add('L22', 'error', sc.pg, u, `ссылка ${what} на удалённый узел ${id}`, '`ds-showcase-add` sync — в `orphans`, решить (§6.10)'); continue; }
+          if (badS.has(tg.id)) { L_add('L22', 'error', sc.pg, u, `ссылка ${what} на «${tg.name}»: ${badS.get(tg.id)}`, 'переименовать страницу по §4.1, затем `ds-showcase-add` sync'); continue; }
           if (tg.type !== 'PAGE' || !wantS.has(tg.id)) { L_add('L22', 'error', sc.pg, u, `ссылка ${what} на «${tg.name}» — не страница компонента со сборкой`, 'ссылка — на страницу сборки, readyfordev или зоны 2 (§6.10)'); continue; }
           if (got.has(tg.id)) L_add('L22', 'error', sc.pg, u, `вторая ${what.replace(/и$/, 'а')} для «${tg.name}»`, 'одна карточка и одна строка на компонент (§6.10)');
           got.set(tg.id, t.characters.trim());
         }
         for (const [id, w] of wantS) {
           const pg = all.find(q => q.id === id);
-          if (!got.has(id)) { L_add('L22', w.old ? 'warn' : 'error', pg, null, `нет ${what} на витрине (\`${sec}\`)`, w.old ? 'догон — `ds-showcase-add` add, до ответа PD по §8 вопросу 14' : '`ds-showcase-add` add — без карточки сборку не принимают (§6.10)'); continue; }
+          if (!got.has(id)) { L_add('L22', 'error', pg, null, `нет ${what} на витрине (\`${sec}\`)`, '`ds-showcase-add` add — без карточки сборку не принимают (§6.10)'); continue; }
           if (got.get(id) !== `${w.st} ${w.obj}`) L_add('L22', 'error', pg, null, `на витрине «${got.get(id).slice(0, 40)}», ждём «${w.st} ${w.obj}»`, '`ds-showcase-add` sync (§6.10)');
         }
       }

@@ -89,11 +89,13 @@ Issue: https://github.com/RickOBrian/aid/issues/<n>
 Решения PD по задаче: docs/hub/BOARD.md «Решения PD» — строки от <дата>.
 <только для Designer компонентов:>
 Страницы аудита и сборки: products/persefona/rules/persefona-figma-pages.md
-  (👀 <Компонент> · audit → 🚧 <Компонент> · construction, аудит переезжает секцией).
+  (👀 <Компонент> · audit → 🚧 <Компонент> · construction, секция аудита при сборке — сразу в Archive, решение PD 2026-11-26).
 Протокол: skills/_shared/protocols/figma-library-workflow.md (§3.1 аудит, §3.8 сборка).
 Скиллы по моментам (docs/hub/agents/README.md, не по памяти):
   код use_figma и бриф подагенту в Figma — figma-prelude;
   пейдж аудита или сборки — ds-figma-page-brief подагенту;
+  только Rider Components: создана страница сборки — ds-showcase-add, режим add; сменился её значок или имя, превью пустое — sync
+    (когда страница Showcase принята Standards · Persefona; до этого не запускать);
   оформление страниц готово — persefona-figma-lint;
   аудит, сборка, правки готовы — ds-component-check подагентом (без отчёта Standards не принимает);
   запрос приёмки — ds-acceptance-request.
