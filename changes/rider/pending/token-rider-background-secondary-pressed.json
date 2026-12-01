@@ -1,0 +1,41 @@
+{
+  "id": "token-rider-background-secondary-pressed",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Rider Colors/Semantic",
+  "collectionName": "rider-colors-semantic",
+  "product": "rider",
+  "task": "designer-50 · AID-124 (issue #698)",
+  "taskKey": "AID-124",
+  "issue": 698,
+  "changeSummary": "Новая переменная Background/Secondary Pressed — полупрозрачное наложение поверх Secondary-фона в Pressed, второй заливкой; фон не заменяет. Scope пустой: публикуется, но в панели выбора не показывается. Переменная создана в Figma 2026-12-01, не опубликована; компоненты не менялись.",
+  "status": "pending",
+  "created": "2026-12-01",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "minor",
+  "impactSource": "Предложение автора по аналогии с Icon/Quaternary; «да» PD на тип и версию нет. Версия — только на границе релиза.",
+  "decisions": [
+    { "by": "PD", "date": "2026-11-30", "quote": "Так, нужно завести для райдера токен фона для состояния Secondary Pressed (вместо текущего решения на компонентах когда слой навешиваем). Он будет только для Secondary фонов", "about": "Чат Штаба, передано Штабом" },
+    { "by": "PD", "date": "2026-12-01", "quote": "Background/Secondary Pressed это:\nDay #0F0F1F 12%\nNight #FFFFFF 16%\nОн накладывается тем же способом, что и прозрачность 12% (не заменяет Background/Secondary, а накладывается поверх)", "about": "Чат 🎨 Rider, ответ на анкету с непрозрачными #DDDDDF / #43434A — они отменены" },
+    { "by": "PD", "date": "2026-12-01", "quote": "Да, верно.", "about": "Чат 🎨 Rider, пример на кнопке (день и ночь)" },
+    { "by": "PD", "date": "2026-12-01", "quote": "Да, пустой scope", "about": "Чат 🎨 Rider, выбор из «не публиковать» и «пустой scope»" }
+  ],
+  "openQuestions": [
+    "Публикация Rider Tokens, тип, версия и строка чейнжлога в Figma — отдельное слово PD",
+    "Замена в ButtonInline, Chip и Button Secondary — после публикации; список мест PD не подтверждал"
+  ],
+  "proposedChanges": [
+    {
+      "kind": "added",
+      "description": "Добавлена переменная Background/Secondary Pressed — наложение поверх Secondary-фона в состоянии Pressed",
+      "details": "Background/Secondary Pressed: Day #0F0F1F 12%, Night #FFFFFF 16% (значения как у Background/Tertiary)\nscopes пустой (только для компонентов)"
+    }
+  ],
+  "contrast": "Расчёт, день / ночь на Background/Secondary: итог #D9D9DB / #4C4C52; Text/Primary 10,15 / 8,16; Icon/Tertiary (ButtonInline) 2,36 / 2,68, со слоем 12 % было 2,38 / 2,87.",
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableId": "VariableID:1971:226",
+    "variableKey": "34207cc24da12a1981f03cf844b57729cc8830d7",
+    "examplePage": "1973:226"
+  }
+}
