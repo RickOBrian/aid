@@ -1,0 +1,21 @@
+{
+  "id": "component-deviation-option-row-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "option-row",
+  "product": "rider",
+  "standard": "skills/_shared/standards/accessibility.md — контраст текста не ниже 4,5:1, нетекстовый — не ниже 3:1",
+  "actual": "День / ночь. Text/Secondary (Overline, Value): обычное 4,06 днём (ночь 5,06 — в норме), Pressed 3,79 / 3,79. Icon/Tertiary (Leading): обычное 2,49 днём (ночь 3,52 — в норме), Pressed 2,39 / 2,86. Pressed — Background/Secondary Pressed поверх Background/Primary. Шеврон — отдельная запись token-deviation-icon-quaternary-contrast. Tone=Destructive в запись не входит: ждёт ответа PD. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v, блок 3 аудита 2798:70.",
+  "reason": "Цвета — общие токены Rider, в компоненте не меняются; Pressed — решение PD 2026-12-01 «нужно еще во все Row подставить», «Да, на Primary» (token-rider-background-secondary-pressed). Иконка Leading декоративная, смысл несёт текст строки.",
+  "quote": "а: should, запись + моё «соответствует» при сдаче записи, слово PD не нужно",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/rider/pending/component-deviation-option-row-contrast.json",
+  "decidedBy": "Standards, 2026-12-01 (ответ на вопрос 9 аудита); «соответствует» по этой записи — ждёт Standards",
+  "taskKey": "AID-106",
+  "issue": 624,
+  "pr": 667,
+  "created": "2026-12-01",
+  "author": "sergej",
+  "updated": "2026-12-01"
+}
