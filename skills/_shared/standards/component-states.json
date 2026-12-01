@@ -1,6 +1,6 @@
 {
   "id": "component-states-guide",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "status": "alpha",
   "humanFile": "component-states-guide.md",
   "note": "Машинный слой состояний. Имя состояния в Figma — источник истины; платформенные колонки описывают идиому стека, стек резолвится из products/<id>/product.json → platformModel.",
@@ -168,7 +168,7 @@
       "ios": "слой 12 %",
       "web": "слой 12 %",
       "android": "ripple цвета содержимого, системная прозрачность; на акцентной заливке — bg-accent-states-ripple-android",
-      "figma": "слой State над заливкой, токен содержимого, opacity 12 %"
+      "figma": "слой State над заливкой, токен содержимого, opacity 12 %; при замене токеном состояния слоя нет, заливка — сам токен"
     },
     "appliesExisting": [
       {
