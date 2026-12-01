@@ -26,7 +26,8 @@
     "Публикация Rider Tokens, тип, версия и строка чейнжлога в Figma — отдельное слово PD",
     "Замена в ButtonInline, Chip, Button Secondary и Row (MenuRow, OptionRow, Route Point Row) — после публикации, через чаты компонентов; для первых трёх «да» PD выведено из «еще», прямого ответа нет",
     "List Item (259:3755, устаревает): автор предложил не трогать, прямого ответа PD нет",
-    "Имя Secondary Pressed для Row на Primary неточное: менять ли до публикации — PD не ответил"
+    "Имя Secondary Pressed для Row на Primary неточное: менять ли до публикации — PD не ответил",
+    "Контраст на Pressed у Row: Text/Secondary 3,79 ниже 4,5, Icon/Tertiary 2,39 / 2,86 ниже 3 — нужна ли запись отклонения, решает Standards"
   ],
   "proposedChanges": [
     {
@@ -35,7 +36,7 @@
       "details": "Background/Secondary Pressed: Day #0F0F1F 12%, Night #FFFFFF 16% (значения как у Background/Tertiary)\nscopes пустой (только для компонентов)"
     }
   ],
-  "contrast": "Расчёт, день / ночь на Background/Secondary: итог #D9D9DB / #4C4C52; Text/Primary 10,15 / 8,16; Icon/Tertiary (ButtonInline) 2,36 / 2,68, со слоем 12 % было 2,38 / 2,87. На Background/Primary (Row): итог #E2E2E4 / #444447; Text/Primary 10,87 / 9,34; Text/Secondary 3,79 / 3,79 (со слоем 12 % было 3,82 / 4,15); Icon/Tertiary 2,39 / 2,86 (со слоем 12 % было 2,41 / 3,07); Icon/Quaternary 1,76 / 1,51 (было 1,77 / 1,38). Route Point Row сейчас на Background/Secondary: Text/Secondary 3,97 / 4,74, Icon/Tertiary 2,46 / 3,38.",
+  "contrast": "Расчёт, день / ночь на Background/Secondary: итог #D9D9DB / #4C4C52; Text/Primary 10,15 / 8,16; Icon/Tertiary (ButtonInline) 2,36 / 2,68, со слоем 12 % было 2,38 / 2,87. На Background/Primary (Row): итог #E2E2E4 / #444447; Text/Primary 10,87 / 9,34 (со слоем 12 % было 11,18 / 10,82); Text/Secondary 3,79 / 3,79 (со слоем 12 % было 3,82 / 4,15); Icon/Tertiary 2,39 / 2,86 (со слоем 12 % было 2,41 / 3,07); Icon/Quaternary 1,76 / 1,51 (было 1,77 / 1,38). Слой 12 % — Text/Primary при непрозрачности слоя 12 %: днём альфа 0,87 × 0,12 ≈ 0,104. Route Point Row сейчас на Background/Secondary: Text/Secondary 3,97 / 4,74, Icon/Tertiary 2,46 / 3,38; с токеном на Background/Primary контраст станет ниже (3,79 / 3,79; 2,39 / 2,86).",
   "figma": {
     "fileKey": "yrfG6u9osujKX8e1B14lpT",
     "variableId": "VariableID:1971:226",
