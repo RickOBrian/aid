@@ -104,8 +104,20 @@
     {
       "date": "2026-12-01",
       "by": "PD",
-      "about": "Pressed — Background/Secondary Pressed второй заливкой поверх Background/Primary вместо слоя 12 %; источник — token-rider-background-secondary-pressed, чат 🎨 Rider. «Да, на Primary» — ответ на «Накладывать Secondary Pressed в Row прямо на Background/Primary?»",
-      "quote": "нужно еще во все Row подставить / Да, на Primary"
+      "about": "Pressed: Background/Secondary Pressed вместо слоя 12 %; чат 🎨 Rider, источник token-rider-background-secondary-pressed",
+      "quote": "нужно еще во все Row подставить"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "PD",
+      "about": "Вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?»; чат 🎨 Rider, источник token-rider-background-secondary-pressed",
+      "quote": "Да, на Primary"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "PD",
+      "about": "Токен опубликован; чат 🎨 Rider, источник token-rider-background-secondary-pressed",
+      "quote": "Опубликовал цвета, можно прокидывать. На Route Point Row пока вешать не надо"
     }
   ],
   "openQuestions": [
