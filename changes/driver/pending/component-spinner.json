@@ -56,11 +56,13 @@
     "valueKinds": {
       "colors": "semantic-token",
       "size": "token-gap",
-      "motion": "token-gap"
+      "motion": "token-gap",
+      "strokeWidth": "token-gap"
     },
     "tokenGaps": [
       "icon-size: размеры 16 / 24 / 32 — в Driver нет коллекции Icon Size (у Rider — Icon Size)",
-      "motion: цикл вращения и цикл дуги — в Driver нет Duration/* (у Rider — Duration/Loop 2000 мс linear, Duration/Loop Pulse 1500 мс); связано с #582 и пробелом loading-spinner-cycle Button"
+      "motion: цикл вращения и цикл дуги — в Driver нет Duration/* (у Rider — Duration/Loop 2000 мс linear, Duration/Loop Pulse 1500 мс); связано с #582 и пробелом loading-spinner-cycle Button",
+      "stroke-width: толщина дуги 2 на всех размерах — литерал, в Driver нет токена толщины обводки"
     ],
     "unsupportedStates": [
       "Pressed",
@@ -99,7 +101,7 @@
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
     "url": "https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/",
     "auditPage": null,
-    "auditSection": "690:3",
+    "auditSection": "717:4458",
     "auditBlocks": {
       "header": "690:96",
       "cover": "691:38",
@@ -161,7 +163,8 @@
     "componentKey": "c8008bdff209ced781271b4b5a65afc829c3dd10",
     "auditArchive": "717:4458",
     "changelogSection": "724:1038",
-    "changelogTable": "724:1109"
+    "changelogTable": "724:1109",
+    "auditSectionInner": "690:3"
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
@@ -169,5 +172,20 @@
   "status": "pending",
   "created": "2026-12-01",
   "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui",
-  "updated": "2026-12-01"
+  "updated": "2026-12-01",
+  "componentCheck": {
+    "construction": {
+      "date": "2026-12-01",
+      "verdict": "принять после правок (must 1)",
+      "mustFixed": [
+        "description 709:186 — HTML-сущности убраны"
+      ],
+      "table": "735:2315",
+      "open": [
+        "Анимация в мастере .Spinner/Arc — вопрос Standards",
+        "Кнопка «Превью анимации» — ждёт задачу Presentbook",
+        "Переход ±180° — проверить в Present"
+      ]
+    }
+  }
 }
