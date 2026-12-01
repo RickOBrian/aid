@@ -9,7 +9,7 @@
   "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
-  "proposedVersion": null,
+  "proposedVersion": "1.0.0",
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
@@ -83,6 +83,11 @@
       "date": "2026-12-01",
       "by": "arturuxui",
       "quote": "Добавь Primary Inverted и Warning, концы плоские"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Да, переходи к сборке"
     }
   ],
   "openQuestions": [
@@ -125,7 +130,25 @@
         "fileKey": "79UryRdexwKAv8vDIV5v4v",
         "node": "1033:150"
       }
-    ]
+    ],
+    "constructionPage": "709:2",
+    "guideSection": "709:3",
+    "guideBlocks": {
+      "1": "709:4"
+    },
+    "components": {
+      "Spinner": {
+        "set": "709:186",
+        "key": "c8008bdff209ced781271b4b5a65afc829c3dd10",
+        "variants": 21
+      },
+      ".Spinner/Arc": {
+        "set": "709:77",
+        "key": "35c745500cc6500b933cefb8b8ad43b602f2a681",
+        "variants": 24
+      }
+    },
+    "componentKey": "c8008bdff209ced781271b4b5a65afc829c3dd10"
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
