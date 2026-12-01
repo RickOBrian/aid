@@ -93,7 +93,7 @@
     }
   ],
   "openQuestions": [
-    "PD: принять отклонение по контрасту иконок Icon/Tertiary (день 2,46 / Pressed 2,38, ночь Pressed 2,87 при норме 3:1) — component-deviation-button-inline-icon-contrast. Держит публикацию, не приёмку."
+    "Фон: комментарии Figma 2026373864 и 2026371531 (Валентина, 2026-11-27, блок 1 сборки 2546:27081) — «Заменить фон на Background/Tertiary», сейчас Background/Secondary. Держит публикацию; смена фона отменяет принятое отклонение по контрасту."
   ],
   "relatedTokenChanges": [],
   "reviewRoute": null,
@@ -102,5 +102,5 @@
   "created": "2026-11-25",
   "author": "sergej",
   "pr": 629,
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
