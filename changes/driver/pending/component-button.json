@@ -166,7 +166,7 @@
         }
       },
       "Loading": {
-        "view": "Иконка spinner 24 цвета содержимого по центру; Label, Icon, Badge — opacity 0, ширина не меняется; State layer нет; нажатие не обрабатывается",
+        "view": "иконка spinner Driver Icons 1711:8 по центру, цвет — только Icons/* в тон подписи (Icons/Primary, Icons/Primary Inverted, Icons/Primary Light Ind, Icons/Warning = Icons-переменная слота Icon того же сочетания осей); подпись, иконка и бейдж — opacity 0; ширина кнопки сохраняется; нажатия заблокированы",
         "animation": {
           "property": "rotation 0→360°",
           "easing": "linear",
@@ -174,7 +174,7 @@
           "duration": "нет токена — loading-spinner-cycle, ждёт PD",
           "reducedMotion": "без вращения"
         },
-        "mechanism": "иконка spinner Driver Icons 1711:8 цвета содержимого варианта по центру; подпись, иконка и бейдж — opacity 0; ширина кнопки сохраняется; нажатия заблокированы",
+        "mechanism": "иконка spinner Driver Icons 1711:8 по центру, цвет — только Icons/* в тон подписи (Icons/Primary, Icons/Primary Inverted, Icons/Primary Light Ind, Icons/Warning = Icons-переменная слота Icon того же сочетания осей); подпись, иконка и бейдж — opacity 0; ширина кнопки сохраняется; нажатия заблокированы",
         "a11y": "занято: aria-busy / iOS updatesFrequently + label / Compose semantics; подпись для скринридера не меняется",
         "motion": "время цикла — пробел токена tokenGaps[loading-spinner-cycle] (аналог Rider Duration/Loop, значения нет, решение PD); при reduced-motion — без вращения",
         "appliesTo": [
@@ -335,6 +335,11 @@
       "date": "2026-12-01",
       "by": "arturuxui",
       "quote": "да, сделай с иконкой spinner"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "иконки никогда не должны краситься токенами текста или фона или еще чего-либо, кроме как токенами Icons! … Просто надо соотнести цвет текста с цветом иконки в данном случае, но всегда смотри на скоупы, имена и режимы (день/ночь)."
     }
   ],
   "openQuestions": [
