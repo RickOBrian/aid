@@ -117,7 +117,7 @@ Presentbook (`pages/aid-portal/`) — поверхность Persefona
   вес задан явно, браузерные 700 не остаются;
 - вводный абзац — `max-width: 640px`.
 
-Отличие от страниц Figma: там раздел — `HeaderSection` в `heading-l`
+Расширение visual-language §5.2 для портала. Отличие от страниц Figma: там раздел — `HeaderSection` в `heading-l`
 под `HeaderPage` в `display-l`. На портале `h1` уже `heading-l`
 (панель навигации), поэтому раздел — `heading-m`: соседние уровни
 одного размера не бывают (visual-language §5.2).
@@ -142,7 +142,8 @@ Changelog — `<ChangelogTable />`.
 
 Должно:
 
-- статус — мягкий бейдж `pf-badge pf-badge--<тон>` (visual-language
+- статус — мягкий бейдж `pf-badge pf-badge--<тон>`, нейтральный —
+  `pf-badge` без модификатора (visual-language
   §4.2): фон и текст, без рамки и без точки внутри;
 - тон по смыслу, как в `ComponentReleaseStatus`:
 
@@ -151,7 +152,7 @@ Changelog — `<ChangelogTable />`.
 | Готово, выпущено, принято | `success` |
 | Ждёт решения, ждёт другого | `warning` |
 | В работе | `info` |
-| Не начато, версия, нейтральная метка | `neutral` |
+| Не начато, версия, нейтральная метка | `pf-badge` без модификатора |
 | Ошибка, расхождение | `error` |
 | Метка Kit (новое, черновик Kit) | `vivid-soft` |
 
@@ -225,7 +226,7 @@ Changelog — `<ChangelogTable />`.
 |---|---|
 | Компонент | `SwitchPage.tsx` (`component-page-baseline` §3) |
 | Таблица токенов | `SpacingPage.tsx` (плоская), `DriverColorTokensPage.tsx` |
-| План, сводка, статус работ | `RiderColorsPlanPage.tsx` — после переделки по этому правилу (#728) |
+| План, сводка, статус работ | Эталона пока нет: им станет `RiderColorsPlanPage.tsx` после переделки по этому правилу и мержа #728. До того — каркас `SpacingPage.tsx` |
 
 Чеклист — для автора страницы, приёмки Standards · Persefona, скилла
 сборки страницы (AID-130) и хука (AID-131):
@@ -237,7 +238,7 @@ Changelog — `<ChangelogTable />`.
 - [ ] `label-xs-caps` — только в заголовках колонок;
 - [ ] веса 400 и 500, у `th`/`b`/`strong` вес задан;
 - [ ] таблица — `ds-token-table`, без своих `thead th`;
-- [ ] статус — `pf-badge--<тон>` по таблице §7, без точек и своих цветов статуса;
+- [ ] статус — `pf-badge` / `pf-badge--<тон>` по таблице §7, без точек и своих цветов статуса;
 - [ ] карточки — только у самостоятельных блоков, без тени;
 - [ ] ссылки — `--ds-accent` + `--ds-link-decoration`, без «↗»;
 - [ ] нет переключателя темы и `prefers-color-scheme`;
