@@ -385,6 +385,7 @@
   ],
   "openQuestions": [
     "Токены loading-spinner-cycle и destructive-pressed-contrast, контраст destructive Default ниже 4,5:1 — PD (блок 10, 555:1016)",
-    "Приёмка и публикация Spinner 709:186 (PR #712) — от неё зависит Button"
+    "Приёмка и публикация Spinner 709:186 (PR #712) — от неё зависит Button",
+    "Цвет Floating ночью сливается с фоном сцены (блок 4, 555:283) — arturuxui с дизайнером, отложено 2026-12-03"
   ]
 }
