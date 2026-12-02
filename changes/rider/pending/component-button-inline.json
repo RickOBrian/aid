@@ -90,10 +90,16 @@
       "by": "sergej",
       "about": "Контраст иконок Icon/Tertiary ниже 3:1 — component-deviation-button-inline-icon-contrast.",
       "quote": "Оставить, отклонение"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "🎨 Rider (AID-124)",
+      "about": "Pressed: слой Text/Primary 12 % заменён наложением Background/Secondary Pressed в 2546:7065 и фейде 2546:7072; State Layer 2546:7066/7073 удалены. Основание — слово PD в чате 🎨 Rider 2026-12-02, на main не записано."
     }
   ],
   "openQuestions": [
-    "Комментарии Figma 2026371531 и 2026373864 (Валентина, 2026-11-27) — «Заменить фон на Background/Tertiary». Стоят на примерах State=Pressed день и ночь в блоке 1 (2546:27085, 2546:27086): вероятно, речь о слое нажатия, не о фоне кнопки — подтвердить у Валентины. Держит публикацию; смена фона отменяет принятое отклонение по контрасту, смена слоя Pressed — пересчёт Pressed."
+    "Комментарии Figma 2026371531 и 2026373864 (2026-11-27) — «Заменить фон на Background/Tertiary» у примеров Pressed (2546:27085, 2546:27086); после замены Pressed на Background/Secondary Pressed (значения как у Background/Tertiary) вид, вероятно, совпал — подтвердить у автора комментариев, не закрывать до ответа.",
+    "Запись component-deviation-button-inline-pressed-icon-contrast — решение Standards."
   ],
   "relatedTokenChanges": [],
   "reviewRoute": null,
@@ -102,5 +108,5 @@
   "created": "2026-11-25",
   "author": "sergej",
   "pr": 629,
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }
