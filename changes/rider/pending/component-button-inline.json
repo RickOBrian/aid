@@ -98,8 +98,7 @@
     }
   ],
   "openQuestions": [
-    "Комментарии Figma 2026371531 и 2026373864 (2026-11-27) — «Заменить фон на Background/Tertiary» у примеров Pressed (2546:27085, 2546:27086); после замены Pressed на Background/Secondary Pressed (значения как у Background/Tertiary) вид, вероятно, совпал — подтвердить у автора комментариев, не закрывать до ответа.",
-    "Запись component-deviation-button-inline-pressed-icon-contrast — решение Standards."
+    "Комментарии Figma 2026371531 и 2026373864 (2026-11-27) — «Заменить фон на Background/Tertiary» у примеров Pressed (2546:27085, 2546:27086); после замены Pressed на Background/Secondary Pressed (значения как у Background/Tertiary) вид, вероятно, совпал — подтвердить у автора комментариев, не закрывать до ответа."
   ],
   "relatedTokenChanges": [],
   "reviewRoute": null,
