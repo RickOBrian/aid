@@ -890,6 +890,28 @@
       "product": "persefona"
     },
     {
+      "id": "persefona-presentbook-pages",
+      "title": "Persefona: страницы Presentbook",
+      "kind": "standard",
+      "humanFile": "products/persefona/rules/persefona-presentbook-pages.md",
+      "machineFile": null,
+      "version": "0.1.0",
+      "status": "draft",
+      "wave": null,
+      "core": false,
+      "publish": false,
+      "presentbookRoute": null,
+      "changelogFile": null,
+      "hasChangelogSection": true,
+      "dependsOn": [
+        "persefona-visual-language",
+        "persefona-kit-improvement",
+        "portal-table-standard",
+        "component-page-baseline"
+      ],
+      "product": "persefona"
+    },
+    {
       "id": "persefona-visual-language",
       "title": "Persefona: визуальный язык",
       "kind": "standard",
