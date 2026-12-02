@@ -1,0 +1,2287 @@
+{
+  "_format": "Снимок переменных коллекции color-sem Rider Tokens — база переработки цветов (Ц2, AID-133). Только чтение Figma; не changelog и не pending.",
+  "task": "AID-133",
+  "issue": "https://github.com/RickOBrian/aid/issues/736",
+  "epic": "AID-132",
+  "taken": "2026-12-02",
+  "source": {
+    "file": "Rider Tokens",
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "collection": "color-sem",
+    "collectionId": "VariableCollectionId:23:2",
+    "collectionKey": "5f7d26f42a382c1c251acfcd03ccb38680bd1d7d",
+    "modes": {
+      "23:0": "Day",
+      "23:1": "Night"
+    }
+  },
+  "valueFormat": "#RRGGBB, альфа < 1 — через @ (доля 0–1, 4 знака); BOOLEAN и STRING — как есть. Алиасов нет — все значения литералы.",
+  "check": {
+    "method": "FNV-1a 32 по UTF-16 JSON.stringify строк [id,key,name,type,day,night,description,scopes(|),hidden], порядок variableIds; посчитана в Figma и по файлу",
+    "fnv1a": "98c5c94f",
+    "length": 28883
+  },
+  "summary": {
+    "total": 165,
+    "color": 162,
+    "service": [
+      "Mode Switch",
+      "Map/Dark",
+      "Theme/Is Dark"
+    ],
+    "groups": {
+      "Background": 46,
+      "Text": 23,
+      "Icon": 21,
+      "Stroke": 17,
+      "Pastel": 17,
+      "Stories": 11,
+      "Button": 9,
+      "Legacy Button": 7,
+      "Route": 6,
+      "Technical": 3,
+      "Field": 2
+    },
+    "colorWithoutDescription": 55,
+    "duplicateValueGroups": 28,
+    "emptyScopes": [
+      "Background/Handle",
+      "Background/Handle On Overlay",
+      "Background/Secondary Pressed"
+    ],
+    "version": "Rider Colors/Semantic 2.4.0 в Figma (строка 2017:226); в репо tokens/ — 1.12.0"
+  },
+  "variables": [
+    {
+      "id": "VariableID:23:37",
+      "key": "36c4def6fbeadf42e839b9a24de25b50e08f382e",
+      "name": "Background/Primary",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#202024",
+      "description": "Основной фон в светлой теме",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:38",
+      "key": "1eb8294565fe4151c3edc92ce42c1a33f2063b63",
+      "name": "Background/Secondary",
+      "type": "COLOR",
+      "day": "#F5F5F5",
+      "night": "#2A2A31",
+      "description": "Дополнительный фон в светлой теме",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:39",
+      "key": "c5778c649ee1b542ff0002e54f298b10ce5b19e2",
+      "name": "Background/Tertiary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.12",
+      "night": "#FFFFFF@0.16",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:40",
+      "key": "5e7684f5ac2a0e62279a6c8397eb3d58bf208c20",
+      "name": "Background/Quaternary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.26",
+      "night": "#0F0F1F@0.54",
+      "description": "Для оверлея",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:41",
+      "key": "7fd1613af19f7eaa1376a9b4a6630780873400d6",
+      "name": "Background/Primary Overlay",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.7",
+      "night": "#0F0F1F@0.54",
+      "description": "Для использования в бейджах",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:42",
+      "key": "fa2f89e82b5b130702fc5cc0cefe9b56c8773695",
+      "name": "Background/Tooltip",
+      "type": "COLOR",
+      "day": "#34343D",
+      "night": "#EEEEEE",
+      "description": "Бэк для тултипов в светлой теме",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:43",
+      "key": "0a6a76b43ce425c377de0603dd427d4bc78689e9",
+      "name": "Background/Promo",
+      "type": "COLOR",
+      "day": "#34343D",
+      "night": "#5F6073",
+      "description": "Бэк для шильдиков промокодов и помощника",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:44",
+      "key": "efc1e9b18791b338025571b9822dfe1879a2c094",
+      "name": "Background/Accent",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#8548FF",
+      "description": "Акцентный бэкграунд: свитчеры, каунтер BadgeCount, точка BadgeDot",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:45",
+      "key": "dba6368fdb920d4f00ead2694b178a3064e40484",
+      "name": "Background/Success Surface",
+      "type": "COLOR",
+      "day": "#D6EDE1",
+      "night": "#283C32",
+      "description": "Для каллаута",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:46",
+      "key": "12e2a1a5830afc82a96c15c69ed83cc2a5c7970f",
+      "name": "Background/Success",
+      "type": "COLOR",
+      "day": "#23AD58",
+      "night": "#23AD58",
+      "description": "Акцентный бэкграунд для тостов",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:47",
+      "key": "d5026c92cea0e49218931009649fc1cdc90b6bb8",
+      "name": "Background/Attention Surface",
+      "type": "COLOR",
+      "day": "#F9E8BF",
+      "night": "#402222",
+      "description": "Для каллаута",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:48",
+      "key": "a617346f6b2fa8c488b17fa516ad413f30890ec8",
+      "name": "Background/Attention",
+      "type": "COLOR",
+      "day": "#FFC700",
+      "night": "#FFC700",
+      "description": "Для отображения номера авто и предупреждений",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:49",
+      "key": "97b8f78c6c906fed7d87a484cf15bbfbd2e6aebc",
+      "name": "Background/Attention Deep",
+      "type": "COLOR",
+      "day": "#FF7200",
+      "night": "#FF7200",
+      "description": "Для отображения низкого заряда в самокатах",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:50",
+      "key": "f0b4d0e7b4ac6aeeaed810d3e60a60156c87861f",
+      "name": "Background/Warning",
+      "type": "COLOR",
+      "day": "#E52817",
+      "night": "#DA2B1A",
+      "description": "Для отображения критическийх предупреждений",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:51",
+      "key": "fa5ed568903e7b9838bce23c8c71e75223a2069b",
+      "name": "Background/Constant White",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#FFFFFF",
+      "description": "Постоянный белый бэкграунд",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:52",
+      "key": "504443df021669b7e27fe16472ccd3889ef55e00",
+      "name": "Background/Constant White Secondary",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.5",
+      "night": "#FFFFFF@0.16",
+      "description": "Второстепенный постоянный белый цвет на контрастных ему фонах",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:53",
+      "key": "ed521e6ee87a6d96e06314a185f051ab860f9124",
+      "name": "Background/Constant Dark",
+      "type": "COLOR",
+      "day": "#202024",
+      "night": "#202024",
+      "description": "Постоянный тёмный бэкграунд",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:54",
+      "key": "163f19bd879a77288195d84fb25f660ff5a12c25",
+      "name": "Background/Constant Dark Secondary",
+      "type": "COLOR",
+      "day": "#393944",
+      "night": "#393944",
+      "description": "Фон карточки в программе лояльности",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:55",
+      "key": "c09369169331c1d5d1fb548d95e3ebb85b7eb433",
+      "name": "Background/Zone Parking",
+      "type": "COLOR",
+      "day": "#005AFF@0.15",
+      "night": "#005AFF@0.15",
+      "description": "Бэк для зоны парковки в кикшеринге",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:56",
+      "key": "6c356149480be3a758ab80290a25abebfdf5c7d6",
+      "name": "Background/Zone Attention",
+      "type": "COLOR",
+      "day": "#FF7200@0.1",
+      "night": "#FF7200@0.1",
+      "description": "Бэк для зоны ограничения скорости в кикшеринге",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:57",
+      "key": "996a97ff6f0511ada2580d878ef206ee44b6afe3",
+      "name": "Background/Zone Warning",
+      "type": "COLOR",
+      "day": "#D62347@0.1",
+      "night": "#D62347@0.1",
+      "description": "Бэк запретной зоны для катания в кикшеринге",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1162:2051",
+      "key": "5d2599aa6b0e27e22a17cfc220f8404a509ec5e3",
+      "name": "Background/Zone Available",
+      "type": "COLOR",
+      "day": "#EDEDFF@0.7",
+      "night": "#19191D@0.5",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1162:2052",
+      "key": "060dd6bd2af05d43b524904c5e9420a408857f40",
+      "name": "Background/Zone Unavailable",
+      "type": "COLOR",
+      "day": "#8C7AFF@0.25",
+      "night": "#7262DA@0.25",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1162:2054",
+      "key": "74876b0fe7e8d639e971367c4649f362a371d5af",
+      "name": "Background/Zone Forbidden",
+      "type": "COLOR",
+      "day": "#D62347@0.3",
+      "night": "#B01C3A@0.3",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:58",
+      "key": "2567462a57355119d03d22174ddd2d4ba78b2087",
+      "name": "Background/Splash",
+      "type": "COLOR",
+      "day": "#54008C",
+      "night": "#54008C",
+      "description": "Для сплеш скрина",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:3",
+      "key": "ec1bcbaef80709830809d928931564e7ef27955b",
+      "name": "Text/Primary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.87",
+      "night": "#F8FAFF",
+      "description": "Основной текст",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1540:2059",
+      "key": "a7448e465988cef33d26d2de40e90515f9dbb586",
+      "name": "Text/Primary Loading",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.2",
+      "night": "#F8FAFF@0.2",
+      "description": "Основной текст",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:4",
+      "key": "699ea714ddba567a25c6edc608cafc6962eecb41",
+      "name": "Text/Secondary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.54",
+      "night": "#FFFFFF@0.5",
+      "description": "Второстепенный текст, подписи, пояснения",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:5",
+      "key": "eaad5a453f723f1d302629b9b7e1f97b7ecae98d",
+      "name": "Text/Tertiary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.38",
+      "night": "#FFFFFF@0.38",
+      "description": "Подписи, неактивные состояния в полях, тексты на малозначимых элементах интерфейса",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:6",
+      "key": "ca2b9abe1438a1126e3a45d60ab356532bf1d693",
+      "name": "Text/Disabled",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.26",
+      "night": "#FFFFFF@0.16",
+      "description": "Для текстов в неактивном состоянии",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:7",
+      "key": "4f351b60063c31f84ee2a4ca383190926d94ab9b",
+      "name": "Text/Accent",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#9966FF",
+      "description": "Акцентное состояние для максимального привлечения внимания.",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:528:6206",
+      "key": "f828463d35e67fb8b4a72d36eacfd610caabad2f",
+      "name": "Text/Accent Inverted",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#FFD4F8",
+      "description": "Акцентное состояние для максимального привлечения внимания.",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:8",
+      "key": "09474157f69ed0a18885e13f9dc22f82dbe3dc3b",
+      "name": "Text/Warning",
+      "type": "COLOR",
+      "day": "#E52817",
+      "night": "#E53828",
+      "description": "Для состояния ошибок",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:9",
+      "key": "c8c7531928789384ac425460a2db529d60e92007",
+      "name": "Text/Success",
+      "type": "COLOR",
+      "day": "#23AD58",
+      "night": "#D2FF73",
+      "description": "Акцентные тексты",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:10",
+      "key": "84fad8f2ec19e94040b8877b04af78d4d902d2bf",
+      "name": "Text/Special",
+      "type": "COLOR",
+      "day": "#005AFF",
+      "night": "#005AFF",
+      "description": "",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:11",
+      "key": "1d4610fe7d2fb926f2ba758a2a6b122d463195a0",
+      "name": "Text/Attention",
+      "type": "COLOR",
+      "day": "#FFC700",
+      "night": "#FFC700",
+      "description": "Для предупреждений",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:96:13",
+      "key": "c5d16539a72fd83fc714aba7b9439912453ecfd8",
+      "name": "Text/Attention Deep",
+      "type": "COLOR",
+      "day": "#FF7200",
+      "night": "#FFA173",
+      "description": "Для особо важных предупреждений",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:12",
+      "key": "48c86a67f18fc45569a48307a99244e3a167e411",
+      "name": "Text/Primary Inverted",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#0F0F1F@0.87",
+      "description": "Основной текст для тёмных областей",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:13",
+      "key": "9c3548edd6c54237859c246a6bd352a098e06360",
+      "name": "Text/Secondary Inverted",
+      "type": "COLOR",
+      "day": "#E9EAEE",
+      "night": "#393944",
+      "description": "",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:14",
+      "key": "d449e2549c87be8ca42b3420eff79650ba722554",
+      "name": "Text/Tertiary Inverted",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.38",
+      "night": "#0F0F1F@0.38",
+      "description": "Подписи и неактивные состояния для тёмных областей",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:15",
+      "key": "7b78305792d55988a216c2624f2d3558b1142be9",
+      "name": "Text/Constant Black",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.87",
+      "night": "#0F0F1F@0.87",
+      "description": "Постоянный тёмный цвет таекста на белых кнопках в сторисах",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1540:2058",
+      "key": "1abab07380dd2ac8e0e1e49167e20d558600239f",
+      "name": "Text/Constant Black Loading",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.2",
+      "night": "#0F0F1F@0.2",
+      "description": "Постоянный тёмный цвет текста на белых кнопках в сторисах",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:16",
+      "key": "99fade34191c0086f1e7fc90f9db14c49c30ce39",
+      "name": "Text/Constant White",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#F8FAFF",
+      "description": "Постоянный белый цвет на контрастных ему фонах — как в светлой, так и в тёмной теме",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:17",
+      "key": "9a1f4ea43d80fff9a967bad53387c36b638dc273",
+      "name": "Text/Constant White Secondary",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.5",
+      "night": "#FFFFFF@0.5",
+      "description": "Второстепенный постоянный белый цвет на контрастных ему фонах — как в светлой, так и в тёмной теме",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:18",
+      "key": "274759dc84d88d92d3fcdee97ec3edc84bc46b0b",
+      "name": "Text/Primary Clean",
+      "type": "COLOR",
+      "day": "#393944",
+      "night": "#D6D7DC",
+      "description": "",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:19",
+      "key": "57b894b539b2fd39f2e3c0a4cf67cae1b3e6a79c",
+      "name": "Text/Secondary Clean",
+      "type": "COLOR",
+      "day": "#7E7E86",
+      "night": "#7E7E86",
+      "description": "",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:20",
+      "key": "f9ad65adb4c25f27d375685520ceb39ac69eb9bc",
+      "name": "Icon/Primary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.87",
+      "night": "#F8FAFF",
+      "description": "Для важных акцентных состояний. Когда иконка является ключевой составляющей элемента.",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:21",
+      "key": "bf5c2fb43637b3d54d433890e3b8e7cdf03a29ee",
+      "name": "Icon/Secondary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.54",
+      "night": "#FFFFFF@0.5",
+      "description": "Для иконок действий",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:22",
+      "key": "4e1699bfa56c7cc4de5d4dcecc5ea6fa45e6383d",
+      "name": "Icon/Tertiary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.38",
+      "night": "#FFFFFF@0.38",
+      "description": "Для информационных иконок",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:23",
+      "key": "140c805110785ae57f90a5ba4e8a487e903fa938",
+      "name": "Icon/Disabled",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.26",
+      "night": "#FFFFFF@0.16",
+      "description": "В неактивном состоянии",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:24",
+      "key": "459eac241ef450416df290bb58b87fd509481ec6",
+      "name": "Icon/Accent",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#9966FF",
+      "description": "Акцентное состояние для максимального привлечения внимания.",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:528:22324",
+      "key": "f15ed5fdf422ca2a215b50ae26562b3a70c7fba0",
+      "name": "Icon/Accent Inverted",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#FFD4F8",
+      "description": "Акцентное состояние для максимального привлечения внимания.",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:25",
+      "key": "8efa9a2230a0b69fc7f0c27d0a44f484ca6df2b0",
+      "name": "Icon/Warning",
+      "type": "COLOR",
+      "day": "#E52817",
+      "night": "#FF4730",
+      "description": "Для состояния ошибок",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:26",
+      "key": "0d5719ad3a26796f44bc867c91d9b20e5c7be18d",
+      "name": "Icon/Success",
+      "type": "COLOR",
+      "day": "#10A236",
+      "night": "#05B047",
+      "description": "Акцентное состояние",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:27",
+      "key": "ea978333d317530c3656228f4c52f2213e4c4e0e",
+      "name": "Icon/Special",
+      "type": "COLOR",
+      "day": "#005AFF",
+      "night": "#4F89FF",
+      "description": "",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:28",
+      "key": "8755cd97cac4975628d05700287f6e2413820af6",
+      "name": "Icon/Attention",
+      "type": "COLOR",
+      "day": "#FFC700",
+      "night": "#FFC700",
+      "description": "Для предупреждений",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:96:14",
+      "key": "f6e8e3e3d0f03dda62753515d7c0fa0f4418ac7f",
+      "name": "Icon/Attention Deep",
+      "type": "COLOR",
+      "day": "#FF7200",
+      "night": "#FF661A",
+      "description": "Для особо важных предупреждений",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:29",
+      "key": "e225f9add0a23fdcb509fdd141e0b7239f3ff288",
+      "name": "Icon/Primary Inverted",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#0F0F1F@0.87",
+      "description": "Для важных акцентных состояний на тёмном фоне",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:30",
+      "key": "701ce6d21a737a3df8d18e48128f38d32291229b",
+      "name": "Icon/Secondary Inverted",
+      "type": "COLOR",
+      "day": "#E9EAEE",
+      "night": "#393944",
+      "description": "Вторичная иконка на светлом фоне (пустая звезда Rating Bar и др.)",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:31",
+      "key": "8cfd5c458cab39951a97e7a4d182aa2db6e9b98a",
+      "name": "Icon/Tertiary Inverted",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.38",
+      "night": "#0F0F1F@0.38",
+      "description": "",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:32",
+      "key": "d43a317a0be2c772a7018b8ade31b5521d0b321c",
+      "name": "Icon/Constant Black",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.87",
+      "night": "#0F0F1F@0.87",
+      "description": "",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:33",
+      "key": "1e07adedde6928e8a48ed48e88d9d2d0375031a3",
+      "name": "Icon/Constant White",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#F8FAFF",
+      "description": "Постоянный белый цвет на контрастных ему фонах — как и в светлой, так и в тёмной теме",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:34",
+      "key": "4dce9e86da1295aa41ec0cd6e14051f7a1ab429a",
+      "name": "Icon/Constant White Secondary",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.5",
+      "night": "#FFFFFF@0.5",
+      "description": "Второстепенный постоянный белый цвет на контрастных ему фонах — как в светлой, так и в тёмной теме",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:35",
+      "key": "e2641c63289a86ab5266999944ed9ec60c5b86ac",
+      "name": "Icon/Primary Clean",
+      "type": "COLOR",
+      "day": "#393944",
+      "night": "#D6D7DC",
+      "description": "Основной цвет для иконок на карте",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:36",
+      "key": "a50e6613d3ff1d9699741e09649b0cd80c727d94",
+      "name": "Icon/Secondary Clean",
+      "type": "COLOR",
+      "day": "#7E7E86",
+      "night": "#7E7E86",
+      "description": "Второстепенный цвет для иконок на карте",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:69",
+      "key": "142999b219a73c8d08cc13e44b71aa23754e51e1",
+      "name": "Stroke/Primary",
+      "type": "COLOR",
+      "day": "#E9EAEE",
+      "night": "#393944",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:578:6769",
+      "key": "7eb3d0f56d093001e4427570530a517248511467",
+      "name": "Stroke/Secondary",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#393944",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:70",
+      "key": "8489ffe306a622d1133ae76af0d5bbe0e8e5caa9",
+      "name": "Stroke/Disabled",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.38",
+      "night": "#FFFFFF@0.38",
+      "description": "Зоны запрещённые для парковки на самокатах",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:71",
+      "key": "b75ed96468792331b700a0c4b8154bfc069576ce",
+      "name": "Stroke/Accent",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#9966FF",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:72",
+      "key": "93440984cf7126820dcdc4ab980f07bb7ccb2372",
+      "name": "Stroke/Warning",
+      "type": "COLOR",
+      "day": "#E52817",
+      "night": "#E53828",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:73",
+      "key": "d0c0491f0f4eb946ea1b296659ad469ececa578d",
+      "name": "Stroke/Special",
+      "type": "COLOR",
+      "day": "#A8C6FF",
+      "night": "#005AFF",
+      "description": "Зона парковки самокатов",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:111:36",
+      "key": "85a922a830de785a9ba0bed1cddcda138a5795a7",
+      "name": "Stroke/Special Deep",
+      "type": "COLOR",
+      "day": "#3458E9",
+      "night": "#A8C6FF",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:96:15",
+      "key": "de022b46c6a5ddc94508533aef0ee93930d20a37",
+      "name": "Stroke/Attention",
+      "type": "COLOR",
+      "day": "#FFC700",
+      "night": "#FFC700",
+      "description": "Зона ограничения скорости в самокатах",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:74",
+      "key": "3ec418f3234af8a2373c069a45751e441dd25a56",
+      "name": "Stroke/Attention Deep",
+      "type": "COLOR",
+      "day": "#FF7200",
+      "night": "#FFA173",
+      "description": "Для особо важных предупреждений",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:75",
+      "key": "272f25f3a343d85dad2bc93df6234c2e83472524",
+      "name": "Stroke/Inverted",
+      "type": "COLOR",
+      "day": "#393944",
+      "night": "#D6D7DC",
+      "description": "Линия построенного маршрута на экране прайсинга / перенёс в Route",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:82",
+      "key": "062e6ca76bdc1e43a98268ba19ca12e5bd733222",
+      "name": "Pastel/Barney",
+      "type": "COLOR",
+      "day": "#EEEEEE",
+      "night": "#363636",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:104",
+      "key": "6f42cb8134a4d0a3ce2abdc45ae6f36ca4dbcc9d",
+      "name": "Technical/Invisible Deep",
+      "type": "COLOR",
+      "day": "#000000@0",
+      "night": "#000000@0",
+      "description": "Технический цвет",
+      "scopes": [
+        "ALL_FILLS"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:105",
+      "key": "a988be17ae3972a8997bb25eb64dbc4827c7c57d",
+      "name": "Technical/Invisible Surface",
+      "type": "COLOR",
+      "day": "#FFFFFF@0",
+      "night": "#FFFFFF@0",
+      "description": "Технический цвет",
+      "scopes": [
+        "ALL_FILLS"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:106",
+      "key": "87a6d9cb2854199081bb49d07a5ce806691c390d",
+      "name": "Technical/Visible Deep",
+      "type": "COLOR",
+      "day": "#000000",
+      "night": "#000000",
+      "description": "Для оверлея в андроиде",
+      "scopes": [
+        "ALL_FILLS"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:83",
+      "key": "e3efac47b8bb376f9bcc21e5d42d98b8ca04cdff",
+      "name": "Pastel/Lenny",
+      "type": "COLOR",
+      "day": "#E7F1EC",
+      "night": "#3D4340",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:84",
+      "key": "dbba6b936283a9ebacb1575a1f106fd9c2056132",
+      "name": "Pastel/Lisa",
+      "type": "COLOR",
+      "day": "#EDE4E4",
+      "night": "#3B3838",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:85",
+      "key": "7e069ea9fd1b2f31089f9d639723fb1f6d5b8807",
+      "name": "Pastel/Bart",
+      "type": "COLOR",
+      "day": "#F3EBDA",
+      "night": "#363430",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:86",
+      "key": "4294ce2931deb15617277b3d7bdb92502bf1e4b3",
+      "name": "Pastel/Apu",
+      "type": "COLOR",
+      "day": "#4E4E60",
+      "night": "#2D2D38",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:87",
+      "key": "ff841dcb253a1cc58d2c5ce44000477a440c3c31",
+      "name": "Pastel/Ralph",
+      "type": "COLOR",
+      "day": "#303038",
+      "night": "#34343D",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:88",
+      "key": "9c09149701d7b690a78b690f2fc752965dfaa8f4",
+      "name": "Pastel/Moe",
+      "type": "COLOR",
+      "day": "#E5EBF1",
+      "night": "#484957",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:89",
+      "key": "009c0f47068e9368d51a1d615a1d678f2d43b6a7",
+      "name": "Pastel/Joe",
+      "type": "COLOR",
+      "day": "#EBEFE3",
+      "night": "#3D3F39",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:90",
+      "key": "b85f47daa34a9aa8fb88c8bf19da1f8d4c3c7f5b",
+      "name": "Pastel/Jasper",
+      "type": "COLOR",
+      "day": "#F2E3F2",
+      "night": "#40383F",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:91",
+      "key": "41ac1b4131b0e078c26fc020e14d77ede7615db7",
+      "name": "Pastel/Hans",
+      "type": "COLOR",
+      "day": "#E5E6F1",
+      "night": "#3F4048",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:92",
+      "key": "06d866e06039bada6dea9488e34e358fd87343f3",
+      "name": "Pastel/Martin",
+      "type": "COLOR",
+      "day": "#E9F1F2",
+      "night": "#383D40",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:59",
+      "key": "985731261293598761cae316e3a893c4b8c45727",
+      "name": "Button/Primary",
+      "type": "COLOR",
+      "day": "#8526FF",
+      "night": "#884DFF",
+      "description": "Для кнопок, выполняющих главное или рекомендуемое действие.",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:60",
+      "key": "7a84e5a65f974df74512e4e7946369a85426ab00",
+      "name": "Button/Secondary",
+      "type": "COLOR",
+      "day": "#E9EAEE",
+      "night": "#393944",
+      "description": "Для кнопок, выполняющих второстепенное или нерекомендованное дейсвие",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:61",
+      "key": "cbbf6894891618419cf986fcbd973fadc83e0e11",
+      "name": "Button/Disabled",
+      "type": "COLOR",
+      "day": "#F5F5F5",
+      "night": "#2B2D34",
+      "description": "Неактивное состояние кнопок.",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:62",
+      "key": "eab106cb757b4cf430f291d41d8b015d15483e96",
+      "name": "Button/Constant White",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#FFFFFF",
+      "description": "Для белых кнопок",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:63",
+      "key": "3e6fa2678a91036684a53bb5f81b8d633fdc5f21",
+      "name": "Button/Constant White Secondary",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.5",
+      "night": "#FFFFFF@0.5",
+      "description": "Для кнопок, выполняющих второстепенное действие в паре с белой",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:64",
+      "key": "20834aa790167ef456138e62aba19bafff9f4703",
+      "name": "Button/Warning Default",
+      "type": "COLOR",
+      "day": "#E52817",
+      "night": "#E53727",
+      "description": "Акцентное состояние кнопок, в кейсе экстренной помощи.",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1498:5101",
+      "key": "2ea53c7422c4318efa243bbc4940669d08346724",
+      "name": "Button/Warning Pressed",
+      "type": "COLOR",
+      "day": "#BF0020",
+      "night": "#FF4747",
+      "description": "Кнопка деструктивного действия в нажатом состоянии",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:65",
+      "key": "de4e91fa5de84220a223e4450aa1738e8af47943",
+      "name": "Button/Apple Pay",
+      "type": "COLOR",
+      "day": "#000000",
+      "night": "#000000",
+      "description": "Для кнопки Apple Pay",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:66",
+      "key": "cecbe011e4a3bc2a34cd1d7e3fc67a8de567857c",
+      "name": "Button/Sber Pay",
+      "type": "COLOR",
+      "day": "#21A038",
+      "night": "#21A038",
+      "description": "Для кнопки Sber Pay",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:107",
+      "key": "4802b378fb7cbae2c0898e16c3ce1bd66e5d13d1",
+      "name": "Legacy Button/Pressed",
+      "type": "COLOR",
+      "day": "#9966FF",
+      "night": "#9966FF",
+      "description": "Для нажатого состояния старой Primary кнопки",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:108",
+      "key": "cbdb4e1524db8ee831204eb5486cd7bd14bd4619",
+      "name": "Legacy Button/Secondary Pressed",
+      "type": "COLOR",
+      "day": "#E9EAEE",
+      "night": "#393944",
+      "description": "Для нажатого состояния старой кнопки",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:109",
+      "key": "9291c962ae2b6a427dda319ef273ad4e13934d23",
+      "name": "Legacy Button/Secondary Accent",
+      "type": "COLOR",
+      "day": "#393944",
+      "night": "#393944",
+      "description": "Для старой кнопки Secondary Accent",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:110",
+      "key": "25d5eb7d79ba025cded1e8d71d85e3bab0f08764",
+      "name": "Legacy Button/Secondary Accent Pressed",
+      "type": "COLOR",
+      "day": "#7E7E86",
+      "night": "#2A2A31",
+      "description": "Для нажатого состояния старой Secondary Accent кнопки",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:111",
+      "key": "cf91c7c055332a678feafff068272ec1e38d2275",
+      "name": "Legacy Button/Secondary Alpha",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.26",
+      "night": "#FFFFFF@0.16",
+      "description": "Для старой кнопки Secondary Alpha",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:112",
+      "key": "b28831583e7342f60a4c662df1c8e676b85b3c19",
+      "name": "Legacy Button/Disabled Alpha",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.26",
+      "night": "#FFFFFF@0.16",
+      "description": "Для Disabled состояния старой кнопки Secondary Alpha",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:113",
+      "key": "bcced671365241935f800c72cd015d3ea25a06d6",
+      "name": "Legacy Button/Warning Pressed",
+      "type": "COLOR",
+      "day": "#C71C3E",
+      "night": "#C71C3E",
+      "description": "Для Pressed состояния кнопки Warning",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:67",
+      "key": "fe259a35322fe0adf3f232c4d2c349a2ef68ec37",
+      "name": "Field/Primary",
+      "type": "COLOR",
+      "day": "#F5F5F5",
+      "night": "#2B2D34",
+      "description": "Заливка используется в состояниях text-field&#39;a, таких как: empty, disabled, filled",
+      "scopes": [
+        "FRAME_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:68",
+      "key": "86e44350b5c584561632218485e3b7c2ed167306",
+      "name": "Field/Focused",
+      "type": "COLOR",
+      "day": "#E9EAEE",
+      "night": "#393944",
+      "description": "Заливка используется в состоянии focused",
+      "scopes": [
+        "FRAME_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:76",
+      "key": "df59fa3a5cd578d3da0f3daabe4cab836a626124",
+      "name": "Route/Primary",
+      "type": "COLOR",
+      "day": "#393944",
+      "night": "#D6D7DC",
+      "description": "Линия построенного маршрута на экране прайсинга",
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:77",
+      "key": "1f0e085dac74de22e74ed336dc7c26f8612aed65",
+      "name": "Route/Primary Overlay",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.38",
+      "night": "#0F0F1F@0.54",
+      "description": "Цвет поверх полилайна",
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:78",
+      "key": "15b147297a7c1dc71b02fa3101486a0d7a4200a5",
+      "name": "Route/Traffic Free",
+      "type": "COLOR",
+      "day": "#23AD58",
+      "night": "#23AD58",
+      "description": "Цвет пробок",
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:79",
+      "key": "7306feaa5748cab40164326152b59239e8b78084",
+      "name": "Route/Traffic Slow",
+      "type": "COLOR",
+      "day": "#FFC700",
+      "night": "#FFC700",
+      "description": "Цвет пробок",
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:80",
+      "key": "28d605d6711851ef72550e016a292a105e325bb5",
+      "name": "Route/Traffic Congested",
+      "type": "COLOR",
+      "day": "#FC3434",
+      "night": "#FC3434",
+      "description": "Цвет пробок",
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:81",
+      "key": "cf8fa6abc5ff15d4d6e4a7e7a1c8b699d9a9bbad",
+      "name": "Route/Traffic Blocked",
+      "type": "COLOR",
+      "day": "#A12806",
+      "night": "#A12806",
+      "description": "Цвет пробок",
+      "scopes": [
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:93",
+      "key": "151ac4a9df5bec251688595394708dd85f2a02ff",
+      "name": "Stories/Smithers",
+      "type": "COLOR",
+      "day": "#EFF6E5",
+      "night": "#EFF6E5",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:94",
+      "key": "986bc7d33644a0f1ef3052fb64948c9e06380239",
+      "name": "Stories/Carl",
+      "type": "COLOR",
+      "day": "#DAEADE",
+      "night": "#DAEADE",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:95",
+      "key": "41ba53cb8fd4000c4a18dda579ba1d80daf88c5d",
+      "name": "Stories/Brockman",
+      "type": "COLOR",
+      "day": "#DBECEB",
+      "night": "#DBECEB",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:96",
+      "key": "1846282a401875214d284ef15148990549c6b38f",
+      "name": "Stories/Krusty",
+      "type": "COLOR",
+      "day": "#E8EFFA",
+      "night": "#E8EFFA",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:97",
+      "key": "bd47c635cd09c0b7fb24e074195d59dfd7767007",
+      "name": "Stories/Clancy",
+      "type": "COLOR",
+      "day": "#DFE3F5",
+      "night": "#DFE3F5",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:98",
+      "key": "cc8dd8375a927c2a8bf4a36afc4997745b3c85fc",
+      "name": "Stories/Larry",
+      "type": "COLOR",
+      "day": "#E4E2F6",
+      "night": "#E4E2F6",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:99",
+      "key": "6f38d58e2ea215787bc7a56535254fe2ed0674d5",
+      "name": "Stories/Manjula",
+      "type": "COLOR",
+      "day": "#F7E1F7",
+      "night": "#F7E1F7",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:100",
+      "key": "be3f54052bc7189aa6a2b717cee326d8c27c60e7",
+      "name": "Stories/Mona",
+      "type": "COLOR",
+      "day": "#FBE7F5",
+      "night": "#FBE7F5",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:101",
+      "key": "3bf93c94d43948a867105902e0c16feb7642e559",
+      "name": "Stories/Maggie",
+      "type": "COLOR",
+      "day": "#FFEAE8",
+      "night": "#FFEAE8",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:102",
+      "key": "db193a61ec47868a0220e204941ad23a46428810",
+      "name": "Stories/Ned",
+      "type": "COLOR",
+      "day": "#FFF1E5",
+      "night": "#FFF1E5",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:23:103",
+      "key": "dd3f97aba0044f2d49504cf3fcfcf1b75d8e4369",
+      "name": "Stories/Nelson",
+      "type": "COLOR",
+      "day": "#FAF8DC",
+      "night": "#FAF8DC",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:68:12",
+      "key": "d9f391eed80862d669ab4560ee1aab8a7c6b6823",
+      "name": "Background/Navbar",
+      "type": "COLOR",
+      "day": "#F5F5F5@0.6",
+      "night": "#2A2A31@0.6",
+      "description": "Навигационная панель внизу экрана",
+      "scopes": [
+        "FRAME_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:101:15",
+      "key": "e84743d3066ca6200e73c2e265411d7c86b86b51",
+      "name": "Pastel/Milhouse",
+      "type": "COLOR",
+      "day": "#EFE7F9",
+      "night": "#3F3D42",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:101:16",
+      "key": "d67d63e42918abff44f9bd817840dca2ee5f6e1e",
+      "name": "Pastel/Nelson",
+      "type": "COLOR",
+      "day": "#D6EDE1",
+      "night": "#393F3C",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:101:17",
+      "key": "bdca8dfb7bc82074a0f579d39962a4090d525ca5",
+      "name": "Pastel/Patty",
+      "type": "COLOR",
+      "day": "#E6EFF8",
+      "night": "#3D3F42",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:101:18",
+      "key": "4dbebe6ad7530ae69bfa14ff6218f62e1ef89cd5",
+      "name": "Pastel/Selma",
+      "type": "COLOR",
+      "day": "#F8E6F3",
+      "night": "#423D41",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:101:19",
+      "key": "3b1fce12587d791529c05d8794ae4e678b2aeda3",
+      "name": "Pastel/Maggie",
+      "type": "COLOR",
+      "day": "#ECE3FF",
+      "night": "#3E3C44",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:102:16",
+      "key": "f033b22c203f121c727f7563f8e1c82c5581b444",
+      "name": "Background/Energy",
+      "type": "COLOR",
+      "day": "#21CA8B",
+      "night": "#27D494",
+      "description": "Уровень зарядки самоката",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:102:17",
+      "key": "ac61531f73b389a0ae7b3c5ffba8ac796623e9e1",
+      "name": "Background/Neon",
+      "type": "COLOR",
+      "day": "#9DFF00",
+      "night": "#9DFF00",
+      "description": "Фон маркеров и уведомлений в навбаре",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:106:17",
+      "key": "c08145912e358e287109ee070f15c5a0d05251e3",
+      "name": "Background/Separator",
+      "type": "COLOR",
+      "day": "#777788@0.2",
+      "night": "#777788@0.3",
+      "description": "Цвет для дивайдеров и разделителей",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:106:18",
+      "key": "d2c050a5fee32a3d251fa5d9e96c7d8a03cb2092",
+      "name": "Stroke/Separator",
+      "type": "COLOR",
+      "day": "#777788@0.2",
+      "night": "#777788@0.3",
+      "description": "Цвет для дивайдеров и разделителей",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:108:18",
+      "key": "7643f291d168b8553fa2c880f4c94e94674c1669",
+      "name": "Stroke/Contrast",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#0F0F1F",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:113:20",
+      "key": "6cb69d0c4c2c4da5ea29330c6bf76a60408b5237",
+      "name": "Background/Overlay",
+      "type": "COLOR",
+      "day": "#242429@0.4",
+      "night": "#000000@0.64",
+      "description": "Цвет заливки фона при открытии модалок",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:141:21",
+      "key": "12a9bf4cce3b37f75bdf80d761ccf0553307b44f",
+      "name": "Text/Neon",
+      "type": "COLOR",
+      "day": "#9DFF00",
+      "night": "#9DFF00",
+      "description": "",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:141:22",
+      "key": "be2675dce6764a00813082924ac76c9782369b1c",
+      "name": "Icon/Neon",
+      "type": "COLOR",
+      "day": "#9DFF00",
+      "night": "#9DFF00",
+      "description": "",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:141:23",
+      "key": "560e0bb5f9d24a07242051213cbd0a372eaf368b",
+      "name": "Stroke/Neon",
+      "type": "COLOR",
+      "day": "#9DFF00",
+      "night": "#9DFF00",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:496:4487",
+      "key": "fe6bfcf647716ef6f9f5d10cd55f53e6cca2f17e",
+      "name": "Stroke/Active Car",
+      "type": "COLOR",
+      "day": "#FF9AFD",
+      "night": "#FF9AFD",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:528:6205",
+      "key": "8f5a0893639a9970f6267484608e2a10e5d2e91f",
+      "name": "Background/Pill Accent",
+      "type": "COLOR",
+      "day": "#F5EFF6",
+      "night": "#4D4164",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:578:6768",
+      "key": "f76a58a91aefc4fa534b4e13dabb06e66bb4817d",
+      "name": "Background/Pill Secondary",
+      "type": "COLOR",
+      "day": "#EDEDF3",
+      "night": "#404047",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1162:2050",
+      "key": "e4fdf913a3da19fc3974d30afbbdf32fe7302f84",
+      "name": "Stroke/Zone Availability",
+      "type": "COLOR",
+      "day": "#8F69FF",
+      "night": "#734EDF",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1162:2053",
+      "key": "04915b8f776f34f97a50ee0f41607d9ea1c0cd61",
+      "name": "Stroke/Zone Forbidden",
+      "type": "COLOR",
+      "day": "#EC5171",
+      "night": "#C73553",
+      "description": "",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1165:2051",
+      "key": "606130ac8938d3c19decc87ec39aa12b313a5f40",
+      "name": "Background/PPL Pin/Back",
+      "type": "COLOR",
+      "day": "#303038",
+      "night": "#C9D1E4",
+      "description": "",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1345:1891",
+      "key": "daac593d1ed41d8df4e94ab2adbdd9f3691c8837",
+      "name": "Mode Switch",
+      "type": "STRING",
+      "day": "Day",
+      "night": "Night",
+      "description": "Переменная для автоматического переключения элементов в инстансах компонентов",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1529:3917",
+      "key": "e9fafc63b40689ffbafcd05d7a7a74ec03c50a81",
+      "name": "Pastel/Tony",
+      "type": "COLOR",
+      "day": "#FFEFEB",
+      "night": "#3A1B19",
+      "description": "",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1545:2058",
+      "key": "a61c61796e867caa4990a8d10a5916c121aaf170",
+      "name": "Background/Tab Selected",
+      "type": "COLOR",
+      "day": "#D9D9D9@0.5",
+      "night": "#FFFFFF@0.2",
+      "description": "Фон выбранного таба в TabBar. Наложение: день — Plus darker (iOS), ночь — без наложения (Normal). Android: день #D1D1D1 50% Multiply — см. гайд TabBar.",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1165:2052",
+      "key": "05038a6ec706d60001c1043d04eeac5bf35c3a5e",
+      "name": "Background/PPL Pin/Inner",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#425076",
+      "description": "",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1669:170",
+      "key": "3f1bf226f4754cb79f873ad06a7593368e6d9959",
+      "name": "Stroke/Separator Secondary",
+      "type": "COLOR",
+      "day": "#777788@0.32",
+      "night": "#777788@0.45",
+      "description": "Цвет для дивайдеров и разделителей — второй вид",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "STROKE_COLOR"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1683:177",
+      "key": "01d6e8358194ac458f297a13c60d1185c1473792",
+      "name": "Map/Dark",
+      "type": "BOOLEAN",
+      "day": false,
+      "night": true,
+      "description": "Видимость тёмной картинки в Map: день — false, ночь — true. Только для макетов Figma, в код не выгружается: тему карты задаёт SDK 2GIS. AID-71.",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1715:177",
+      "key": "c1c8b69d4fe29059ffde16cd37e54a76cbeb5178",
+      "name": "Background/Warning Pressed",
+      "type": "COLOR",
+      "day": "#CA2314",
+      "night": "#C02617",
+      "description": "Фон Background/Warning в состоянии pressed (нажатие): затемнение на 12 %. Для нажимаемых статусных поверхностей (баннеры).",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1715:178",
+      "key": "e0011975549aa9549da34a596245343f80bed695",
+      "name": "Background/Attention Pressed",
+      "type": "COLOR",
+      "day": "#E0AF00",
+      "night": "#E0AF00",
+      "description": "Фон Background/Attention в состоянии pressed (нажатие): затемнение на 12 %. Для нажимаемых статусных поверхностей (баннеры).",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1715:179",
+      "key": "9c49f13e2f243806bd663310eb57a10f3d97e293",
+      "name": "Background/Accent Pressed",
+      "type": "COLOR",
+      "day": "#7521E0",
+      "night": "#753FE0",
+      "description": "Фон Background/Accent в состоянии pressed (нажатие): затемнение на 12 %. Для нажимаемых статусных поверхностей (баннеры).",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1717:181",
+      "key": "9cfa7bda2e0dc45026a4616841dc4142e8acb2c1",
+      "name": "Theme/Is Dark",
+      "type": "BOOLEAN",
+      "day": false,
+      "night": true,
+      "description": "Служебная, только Figma: видимость слоёв по теме, где режим наложения не переключается темой. В код не экспортируется — в коде тему даёт платформа (colorScheme / isSystemInDarkTheme / prefers-color-scheme).",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1756:183",
+      "key": "c689622cc3ebc74109a3eea598abe3eec3108440",
+      "name": "Text/Constant White Loading",
+      "type": "COLOR",
+      "day": "#FFFFFF@0.2",
+      "night": "#F8FAFF@0.2",
+      "description": "Постоянный белый текст в состоянии загрузки: середина переливания подписи на цветных кнопках (Button, State=Pending). Пара к Text/Constant White, как Text/Primary Loading к Text/Primary.",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1761:183",
+      "key": "f5e84b0a3598b9e2a454bbb1f65428dabb0f6235",
+      "name": "Background/Accent Tint",
+      "type": "COLOR",
+      "day": "#F9EDFF",
+      "night": "#3C235B",
+      "description": "Тонированная подложка акцентного тона — круг IconSurface Tone=Accent. Иконка на ней — Icon/Accent",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1761:184",
+      "key": "e05232cf25f6915b97124b599790c733266067a6",
+      "name": "Background/Success Tint",
+      "type": "COLOR",
+      "day": "#EAFCF0",
+      "night": "#0F3821",
+      "description": "Тонированная подложка тона успеха — круг IconSurface Tone=Success. Иконка на ней — Icon/Success",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1761:185",
+      "key": "b5919f89666a25baa6ca7fd76f8d9e7cfdd05a4d",
+      "name": "Background/Special Tint",
+      "type": "COLOR",
+      "day": "#E9F5FB",
+      "night": "#203450",
+      "description": "Тонированная подложка особого тона — круг IconSurface Tone=Special. Иконка на ней — Icon/Special",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1761:186",
+      "key": "17a6de417f9004ba9b55c531bd1869175c505324",
+      "name": "Background/Warning Tint",
+      "type": "COLOR",
+      "day": "#FFEFEB",
+      "night": "#482725",
+      "description": "Тонированная подложка тона ошибки — круг IconSurface Tone=Warning. Иконка на ней — Icon/Warning",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1857:207",
+      "key": "ccce9621c385bc1232fb483f8158501214db5dc1",
+      "name": "Background/Handle",
+      "type": "COLOR",
+      "day": "#000039@0.87",
+      "night": "#4A4A59",
+      "description": "Полоска Dragger поверх шторки (.Dragger в BottomSheet). Только мастер, вручную не применять — scope пустой.",
+      "scopes": [],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1857:208",
+      "key": "4d08b365eaff9214ba45eeffb2692a385d6ae908",
+      "name": "Background/Handle On Overlay",
+      "type": "COLOR",
+      "day": "#FFFFFF",
+      "night": "#6A6A80",
+      "description": "Полоска Dragger над шторкой, на затемнении (.Dragger в BottomSheet). Только мастер, вручную не применять — scope пустой.",
+      "scopes": [],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1869:212",
+      "key": "773b46f1ffc6413d936d612707bd2238d7081de5",
+      "name": "Background/Attention Tint",
+      "type": "COLOR",
+      "day": "#FF7200@0.1",
+      "night": "#FF7200@0.1",
+      "description": "Тонированная подложка тона внимания — круг IconSurface Tone=Attention. Иконка на ней — Icon/Attention Deep",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1925:219",
+      "key": "9c84bda906dffacea0b9f3618c6452a99b4dd4d4",
+      "name": "Icon/Quaternary",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.26",
+      "night": "#0F0F1F@0.54",
+      "description": "Для шевронов и второстепенных указателей перехода",
+      "scopes": [
+        "SHAPE_FILL"
+      ],
+      "hiddenFromPublishing": false
+    },
+    {
+      "id": "VariableID:1971:226",
+      "key": "34207cc24da12a1981f03cf844b57729cc8830d7",
+      "name": "Background/Secondary Pressed",
+      "type": "COLOR",
+      "day": "#0F0F1F@0.12",
+      "night": "#FFFFFF@0.16",
+      "description": "Наложение поверх фона в состоянии pressed (нажатие): на Background/Secondary, у Row — на Background/Primary. Фон не заменяет. Только для компонентов, в панели не показывается.",
+      "scopes": [],
+      "hiddenFromPublishing": false
+    }
+  ]
+}
