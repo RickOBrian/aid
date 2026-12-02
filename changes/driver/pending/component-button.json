@@ -299,9 +299,10 @@
         "name": "Button · Loading демо",
         "frameA": "753:2440",
         "frameB": "753:2455",
-        "link": "753:2511",
-        "reactions": "на кадрах: A ON_CLICK → NAVIGATE B; B AFTER_TIMEOUT 2 с → A (2 с — только демо); в мастере реакций с Loading нет"
-      }
+        "reactions": "на кадрах: A ON_CLICK → NAVIGATE B; B AFTER_TIMEOUT 2 с → A (2 с — только демо); в мастере реакций с Loading нет",
+        "movedTo": "Archive 619:3734, секция «Button · audit · 2026-11-29» 619:3735 (2026-12-03, persefona-figma-pages §6.9); flow «Button · Loading демо» — на пейдже Archive"
+      },
+      "loadingNote": "В гайде (блок 5): «Loading: вращение — компонент Spinner, превью анимации — в гайде Spinner»; кнопка «Превью анимации ↗» — когда появится превью Spinner Driver в Presentbook"
     }
   },
   "relatedTokenChanges": [],
@@ -368,6 +369,13 @@
       "by": "arturuxui",
       "quote": "Да, убрать",
       "about": "клик → Loading с мастера убран, Loading — кадрами"
+    },
+    {
+      "date": "2026-12-03",
+      "by": "arturuxui",
+      "quote": "А — убрать в Archive",
+      "about": "демо Loading кадрами снято с гайда; в части Loading заменяет решение 2026-12-02",
+      "replaces": "2026-12-02 «сделай демо-прототип Pressed и Loading» (часть Loading)"
     }
   ],
   "openQuestions": [
