@@ -161,7 +161,7 @@ export function RiderColorsBaselinePage() {
         <div className="rcb-banner">
           <h3 className="pf-heading-s rcb-banner-title">Коллекция заморожена до Ц13</h3>
           <p className="pf-body-m">
-            С 02.12.2026 в color-sem — никаких новых переменных, переименований, правок значений, описаний и scopes вне
+            С {formatDate(SNAPSHOT.taken)} в color-sem — никаких новых переменных, переименований, правок значений, описаний и scopes вне
             шагов эпика {SNAPSHOT.epic}. Расхождение Figma с этим снимком — сигнал остановиться. Подробно —{' '}
             <code className="pf-code-s">{FREEZE_PATH}</code>.
           </p>

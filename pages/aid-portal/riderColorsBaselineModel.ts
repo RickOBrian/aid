@@ -77,7 +77,7 @@ export interface BaselineRow extends BaselineVariable {
 }
 
 function valueKey(v: BaselineVariable): string {
-  return `${String(v.day)}|${String(v.night)}`;
+  return `${String(v.day).toUpperCase()}|${String(v.night).toUpperCase()}`;
 }
 
 export function buildRows(variables: BaselineVariable[]): BaselineRow[] {
