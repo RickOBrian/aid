@@ -6,6 +6,7 @@ import { TtmPage } from './TtmPage';
 import { ManagePage } from './ManagePage';
 import { TasksPage } from './TasksPage';
 import { TeamPage } from './TeamPage';
+import { RiderColorsPlanPage } from './RiderColorsPlanPage';
 import { TabBarPreviewPage } from './TabBarPreviewPage';
 import { IconsPage } from './IconsPage';
 import { RadiusPage } from './RadiusPage';
@@ -170,6 +171,15 @@ export function App() {
     return (
       <ProductAccentScope productId="rider">
         <TabBarPreviewPage />
+      </ProductAccentScope>
+    );
+  }
+
+  // План переработки цветов Rider (AID-127, presentbook-14): только по прямой ссылке.
+  if (managePath === '/rider/preview/colors-plan') {
+    return (
+      <ProductAccentScope productId="rider">
+        <RiderColorsPlanPage />
       </ProductAccentScope>
     );
   }
