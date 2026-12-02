@@ -75,6 +75,7 @@ Vercel не используется (ADR-038); проверки `aid-registry-a
 | Review | `aid-security` | Opus · среднее | Роли QA и Security: PR уровня 3 (CI, зависимости, хостинг, доступы) по двум чеклистам — качество и безопасность; итог — комментарием в PR; только читает |
 | Standards | `aid` | Opus | `skills/_shared/`, `standards-registry.json`, `docs/standards-alpha/`, `products/`, `tokens/`, `changes/`, `components/`; замер внедрения |
 | Designer · Components | `aid-designer` | Opus | Компоненты AID: аудит, предложение PD, сборка в файле компонентов Figma; приёмка и стандарты — у Standards |
+| 🎨 Rider · Токены и стили | `aid` (свой worktree) | Opus | Библиотека Rider Tokens: цвета, типографика, отступы, тени; переработка цветов Rider — эпик rider-2, шаги Ц2–Ц17. Постоянный, задачи — по номерам; приёмка — Standards (решение PD 2026-12-02) |
 | Designer · Persefona | `aid-persefona` | Opus | Persefona — UI Kit внутренних продуктов и решений AID (не Rider и не Driver): библиотека Figma и токены Kit, оформление страниц аудита и сборки и файлов библиотек, проверка UI в PR внутренних продуктов |
 | Standards · Persefona | `aid-persefona-standards` | Opus | Правила Persefona: токены, компоненты, оформление служебных страниц, приёмка работ Designer · Persefona; общие стандарты AID применяет, отход от них — только через Standards |
 | Designer · <продукт> · <задача> | папка продукта — `docs/hub/agents/designer.md` | Opus | Дизайн-задачи продукта (иллюстрации, визуал, гайды) по задаче на доске. Постоянного чата нет: открывается под задачу, закрывается после приёмки |
