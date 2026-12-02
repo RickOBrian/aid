@@ -376,10 +376,14 @@
       "quote": "А — убрать в Archive",
       "about": "демо Loading кадрами снято с гайда; в части Loading заменяет решение 2026-12-02",
       "replaces": "2026-12-02 «сделай демо-прототип Pressed и Loading» (часть Loading)"
+    },
+    {
+      "date": "2026-12-03",
+      "by": "arturuxui",
+      "quote": "порядок State поменяй сам, пожалуйста. С цветом будем разбираться позже вместе с дизайнером"
     }
   ],
   "openQuestions": [
-    "Порядок значений State у .ButtonIconFloating «Default, Pressed» — правка вручную, arturuxui (блок 1, набор 551:118, плашка 633:4654)",
     "Токены loading-spinner-cycle и destructive-pressed-contrast, контраст destructive Default ниже 4,5:1 — PD (блок 10, 555:1016)",
     "Приёмка и публикация Spinner 709:186 (PR #712) — от неё зависит Button"
   ]
