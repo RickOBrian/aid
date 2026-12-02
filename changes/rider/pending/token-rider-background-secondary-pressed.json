@@ -13,7 +13,7 @@
   "created": "2026-12-01",
   "author": "Sergey AI",
   "proposedSemVerImpact": "minor",
-  "impactSource": "Предложение автора по аналогии с Icon/Quaternary; «да» PD на тип и версию нет. Версия — только на границе релиза.",
+  "impactSource": "PD 2026-12-02 «Да, 2.4.0» на вопрос о minor 2.4.0. Запись версии в tokens/ — на границе релиза, после #589.",
   "decisions": [
     { "by": "PD", "date": "2026-11-30", "quote": "Так, нужно завести для райдера токен фона для состояния Secondary Pressed (вместо текущего решения на компонентах когда слой навешиваем). Он будет только для Secondary фонов", "about": "Чат Штаба, передано Штабом" },
     { "by": "PD", "date": "2026-12-01", "quote": "Background/Secondary Pressed это:\nDay #0F0F1F 12%\nNight #FFFFFF 16%\nОн накладывается тем же способом, что и прозрачность 12% (не заменяет Background/Secondary, а накладывается поверх)", "about": "Чат 🎨 Rider, ответ на анкету с непрозрачными #DDDDDF / #43434A — они отменены" },
@@ -21,10 +21,11 @@
     { "by": "PD", "date": "2026-12-01", "quote": "Да, пустой scope", "about": "Чат 🎨 Rider, выбор из «не публиковать» и «пустой scope»" },
     { "by": "PD", "date": "2026-12-01", "quote": "нужно еще во все Row подставить", "about": "Чат 🎨 Rider, после списка ButtonInline, Chip, Button Secondary" },
     { "by": "PD", "date": "2026-12-01", "quote": "Да, на Primary", "about": "Чат 🎨 Rider, вопрос «Накладывать Secondary Pressed в Row прямо на Background/Primary?»; Row: MenuRow, OptionRow, Route Point Row. Меняет «только для Secondary фонов» от 2026-11-30" },
-    { "by": "PD", "date": "2026-12-01", "quote": "Опубликовал цвета, можно прокидывать. На Route Point Row пока вешать не надо", "about": "Чат 🎨 Rider, после таблицы Button, ButtonInline, Chip, MenuRow, OptionRow, Route Point Row. Разрешение прокидывать, номер версии PD не называл" }
+    { "by": "PD", "date": "2026-12-01", "quote": "Опубликовал цвета, можно прокидывать. На Route Point Row пока вешать не надо", "about": "Чат 🎨 Rider, после таблицы Button, ButtonInline, Chip, MenuRow, OptionRow, Route Point Row. Разрешение прокидывать, номер версии PD не называл" },
+    { "by": "PD", "date": "2026-12-02", "quote": "Да, 2.4.0", "about": "Чат 🎨 Rider, вопрос «Записать токен в чейнжлог Rider Tokens как minor 2.4.0?»" }
   ],
   "openQuestions": [
-    "Тип, версия (предложено 2.4.0, minor) и строка чейнжлога в Figma — отдельное слово PD; запись в tokens/ — после мержа #589, одним PR с 2.3.0 и 2.3.1",
+    "Строка 2.4.0 в чейнжлоге Rider Tokens записана 2026-12-02 (узел 2017:226, дата 2026-12-01 — день публикации); запись в tokens/ — после мержа #589, одним PR с 2.3.0 и 2.3.1",
     "Замена в Button Secondary, ButtonInline, Chip, MenuRow, OptionRow — через чаты компонентов; контраст — should, запись отклонения у каждого (Standards 2026-12-01)",
     "Route Point Row — пока не вешать (PD 2026-12-01); исключение Pressed (temporary) действует. В описание переменной при следующей правке — «кроме Route Point Row»",
     "List Item (259:3755, устаревает): автор предложил не трогать, прямого ответа PD нет",
