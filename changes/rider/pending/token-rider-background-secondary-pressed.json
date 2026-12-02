@@ -8,7 +8,7 @@
   "task": "designer-50 · AID-124 (issue #698)",
   "taskKey": "AID-124",
   "issue": 698,
-  "changeSummary": "Новая переменная Background/Secondary Pressed — полупрозрачное наложение поверх фона в Pressed, второй заливкой: на Background/Secondary, у Row — на Background/Primary; фон не заменяет. Scope пустой: публикуется, но в панели выбора не показывается. Переменная создана и опубликована PD в Figma 2026-12-01 под именем Background/Secondary Pressed (статус CURRENT), строки в чейнжлоге Rider Tokens нет; замена в компонентах передана в чаты, кроме Route Point Row.",
+  "changeSummary": "Новая переменная Background/Secondary Pressed — полупрозрачное наложение поверх фона в Pressed, второй заливкой: на Background/Secondary, у Row — на Background/Primary; фон не заменяет. Scope пустой: публикуется, но в панели выбора не показывается. Переменная создана и опубликована PD в Figma 2026-12-01 под именем Background/Secondary Pressed (статус CURRENT), строка 2.4.0 записана в чейнжлог Rider Tokens в Figma 2026-12-02; замена в компонентах передана в чаты, кроме Route Point Row.",
   "status": "pending",
   "created": "2026-12-01",
   "author": "Sergey AI",
