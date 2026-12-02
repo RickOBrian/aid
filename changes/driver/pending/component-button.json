@@ -289,10 +289,19 @@
     },
     "checkTable": "I555:1016;61:266;641:1089",
     "demoFlow": {
-      "name": "Button · демо",
-      "startNode": "554:383",
-      "frame": "I554:383;61:266;749:2476",
-      "reactions": "на вариантах мастера: Default ON_PRESS → Pressed, ON_CLICK → Loading; Loading AFTER_TIMEOUT 2 с → Default (2 с — только демо)"
+      "pressed": {
+        "name": "Button · демо",
+        "startNode": "554:383",
+        "frame": "I554:383;61:266;749:2476",
+        "reactions": "на вариантах мастера только Default ON_PRESS → Pressed (как Rider ✅ Button), без анимации"
+      },
+      "loading": {
+        "name": "Button · Loading демо",
+        "frameA": "753:2440",
+        "frameB": "753:2455",
+        "link": "753:2511",
+        "reactions": "на кадрах: A ON_CLICK → NAVIGATE B; B AFTER_TIMEOUT 2 с → A (2 с — только демо); в мастере реакций с Loading нет"
+      }
     }
   },
   "relatedTokenChanges": [],
@@ -353,6 +362,12 @@
       "date": "2026-12-02",
       "by": "arturuxui",
       "quote": "сделай демо-прототип Pressed и Loading"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "arturuxui",
+      "quote": "Да, убрать",
+      "about": "клик → Loading с мастера убран, Loading — кадрами"
     }
   ],
   "openQuestions": [
