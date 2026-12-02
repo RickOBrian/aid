@@ -6,7 +6,7 @@
   "artifact": "Spinner",
   "componentId": "spinner",
   "product": "driver",
-  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*). Сборка 2026-12-01: пейдж 🚧 Spinner · construction 709:2 (описание набора — «Spinner · не опубликовано», номер версии — на релизе), мастера Spinner 709:186 (21 вариант, по умолчанию Size=24, Tone=Primary) и .Spinner/Arc 709:77 (24 кадра); гайд — секция 709:3, блоки 1–8, 10, 11; Changelog · Spinner 724:1038. Аудит — в Archive 619:3734, секция «Spinner · audit · 2026-12-01» 717:4458 (секция аудита 690:3, пейдж 690:2 удалён 2026-12-01 после сверки: узлы 840/840, тексты 267/267).",
+  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*). Сборка 2026-12-01: пейдж 🚧 Spinner · construction 709:2 (описание набора — «Spinner · не опубликовано», номер версии — на релизе), мастера Spinner 709:186 (21 вариант, по умолчанию Size=24, Tone=Primary) и .Spinner/Arc 709:77 (24 кадра); гайд — секция 709:3, блоки 1–8, 10, 11; Changelog · Spinner 724:1038. Аудит — в Archive 619:3734, секция «Spinner · audit · 2026-12-01» 717:4458 (секция аудита 690:3, пейдж 690:2 удалён 2026-12-01 после сверки: узлы 840/840, тексты 267/267). readyfordev 2026-12-02: пейдж ✅ Spinner · readyfordev 709:2 в зоне 0 (разделитель 747:7749); шапка — заголовок Spinner, бейдж версии 1.0.0 → Changelog 724:1038 (Badge Kit в слоте шапки: бейджа версии у HeaderPage нет, #552), подзаголовок для дизайнера; блоки 10, 11 и плашка превью перенесены в Archive 717:4458 (747:976, 724:959, 724:975, 747:977); в таблице Changelog «Не опубликовано» → 1.0.0 со ссылкой на гайд 709:3.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -118,6 +118,17 @@
       "quote": "Оставить, спросить PD",
       "about": "Анимация в мастере .Spinner/Arc; сказано в чате Standards, передано Standards",
       "status": "ждёт decision:pd"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "arturuxui",
+      "quote": "Переводи в ✅ · readyfordev и передай в штаб, чтобы завел issue"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "arturuxui",
+      "quote": "1.0.0 (Recommended)",
+      "about": "Номер версии для бейджа шапки и строки Changelog на readyfordev (ответ на вопрос в чате задачи)"
     }
   ],
   "openQuestions": [
@@ -172,9 +183,7 @@
       "5": "724:556",
       "6": "724:634",
       "7": "724:828",
-      "8": "724:886",
-      "10": "724:959",
-      "11": "724:975"
+      "8": "724:886"
     },
     "components": {
       "Spinner": {
@@ -198,7 +207,15 @@
       ".ButtonTextFloating": "564:4159",
       ".ButtonIconFloating": "551:118",
       "note": "Button AID-LU-23 перевёл State=Loading на Spinner Size=24, 30 экземпляров (737:2417…737:2533), 2026-12-01"
-    }
+    },
+    "readyfordevPage": "709:2",
+    "archivedFromGuide": {
+      "note": "747:976",
+      "10": "724:959",
+      "11": "724:975",
+      "previewBanner": "747:977"
+    },
+    "versionBadge": "I719:44;61:268;719:73"
   },
   "task": "Designer · 💠 Driver · Spinner",
   "taskKey": "AID-LU-34",
@@ -206,7 +223,7 @@
   "status": "pending",
   "created": "2026-12-01",
   "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "componentCheck": {
     "construction": {
       "date": "2026-12-01",
