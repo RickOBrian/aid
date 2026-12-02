@@ -6,7 +6,7 @@
   "product": "rider",
   "standard": "skills/_shared/standards/accessibility.md — нетекстовый контраст не ниже 3:1 (WCAG 1.4.11), уровень should",
   "actual": "State=Pressed: Background/Secondary + наложение Background/Secondary Pressed (Day #0F0F1F 12 %, Night #FFFFFF 16 %, AID-124). Иконки Icon/Tertiary: день 2,36:1, ночь 2,68:1 (со слоем Text/Primary 12 % было 2,38 / 2,87 — ночью стало хуже). Подпись Text/Primary 10,15 / 8,16 — в норме. Figma: Rider Components 79UryRdexwKAv8vDIV5v4v, вариант 2546:7065, фейд 2546:7072.",
-  "reason": "Pressed переведён на токен AID-124 в чате 🎨 Rider 2026-12-02 (по слову PD в том чате, на main не записано). Иконка дублирует подпись; Pressed длится, пока палец на кнопке. Решение по записи — Standards (should, CLAUDE.md «Только PD» п.4).",
+  "reason": "Pressed переведён на токен Background/Secondary Pressed (AID-124, решения PD — changes/rider/pending/token-rider-background-secondary-pressed.json; замена слоя токеном — вариант may по component-states-guide §2.1). Замену в мастере сделал чат 🎨 Rider 2026-12-02. Иконка дублирует подпись (подпись 10,15 / 8,16 — выше 4,5:1); Pressed длится, пока палец на кнопке. Решение по записи — Standards (should, CLAUDE.md «Только PD» п.4).",
   "status": "temporary",
   "reviewAt": "release",
   "pendingRef": "changes/rider/pending/component-deviation-button-inline-pressed-icon-contrast.json",

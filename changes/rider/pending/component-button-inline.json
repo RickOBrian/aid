@@ -94,7 +94,7 @@
     {
       "date": "2026-12-02",
       "by": "🎨 Rider (AID-124)",
-      "about": "Pressed: слой Text/Primary 12 % заменён наложением Background/Secondary Pressed в 2546:7065 и фейде 2546:7072; State Layer 2546:7066/7073 удалены. Основание — слово PD в чате 🎨 Rider 2026-12-02, на main не записано."
+      "about": "Pressed: слой Text/Primary 12 % заменён второй заливкой Background/Secondary Pressed в 2546:7065 и фейде 2546:7072; State Layer 2546:7066/7073 удалены. Решения PD по токену — token-rider-background-secondary-pressed.json; замену в компонентах чат 🎨 Rider сделал по слову PD в своём чате 2026-12-02 (на main не записано)."
     }
   ],
   "openQuestions": [
