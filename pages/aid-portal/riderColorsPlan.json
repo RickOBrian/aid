@@ -32,7 +32,8 @@
     "Дубли значений — 28 групп. Без описания — 55.",
     "Ещё: тени 28 и градиенты 16 цветов, 6 стилей градиентов.",
     "Проба замера на Order Flow (DEV): 61 % заливок и обводок привязаны к токенам Rider, используются 73 токена из 162; есть применения не по роли (Text/Primary на обводках 56, Background/Accent на векторах 190, Stroke/Separator на тексте 18).",
-    "Эпик rider-2 · AID-132 (issue #735), задачи Ц2–Ц17 — AID-133…AID-148."
+    "Эпик rider-2 · AID-132 (issue #735), задачи Ц2–Ц17 — AID-133…AID-148.",
+    "2026-12-02, по слову PD (исключение из заморозки Ц2): Icon/Quaternary Night #0F0F1F 54 % → #FFFFFF 26 %, версия 2.4.1 (rider-19, AID-152). Значение учитывать в Ц3–Ц13 как текущее."
   ],
   "order": [
     "Ц3, Ц4, Ц6 — параллельно.",
@@ -83,8 +84,8 @@
       "description": "Довести начатые правки цветов, новые остановить; слить или закрыть ветки Figma; снимок всех 162: ключ, имя, значения Day/Night, описание, области",
       "where": "Rider Tokens; репо changes/rider, tokens/",
       "owner": "Штаб, 🎨 Rider · Токены и стили",
-      "comment": "Открыты #589 (changelog), AID-93 (таблицы Presentbook)",
-      "status": "in-progress",
+      "comment": "#589 смержен, #570 закрыт; #592 и таблицы Figma (AID-93) заморожены до Ц15; Icon/Attention Deep Night остаётся #FF661A. Исключение из заморозки по слову PD 02.12: Icon/Quaternary Night #0F0F1F 54 % → #FFFFFF 26 % (2.4.1, rider-19) — в дельте к снимку",
+      "status": "in-review",
       "links": [
         {
           "label": "Задача AID-133 — issue #736",
@@ -95,10 +96,19 @@
           "url": "https://www.figma.com/design/yrfG6u9osujKX8e1B14lpT/"
         },
         {
-          "label": "PR #589 — changelog Rider Colors Semantic",
-          "url": "https://github.com/RickOBrian/aid/pull/589"
+          "label": "PR #753 — снимок 165 переменных и заморозка",
+          "url": "https://github.com/RickOBrian/aid/pull/753"
+        },
+        {
+          "label": "PR #763 — Icon/Quaternary ночью #FFFFFF 26 % (rider-19)",
+          "url": "https://github.com/RickOBrian/aid/pull/763"
+        },
+        {
+          "label": "Снимок color-sem — файл",
+          "url": "https://github.com/RickOBrian/aid/blob/main/changes/rider/baseline/rider-colors-sem-2026-12-02.json"
         }
-      ]
+      ],
+      "statusNote": "Снимок и заморозка смержены (#753); ждут приёмки Штаба/PD; ветки Figma смотрит PD"
     },
     {
       "id": "Ц3",
