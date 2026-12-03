@@ -126,7 +126,7 @@ Issue: https://github.com/RickOBrian/aid/issues/<n>
 Мерж: свой PR в своей зоне — сам по «Git-полномочиям»; общее и заблокированное — чат Merge, запрос напрямую.
 Вопросы PD — в этом чате напрямую; Штабу — только блокер одной строкой.
 Состояние между заходами — CLAUDE.local.md папки (скилл /save-state), контекст > 150 тыс. — перезапуск.
-После мержа или приёмки: итог — в PR / на доске. Чат под задачу — затем archive_session("self"). Постоянный (💠 / 🖼 / 🎨, Developer · Presentbook) — /save-state и очистка контекста; нет задач — archive_session("self"), новую задачу Штаб вернёт в этот же чат.
+После мержа или приёмки: итог — в PR / на доске. Чат под задачу — затем archive_session("self"). Постоянный (💠 / 🖼 / 🎨, Developer · Presentbook) — /save-state и очистка контекста; нет задач — git status пуст, состояние в `$(git rev-parse --git-common-dir)/chat-state/<Продукт>-<Компонент>.md` (архив удаляет чистый worktree с CLAUDE.local.md), затем archive_session("self"); новую задачу Штаб вернёт в этот же чат.
 Параллельно — подагенты, только на разные узлы Figma; один мастер параллельно не правят.
 ```
 
@@ -166,8 +166,9 @@ Issue: https://github.com/RickOBrian/aid/issues/<n>
 
 1. `list_sessions` с архивными — найти `💠 / 🖼 / 🎨 <Продукт> · <Компонент>`
    (или `Developer · Presentbook`).
-2. `unarchive_session` — чат возвращается с тем же worktree и
-   `CLAUDE.local.md`.
+2. `unarchive_session` — чат возвращается со своей историей; worktree
+   приложение пересоздаёт, `CLAUDE.local.md` в нём нет — состояние чат
+   читает из `$(git rev-parse --git-common-dir)/chat-state/<Продукт>-<Компонент>.md`.
 3. Раздел сайдбара — как в п.3 (`move_sessions`); чат `💠 / 🖼 / 🎨`
    снова отвязать (`detach_session`).
 4. Сообщение новой задачи — бриф п.4: первой строкой номер, ветка — новая
