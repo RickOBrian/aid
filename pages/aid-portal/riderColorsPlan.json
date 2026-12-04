@@ -7,7 +7,7 @@
     "waitingPd — что ждёт PD: [{ text, note? }]. facts — факты на старте: [строки]. order — порядок шагов: [строки].",
     "steps — 18 шагов Ц0–Ц17, порядок как в плане: { id: \"Ц0\", title, description, where (где применяется), owner (исполнитель), comment, status, statusNote?, links? }.",
     "status — одно из: not-started (Не начат), in-progress (В работе), waiting-decision (Ждёт решения), in-review (На приёмке), accepted (Принят). statusNote — уточнение к статусу, коротко.",
-    "links — ссылки шага, видны в колонке «Комментарий»: [{ label, url }] — Figma, PR, issue. Подпись — человеческая («PR #589 — changelog»), не голый адрес.",
+    "links — ссылки шага, видны в колонке «Комментарий»: [{ label, url }] — Figma, PR, issue — https; страница портала — путь от корня («/rider/preview/colors-baseline»), откроется в той же вкладке. Подпись — человеческая («PR #589 — changelog»), не голый адрес.",
     "figmaFiles — страницы Ц1: { name, fileKey, pages: [{ name, nodeId, note? }] }. nodeId — через дефис (2001-68545), ссылка собирается без параметра t=. note — пометка (например «отдельно»).",
     "figmaAlso — другие файлы: [{ name, fileKey }]."
   ],
@@ -87,6 +87,10 @@
       "comment": "#589 смержен, #570 закрыт; #592 и таблицы Figma (AID-93) заморожены до Ц15; Icon/Attention Deep Night остаётся #FF661A. Исключение из заморозки по слову PD 02.12: Icon/Quaternary Night #0F0F1F 54 % → #FFFFFF 26 % (2.4.1, rider-19) — в дельте к снимку",
       "status": "in-review",
       "links": [
+        {
+          "label": "Снимок Ц2 — 165 переменных",
+          "url": "/rider/preview/colors-baseline"
+        },
         {
           "label": "Задача AID-133 — issue #736",
           "url": "https://github.com/RickOBrian/aid/issues/736"
