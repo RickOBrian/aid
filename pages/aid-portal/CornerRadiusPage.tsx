@@ -7,6 +7,7 @@ import {
   DEVICE_RADII,
   DIALOG,
   FIT_META,
+  CORNER_MODES,
   STRATEGIES,
   bottomInset,
   cornerElements,
@@ -195,7 +196,6 @@ function Device({
     <figure className="crp-device">
       <div className="crp-device-head">
         <h3 className="pf-heading-s">{label}</h3>
-        <span className="pf-label-s crp-muted">R_screen {rScreen}</span>
       </div>
       <div className="crp-frame" style={{ width: SCREEN_W * SCALE, height: SCREEN_H * SCALE }}>
         <div className="crp-stage" style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${SCALE})` }}>
@@ -252,11 +252,8 @@ function Device({
         </div>
       </div>
       <figcaption className="crp-device-meta">
-        <span className="pf-label-s">
-          inset {fmt(chain.inset)} / низ {fmt(g.bottom)} · R_dialog {fmt(chain.rDialog)} · R_button {fmt(chain.rButton)}
-        </span>
         <span className="crp-fit">
-          <span className="pf-label-s crp-muted">Остров</span>
+          <span className="pf-label-s crp-muted">Окно</span>
           <FitBadge fit={dialogFit} />
         </span>
         <span className="crp-fit">
@@ -271,6 +268,50 @@ function Device({
         )}
       </figcaption>
     </figure>
+  );
+}
+
+function VariantCard({
+  variant,
+  active,
+  onPick,
+}: {
+  variant: { title: string; meaning: string; pros: string[]; cons: string[] };
+  active: boolean;
+  onPick: () => void;
+}) {
+  return (
+    <article className="crp-variant" aria-current={active ? 'true' : undefined}>
+      <div className="crp-variant-head">
+        <h3 className="pf-heading-s">{variant.title}</h3>
+        {active ? (
+          <span className="pf-badge pf-badge--info">На макетах</span>
+        ) : (
+          <button type="button" className="crp-pick pf-label-s" onClick={onPick}>
+            Показать
+          </button>
+        )}
+      </div>
+      <p className="pf-body-m">{variant.meaning}</p>
+      <div className="crp-proscons">
+        <div>
+          <p className="pf-label-s crp-muted">Плюсы</p>
+          <ul className="pf-body-m crp-list">
+            {variant.pros.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="pf-label-s crp-muted">Минусы</p>
+          <ul className="pf-body-m crp-list">
+            {variant.cons.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -331,10 +372,9 @@ export function CornerRadiusPage() {
         </div>
 
         <p className="pf-body-m crp-lead">
-          Реальный Dialog Rider: остров radius-32 в 16 от боков экрана и 34 от низа (safe area, без токена), кнопки radius-16
-          высотой 56 в столбик, IconSurface в круге, крестик по желанию. Цепочка R_screen ─ inset ─ R_dialog ─ padding ─ R_button
-          концентрична, когда каждый внутренний радиус равен внешнему минус отступ. Обложки и аватара у Dialog нет — в углах
-          бывают только кнопки и крестик.
+          Наш диалог Rider на телефонах с разными углами экрана. Красиво, когда отступ в углу такой же, как по краям: угол окна
+          повторяет угол экрана, а угол кнопки — угол окна. Ниже — варианты, как этого добиться, с плюсами и минусами;
+          переключайте и смотрите на макетах.
         </p>
 
         <section className="crp-section" aria-labelledby="crp-controls-title">
@@ -344,14 +384,14 @@ export function CornerRadiusPage() {
           <div className="crp-controls">
             <Segment
               id="crp-strategy"
-              label="Стратегия"
+              label="Вариант"
               value={strategy}
               options={STRATEGIES.map((s) => ({ value: s.value, label: s.label }))}
               onChange={setStrategy}
             />
             <Segment
               id="crp-buttons"
-              label="Кнопки (Buttons)"
+              label="Кнопки"
               value={buttons}
               options={[
                 { value: 'one', label: 'Одна' },
@@ -361,7 +401,7 @@ export function CornerRadiusPage() {
             />
             <Segment
               id="crp-icon"
-              label="Show Icon"
+              label="Иконка сверху"
               value={showIcon}
               options={[
                 { value: 'on', label: 'Да' },
@@ -371,7 +411,7 @@ export function CornerRadiusPage() {
             />
             <Segment
               id="crp-close"
-              label="Show Close"
+              label="Крестик"
               value={showClose}
               options={[
                 { value: 'on', label: 'Да' },
@@ -381,34 +421,46 @@ export function CornerRadiusPage() {
             />
             <Segment
               id="crp-mode"
-              label="Угол"
+              label="Вид угла"
               value={mode}
-              options={[
-                { value: 'arc', label: 'Дуга' },
-                { value: 'smooth', label: 'Плавная' },
-              ]}
+              options={CORNER_MODES.map((m) => ({ value: m.value, label: m.label }))}
               onChange={setMode}
             />
           </div>
-          <p className="pf-body-m crp-muted">{STRATEGIES.find((s) => s.value === strategy)?.hint}</p>
           <div className="crp-sliders">
-            <Slider id="rScreen" label="R_screen — свой угол" value={params.rScreen} min={0} max={62} onChange={set} />
-            <Slider id="inset" label={strategy === 'B' ? 'inset сбоку — минимум' : 'inset сбоку'} value={params.inset} min={0} max={40} onChange={set} />
-            {strategy === 'B' && <Slider id="insetMax" label="inset сбоку — максимум" value={params.insetMax} min={0} max={62} onChange={set} />}
-            {strategy !== 'D' && <Slider id="padding" label="padding (Footer сбоку)" value={params.padding} min={0} max={32} onChange={set} />}
-            {strategy === 'A' && <Slider id="rMin" label="Минимум радиуса" value={params.rMin} min={0} max={32} onChange={set} radius />}
-            {strategy === 'B' && <Slider id="rButton" label="R_button" value={params.rButton} min={0} max={32} onChange={set} radius />}
+            <Slider id="rScreen" label="Скругление экрана — свой телефон" value={params.rScreen} min={0} max={62} onChange={set} />
+            <Slider id="inset" label={strategy === 'B' ? 'Отступ окна от краёв — не меньше' : 'Отступ окна от краёв экрана'} value={params.inset} min={0} max={40} onChange={set} />
+            {strategy === 'B' && <Slider id="insetMax" label="Отступ окна от краёв — не больше" value={params.insetMax} min={0} max={62} onChange={set} />}
+            {strategy !== 'D' && <Slider id="padding" label="Отступ кнопок от краёв окна" value={params.padding} min={0} max={32} onChange={set} />}
+            {strategy === 'A' && <Slider id="rMin" label="Наименьшее скругление" value={params.rMin} min={0} max={32} onChange={set} />}
+            {strategy === 'B' && <Slider id="rButton" label="Скругление кнопок" value={params.rButton} min={0} max={32} onChange={set} />}
+          </div>
+        </section>
+
+        <section className="crp-section" aria-labelledby="crp-variants-title">
+          <h2 id="crp-variants-title" className="pf-heading-m">
+            Варианты
+          </h2>
+          <div className="crp-variants">
+            {STRATEGIES.map((v) => (
+              <VariantCard key={v.value} variant={v} active={v.value === strategy} onPick={() => setStrategy(v.value)} />
+            ))}
+          </div>
+          <div className="crp-variants crp-variants--two">
+            {CORNER_MODES.map((v) => (
+              <VariantCard key={v.value} variant={v} active={v.value === mode} onPick={() => setMode(v.value)} />
+            ))}
           </div>
         </section>
 
         <section className="crp-section" aria-labelledby="crp-devices-title">
           <h2 id="crp-devices-title" className="pf-heading-m">
-            Устройства
+            Как это выглядит
           </h2>
           <p className="pf-body-m crp-lead">
-            Красная обводка — «Зазор сужается» (радиус прямоугольника меньше R − отступ: угол лезет к краю) или «Обрезается»
-            (элемент выходит за форму). Круг и капсула — всегда «Допустимо», пока не обрезаются. «Допустимо» у прямоугольника —
-            радиус больше концентричного, зазор в углу шире отступа.
+            «Ровно» — отступ в углу такой же, как по краям. «Допустимо» — в углу отступ чуть больше, это не бросается в глаза.
+            «Угол тесный» (красная обводка) — угол окна или кнопки подходит к краю ближе, чем остальные стороны. «Обрезается» —
+            элемент не помещается в угол и срезается.
           </p>
           <div className="crp-devices">
             {devices.map((d) => (
@@ -419,7 +471,7 @@ export function CornerRadiusPage() {
 
         <section className="crp-section" aria-labelledby="crp-chain-title">
           <h2 id="crp-chain-title" className="pf-heading-m">
-            Углы для своего экрана · R_screen {params.rScreen}
+            Числа для сверки
           </h2>
           <div className="crp-limit">
             <span className="pf-body-m">
@@ -473,6 +525,27 @@ export function CornerRadiusPage() {
 }
 
 const CRP_STYLE = `
+.crp-variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); /* §8: не больше трёх карточек в ряд */ gap: var(--pf-spacing-16); }
+@media (max-width: 767px) { .crp-variants, .crp-variants--two { grid-template-columns: 1fr; } }
+.crp-variant {
+  border: 1px solid var(--pf-line-default);
+  border-radius: var(--pf-radius-l);
+  padding: var(--pf-spacing-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-spacing-12);
+  min-width: 0;
+}
+.crp-variant[aria-current="true"] { border-color: var(--ds-accent); }
+.crp-variant-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--pf-spacing-8); }
+.crp-pick {
+  margin: 0; padding: 0; border: none; background: none; cursor: pointer;
+  color: var(--ds-accent); text-decoration: var(--ds-link-decoration);
+}
+.crp-pick:hover { text-decoration: underline; }
+.crp-pick:focus-visible { outline: var(--pf-focus-ring); outline-offset: var(--pf-focus-offset); }
+.crp-proscons { display: grid; gap: var(--pf-spacing-12); }
+.crp-list { margin: var(--pf-spacing-4) 0 0; padding-left: var(--pf-spacing-20); display: grid; gap: var(--pf-spacing-4); }
 ${DS_TOKEN_TABLE_STYLE}
 ${DS_PRODUCT_ACCENT_STYLE}
 .crp-root {
