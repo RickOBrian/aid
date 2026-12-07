@@ -1,18 +1,49 @@
 /**
  * Стенд концентрических скруглений (presentbook-16, AID-153) — модель без DOM.
  *
+ * Относительно реального Dialog Rider (слово PD 07.12): числа и токены — из
+ * спецификации чата 💠 Rider · Dialog по мастеру 1576:8287 (Rider Components).
  * Цепочка: R_screen ─ inset ─ R_dialog ─ padding ─ R_button.
  * Концентрично: R_dialog = R_screen − inset, R_button = R_dialog − padding.
- * Одно звено плавает — какое, задаёт стратегия (А, Б, Г).
  *
  * Радиусы сверяются со шкалой Rider (`products/rider/radiusData.ts`):
- * значение вне шкалы помечается «нет токена», ничего не подставляется.
+ * значение вне шкалы помечается «без токена», ничего не подставляется.
  */
 import { riderRadiusTokens } from './products/rider/radiusData';
 
-export type Strategy = 'A' | 'B' | 'G';
+/** Dialog Rider по мастеру — все числа из спецификации 07.12. */
+export const DIALOG = {
+  screen: { w: 390, h: 844 },
+  /** Остров: radius-32. */
+  radius: 32,
+  /** От края экрана: бока space-16; низ 34 — без токена (safe area), без скругления экрана — space-16. */
+  insetSide: 16,
+  insetBottomSafeArea: 34,
+  /** Паддинги острова: верх space-20, низ space-16. */
+  padTop: 20,
+  padBottom: 16,
+  /** IconSurface 68×68, radius-pill. */
+  icon: 68,
+  /** Content: верх space-16, бока space-20, низ space-8; Title → Subtitle space-6. */
+  contentTop: 16,
+  contentSide: 20,
+  contentBottom: 8,
+  titleGap: 6,
+  /** Footer: верх space-16, бока space-16; между кнопками space-8. */
+  footerTop: 16,
+  footerSide: 16,
+  buttonGap: 8,
+  /** Кнопка: высота 56 — без токена, radius-16. */
+  buttonHeight: 56,
+  buttonRadius: 16,
+  /** Крестик: круг 28 (без токена), 20 сверху и 16 справа. */
+  close: { size: 28, top: 20, right: 16 },
+} as const;
+
+export type Strategy = 'D' | 'A' | 'B' | 'G';
 
 export const STRATEGIES: { value: Strategy; label: string; hint: string }[] = [
+  { value: 'D', label: 'Dialog сейчас', hint: 'Как в мастере: R_dialog = radius-32, R_button = radius-16, inset 16 по бокам' },
   { value: 'A', label: 'А · каскад', hint: 'R_dialog = R_screen − inset, R_button = R_dialog − padding, не меньше минимума' },
   { value: 'B', label: 'Б · радиусы постоянные', hint: 'R_dialog = R_button + padding; плавает inset = clamp(R_screen − R_dialog, min, max)' },
   { value: 'G', label: 'Г · кнопка-капсула', hint: 'R_button = h / 2, R_dialog = h / 2 + padding' },
@@ -28,90 +59,143 @@ export const DEVICE_RADII: { label: string; radius: number }[] = [
 
 export interface Params {
   rScreen: number;
-  /** А и Г — отступ диалога от края экрана; Б — нижняя граница clamp. */
+  /** Отступ острова от боков экрана; в Б — нижняя граница clamp. */
   inset: number;
   /** Б — верхняя граница clamp. */
   insetMax: number;
+  /** Отступ кнопок от края острова (низ острова и бока Footer). */
   padding: number;
   /** Б — постоянный радиус кнопки. */
   rButton: number;
   /** А — нижняя граница радиусов каскада. */
   rMin: number;
-  /** Высота кнопки (Г: R_button = h / 2). */
-  buttonHeight: number;
-  /** Две кнопки в ряд: радиус внутренних углов. */
-  rInner: number;
 }
 
-/** Старт — макет Dialog Rider: inset 16, padding 16 (бриф Штаба 04.12). Остальное — значения шкалы Rider. */
 export const DEFAULT_PARAMS: Params = {
   rScreen: 55,
-  inset: 16,
+  inset: DIALOG.insetSide,
   insetMax: 32,
-  padding: 16,
-  rButton: 16,
+  padding: DIALOG.footerSide,
+  rButton: DIALOG.buttonRadius,
   rMin: 8,
-  buttonHeight: 48,
-  rInner: 12,
 };
 
 export interface Chain {
   inset: number;
   rDialog: number;
   rButton: number;
+  /** Кнопка-капсула (Г). */
+  pill: boolean;
 }
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 
 export function resolveChain(strategy: Strategy, rScreen: number, p: Params): Chain {
+  if (strategy === 'D') return { inset: p.inset, rDialog: DIALOG.radius, rButton: DIALOG.buttonRadius, pill: false };
   if (strategy === 'A') {
     const rDialog = Math.max(p.rMin, rScreen - p.inset);
-    return { inset: p.inset, rDialog, rButton: Math.max(p.rMin, rDialog - p.padding) };
+    return { inset: p.inset, rDialog, rButton: Math.max(p.rMin, rDialog - p.padding), pill: false };
   }
   if (strategy === 'B') {
     const rDialog = p.rButton + p.padding;
     const max = Math.max(p.inset, p.insetMax);
-    return { inset: clamp(rScreen - rDialog, p.inset, max), rDialog, rButton: p.rButton };
+    return { inset: clamp(rScreen - rDialog, p.inset, max), rDialog, rButton: p.rButton, pill: false };
   }
-  const rButton = p.buttonHeight / 2;
-  return { inset: p.inset, rDialog: rButton + p.padding, rButton };
+  const rButton = DIALOG.buttonHeight / 2;
+  return { inset: p.inset, rDialog: rButton + p.padding, rButton, pill: true };
+}
+
+/** Низ острова: safe area 34 на экране со скруглением, иначе — как бока (space-16 в мастере). */
+export function bottomInset(rScreen: number, sideInset: number): number {
+  return rScreen > 0 ? Math.max(DIALOG.insetBottomSafeArea, sideInset) : sideInset;
+}
+
+/** Расстояние от точки (в осях угла: x, y ≥ 0 от вершины) до края внешней формы радиуса R; < 0 — снаружи. */
+function insideDistance(R: number, x: number, y: number): number {
+  if (x < R && y < R) return R - Math.hypot(R - x, R - y);
+  return Math.min(x, y);
 }
 
 /**
- * Зазор в углу по диагонали между внешней дугой (R_out) и внутренней (R_in),
- * сдвинутой на offset: offset·√2 + (√2 − 1)·(R_in − R_out). При концентричности
- * (R_in = R_out − offset) зазор равен offset. Внешняя дуга не короче нуля.
+ * Зазор в углу между внешней формой (радиус rOut) и внутренним элементом
+ * (радиус rIn), сдвинутым на ox по горизонтали и oy по вертикали: наименьшее
+ * расстояние от дуги элемента до дуги формы (дуга — по 91 точке). При
+ * концентричности и равных отступах равен отступу. Отрицательный — элемент
+ * выходит за форму и обрезается.
  */
-export function cornerGap(rOut: number, offset: number, rIn: number): number {
-  const k = Math.SQRT2 - 1;
-  return offset * Math.SQRT2 + k * (rIn - Math.max(0, rOut));
+export function cornerGap(rOut: number, ox: number, oy: number, rIn: number): number {
+  const R = Math.max(0, rOut);
+  const r = Math.max(0, rIn);
+  let gap = Math.min(ox, oy);
+  for (let i = 0; i <= 90; i += 1) {
+    const t = (i * Math.PI) / 180;
+    gap = Math.min(gap, insideDistance(R, ox + r - r * Math.cos(t), oy + r - r * Math.sin(t)));
+  }
+  return gap;
 }
 
-export type Fit = 'concentric' | 'narrows' | 'widens';
+export type Shape = 'rect' | 'circle' | 'pill';
+
+export type Fit = 'concentric' | 'narrows' | 'widens' | 'clipped';
 
 /**
- * Сверка пары «внешний — внутренний угол»:
- * — concentric: R_in = max(0, R_out − offset) с допуском 0,5 pt;
- * — narrows: R_in меньше концентричного — зазор в углу уже отступа, угол лезет к краю (ошибка);
- * — widens: R_in больше концентричного — зазор шире отступа (допустимо).
+ * Метка углового элемента (бриф Штаба 07.12):
+ * — элемент выходит за форму — «Обрезается»;
+ * — круг и капсула — всегда «Допустимо»;
+ * — прямоугольник: радиус меньше (R_out − отступ) — «Зазор сужается»,
+ *   равен — «Концентрично», больше — «Допустимо». При разных отступах
+ *   (низ острова 34, бока 16) «сужается» — только если зазор по кривой
+ *   действительно меньше меньшего отступа.
  */
-export function fitOf(rOut: number, offset: number, rIn: number): Fit {
-  const target = Math.max(0, rOut - offset);
-  if (Math.abs(rIn - target) <= 0.5) return 'concentric';
-  return rIn < target ? 'narrows' : 'widens';
+export function fitOf(rOut: number, ox: number, oy: number, rIn: number, shape: Shape = 'rect'): Fit {
+  const gap = cornerGap(rOut, ox, oy, rIn);
+  if (gap < -0.01) return 'clipped';
+  if (shape !== 'rect') return 'widens';
+  const m = Math.min(ox, oy);
+  const target = Math.max(0, rOut - m);
+  if (Math.abs(rIn - target) <= 0.5 && Math.abs(gap - m) <= 0.5) return 'concentric';
+  return gap < m - 0.5 ? 'narrows' : 'widens';
 }
 
 export const FIT_META: Record<Fit, { label: string; tone: 'success' | 'error' | 'neutral' }> = {
   concentric: { label: 'Концентрично', tone: 'success' },
   narrows: { label: 'Зазор сужается', tone: 'error' },
   widens: { label: 'Допустимо', tone: 'neutral' },
+  clipped: { label: 'Обрезается', tone: 'error' },
 };
+
+export interface CornerElement {
+  name: string;
+  shape: Shape;
+  radius: number;
+  /** Отступ от края острова: по горизонтали и вертикали. */
+  ox: number;
+  oy: number;
+}
+
+/** Элементы в углах острова для текущего варианта Dialog. */
+export function cornerElements(chain: Chain, p: Params, showClose: boolean): CornerElement[] {
+  const out: CornerElement[] = [
+    { name: 'Кнопка (нижние углы)', shape: chain.pill ? 'pill' : 'rect', radius: chain.rButton, ox: p.padding, oy: DIALOG.padBottom },
+  ];
+  if (showClose) {
+    out.push({ name: 'Крестик (правый верхний)', shape: 'circle', radius: DIALOG.close.size / 2, ox: DIALOG.close.right, oy: DIALOG.close.top });
+  }
+  return out;
+}
+
+/** R_dialog ≤ мин. радиус прямоугольного углового элемента + его отступ; null — прямоугольников в углах нет. */
+export function dialogRadiusLimit(elements: CornerElement[]): number | null {
+  const rects = elements.filter((e) => e.shape === 'rect');
+  if (rects.length === 0) return null;
+  return Math.min(...rects.map((e) => e.radius + Math.min(e.ox, e.oy)));
+}
 
 const TOKEN_BY_VALUE = new Map(
   riderRadiusTokens.filter((t) => t.valueLabel !== '50%').map((t) => [Number(t.valueLabel), t.name]),
 );
 
-/** Имя токена Rider для радиуса или null — «нет токена». Капсула (h / 2) — `radius-pill`. */
+/** Имя токена Rider для радиуса или null — «без токена». Капсула и круг — `radius-pill`. */
 export function radiusToken(value: number, isPill = false): string | null {
   if (isPill) return 'radius-pill';
   return Number.isInteger(value) ? (TOKEN_BY_VALUE.get(value) ?? null) : null;

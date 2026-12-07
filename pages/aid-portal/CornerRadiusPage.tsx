@@ -1,13 +1,17 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { DsPageHeader } from './DsPageHeader';
 import { DS_PORTAL_LAYOUT_TOKENS, DS_TOKEN_TABLE_STYLE } from './dsChangelogTable';
 import { DS_PRODUCT_ACCENT_STYLE } from './dsProductAccent';
 import {
   DEFAULT_PARAMS,
   DEVICE_RADII,
+  DIALOG,
   FIT_META,
   STRATEGIES,
+  bottomInset,
+  cornerElements,
   cornerGap,
+  dialogRadiusLimit,
   fitOf,
   radiusToken,
   resolveChain,
@@ -15,7 +19,7 @@ import {
   uniform,
   type Chain,
   type CornerMode,
-  type CornerRadii,
+  type Fit,
   type Params,
   type Strategy,
 } from './cornerRadiusModel';
@@ -24,8 +28,9 @@ import {
  * «Rider · Скругления: диалог и угол экрана» (presentbook-16, AID-153) —
  * `aidteam.pro/rider/preview/corner-radius`. Только по прямой ссылке.
  *
- * Стенд для решения PD: какая стратегия держит концентричность цепочки
- * R_screen ─ inset ─ R_dialog ─ padding ─ R_button. Расчёт — `cornerRadiusModel.ts`.
+ * Стенд для решения PD относительно реального Dialog Rider (слово PD 07.12):
+ * остров, IconSurface, Content, Footer и крестик — по спецификации чата
+ * 💠 Rider · Dialog (мастер 1576:8287). Расчёт — `cornerRadiusModel.ts`.
  *
  * Оформление — `products/persefona/rules/persefona-presentbook-pages.md`:
  * `DsPageHeader`, каркас 1280 на белом, `h2` — heading-m, `h3` — heading-s,
@@ -36,14 +41,12 @@ import {
 const PAGE_TITLE = 'Rider · Скругления: диалог и угол экрана';
 const ISSUE = { url: 'https://github.com/RickOBrian/aid/issues/769' };
 
-/** Логический экран, pt (iPhone 6.1″) и масштаб рамки на странице. */
-const SCREEN_W = 393;
-const SCREEN_H = 852;
+const SCREEN_W = DIALOG.screen.w;
+const SCREEN_H = DIALOG.screen.h;
 const SCALE = 0.55;
-/** Содержимое диалога без полей и кнопки, pt: иконка 48 + 16 + заголовок 24 + 8 + текст 2×20 + 24. */
-const DIALOG_BODY = 160;
-/** Зазор между двумя кнопками — spacing-8. */
-const BUTTON_GAP = 8;
+/** Высота строк текста в расчёте высоты острова: Title — 1 строка, Subtitle — 2. Без токена. */
+const TITLE_H = 24;
+const SUBTITLE_H = 40;
 
 type Buttons = 'one' | 'two';
 
@@ -58,6 +61,10 @@ function IssueLink({ link }: { link: { url: string } }) {
 
 function badgeClass(tone: string): string {
   return tone === 'neutral' ? 'pf-badge' : `pf-badge pf-badge--${tone}`;
+}
+
+function FitBadge({ fit }: { fit: Fit }) {
+  return <span className={badgeClass(FIT_META[fit].tone)}>{FIT_META[fit].label}</span>;
 }
 
 function Segment<T extends string>({
@@ -91,7 +98,7 @@ function Segment<T extends string>({
 
 function TokenNote({ value, pill = false }: { value: number; pill?: boolean }) {
   const token = radiusToken(value, pill);
-  return token ? <code className="pf-code-s">{token}</code> : <span className="pf-label-s crp-muted">нет токена</span>;
+  return token ? <code className="pf-code-s">{token}</code> : <span className="pf-label-s crp-muted">без токена</span>;
 }
 
 function Slider({
@@ -137,12 +144,26 @@ function clipStyle(path: string): CSSProperties {
   return { clipPath: `path('${path}')` };
 }
 
-function buttonRadii(chain: Chain, buttons: Buttons, rInner: number): CornerRadii[] {
-  if (buttons === 'one') return [uniform(chain.rButton)];
-  return [
-    { tl: rInner, tr: rInner, br: rInner, bl: chain.rButton },
-    { tl: rInner, tr: rInner, br: chain.rButton, bl: rInner },
-  ];
+function fmt(n: number): string {
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+
+interface Options {
+  mode: CornerMode;
+  buttons: Buttons;
+  showIcon: boolean;
+  showClose: boolean;
+}
+
+/** Геометрия острова Dialog на экране для одной рамки. */
+function layout(chain: Chain, rScreen: number, p: Params, o: Options) {
+  const n = o.buttons === 'one' ? 1 : 2;
+  const footerH = DIALOG.footerTop + n * DIALOG.buttonHeight + (n - 1) * DIALOG.buttonGap;
+  const contentH = DIALOG.contentTop + TITLE_H + DIALOG.titleGap + SUBTITLE_H + DIALOG.contentBottom;
+  const h = DIALOG.padTop + (o.showIcon ? DIALOG.icon : 0) + contentH + footerH + DIALOG.padBottom;
+  const w = SCREEN_W - 2 * chain.inset;
+  const bottom = bottomInset(rScreen, chain.inset);
+  return { w, h, x: chain.inset, y: SCREEN_H - bottom - h, bottom, n, btnW: w - 2 * p.padding };
 }
 
 function Device({
@@ -150,30 +171,25 @@ function Device({
   rScreen,
   chain,
   params,
-  mode,
-  buttons,
+  options,
 }: {
   label: string;
   rScreen: number;
   chain: Chain;
   params: Params;
-  mode: CornerMode;
-  buttons: Buttons;
+  options: Options;
 }) {
-  const h = params.buttonHeight;
-  const dialogW = SCREEN_W - 2 * chain.inset;
-  const dialogH = 2 * params.padding + DIALOG_BODY + h;
-  const dialogX = chain.inset;
-  const dialogY = SCREEN_H - chain.inset - dialogH;
-  const innerW = dialogW - 2 * params.padding;
-  const btnW = buttons === 'one' ? innerW : (innerW - BUTTON_GAP) / 2;
-  const radii = buttonRadii(chain, buttons, params.rInner);
-
-  const dialogFit = fitOf(rScreen, chain.inset, chain.rDialog);
-  const buttonFit = fitOf(chain.rDialog, params.padding, chain.rButton);
-  const screenPath = roundedRectPath(SCREEN_W, SCREEN_H, uniform(rScreen), mode);
-  const dialogPath = roundedRectPath(dialogW, dialogH, uniform(chain.rDialog), mode);
-  const btnPaths = radii.map((r) => roundedRectPath(btnW, h, r, mode));
+  const g = layout(chain, rScreen, params, options);
+  const elements = cornerElements(chain, params, options.showClose);
+  const dialogFit = fitOf(rScreen, g.x, g.bottom, chain.rDialog);
+  const fits = elements.map((e) => fitOf(chain.rDialog, e.ox, e.oy, e.radius, e.shape));
+  const buttonFit = fits[0];
+  const closeFit = options.showClose ? fits[1] : null;
+  const screenPath = roundedRectPath(SCREEN_W, SCREEN_H, uniform(rScreen), options.mode);
+  const dialogPath = roundedRectPath(g.w, g.h, uniform(chain.rDialog), options.mode);
+  const btnPath = roundedRectPath(g.btnW, DIALOG.buttonHeight, uniform(chain.rButton), options.mode);
+  const isError = (f: Fit | null) => f === 'narrows' || f === 'clipped';
+  const btnY = (i: number) => g.h - DIALOG.padBottom - (g.n - i) * DIALOG.buttonHeight - (g.n - 1 - i) * DIALOG.buttonGap;
 
   return (
     <figure className="crp-device">
@@ -184,37 +200,52 @@ function Device({
       <div className="crp-frame" style={{ width: SCREEN_W * SCALE, height: SCREEN_H * SCALE }}>
         <div className="crp-stage" style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${SCALE})` }}>
           <div className="crp-screen" style={clipStyle(screenPath)}>
-            <div
-              className="crp-dialog"
-              style={{ ...clipStyle(dialogPath), left: dialogX, top: dialogY, width: dialogW, height: dialogH, padding: params.padding }}
-            >
-              <span className="crp-icon" aria-hidden="true">
-                !
-              </span>
-              <p className="pf-heading-s crp-title">Выйдите заранее</p>
-              <p className="pf-body-m crp-text">Водитель будет через 3 минуты. Ожидание бесплатно 5 минут, дальше — по тарифу.</p>
-              <div className="crp-buttons" style={{ height: h }}>
-                {btnPaths.map((path, i) => (
-                  <span key={i} className="crp-button pf-label-s" style={{ ...clipStyle(path), width: btnW, height: h }}>
-                    {buttons === 'two' && i === 0 ? 'Позже' : 'Понятно'}
-                  </span>
-                ))}
+            <div className="crp-dialog" style={{ ...clipStyle(dialogPath), left: g.x, top: g.y, width: g.w, height: g.h }}>
+              {options.showIcon && (
+                <span className="crp-icon" aria-hidden="true">
+                  !
+                </span>
+              )}
+              <div className="crp-content">
+                <p className="pf-heading-s crp-title">Выйдите заранее</p>
+                <p className="pf-body-m crp-text">Водитель будет через 3 минуты. Ожидание бесплатно 5 минут, дальше — по тарифу.</p>
               </div>
+              {options.showClose && (
+                <span
+                  className="crp-close"
+                  aria-hidden="true"
+                  style={{ top: DIALOG.close.top, left: g.w - DIALOG.close.right - DIALOG.close.size }}
+                >
+                  ✕
+                </span>
+              )}
+              {Array.from({ length: g.n }, (_, i) => (
+                <span
+                  key={i}
+                  className={`crp-button pf-label-s${i === 1 ? ' crp-button--secondary' : ''}`}
+                  style={{
+                    ...clipStyle(btnPath),
+                    position: 'absolute',
+                    left: params.padding,
+                    top: btnY(i),
+                    width: g.btnW,
+                    height: DIALOG.buttonHeight,
+                  }}
+                >
+                  {i === 0 ? 'Понятно' : 'Позже'}
+                </span>
+              ))}
             </div>
           </div>
           <svg className="crp-outline" width={SCREEN_W} height={SCREEN_H} aria-hidden="true">
             <path d={screenPath} className="crp-outline-screen" />
-            <path
-              d={dialogPath}
-              transform={`translate(${dialogX} ${dialogY})`}
-              className={dialogFit === 'narrows' ? 'crp-outline-error' : 'crp-outline-none'}
-            />
-            {btnPaths.map((path, i) => (
+            <path d={dialogPath} transform={`translate(${g.x} ${g.y})`} className={isError(dialogFit) ? 'crp-outline-error' : 'crp-outline-none'} />
+            {Array.from({ length: g.n }, (_, i) => (
               <path
                 key={i}
-                d={path}
-                transform={`translate(${dialogX + params.padding + i * (btnW + BUTTON_GAP)} ${dialogY + dialogH - params.padding - h})`}
-                className={buttonFit === 'narrows' ? 'crp-outline-error' : 'crp-outline-none'}
+                d={btnPath}
+                transform={`translate(${g.x + params.padding} ${g.y + btnY(i)})`}
+                className={isError(buttonFit) ? 'crp-outline-error' : 'crp-outline-none'}
               />
             ))}
           </svg>
@@ -222,29 +253,33 @@ function Device({
       </div>
       <figcaption className="crp-device-meta">
         <span className="pf-label-s">
-          inset {fmt(chain.inset)} · R_dialog {fmt(chain.rDialog)} · R_button {fmt(chain.rButton)}
+          inset {fmt(chain.inset)} / низ {fmt(g.bottom)} · R_dialog {fmt(chain.rDialog)} · R_button {fmt(chain.rButton)}
         </span>
         <span className="crp-fit">
-          <span className="pf-label-s crp-muted">Диалог</span>
-          <span className={badgeClass(FIT_META[dialogFit].tone)}>{FIT_META[dialogFit].label}</span>
+          <span className="pf-label-s crp-muted">Остров</span>
+          <FitBadge fit={dialogFit} />
         </span>
         <span className="crp-fit">
           <span className="pf-label-s crp-muted">Кнопка</span>
-          <span className={badgeClass(FIT_META[buttonFit].tone)}>{FIT_META[buttonFit].label}</span>
+          <FitBadge fit={buttonFit} />
         </span>
+        {closeFit && (
+          <span className="crp-fit">
+            <span className="pf-label-s crp-muted">Крестик</span>
+            <FitBadge fit={closeFit} />
+          </span>
+        )}
       </figcaption>
     </figure>
   );
 }
 
-function fmt(n: number): string {
-  return Number.isInteger(n) ? String(n) : n.toFixed(1);
-}
-
 export function CornerRadiusPage() {
-  const [strategy, setStrategy] = useState<Strategy>('A');
+  const [strategy, setStrategy] = useState<Strategy>('D');
   const [mode, setMode] = useState<CornerMode>('smooth');
-  const [buttons, setButtons] = useState<Buttons>('one');
+  const [buttons, setButtons] = useState<Buttons>('two');
+  const [showIcon, setShowIcon] = useState<'on' | 'off'>('on');
+  const [showClose, setShowClose] = useState<'on' | 'off'>('off');
   const [params, setParams] = useState<Params>(DEFAULT_PARAMS);
 
   useEffect(() => {
@@ -252,31 +287,33 @@ export function CornerRadiusPage() {
   }, []);
 
   const set = (key: keyof Params, v: number) => setParams((p) => ({ ...p, [key]: v }));
-  const devices = useMemo(
-    () => [{ label: 'Свой угол', radius: params.rScreen }, ...DEVICE_RADII],
-    [params.rScreen],
-  );
+  const options: Options = { mode, buttons, showIcon: showIcon === 'on', showClose: showClose === 'on' };
+  const devices = [{ label: 'Свой угол', radius: params.rScreen }, ...DEVICE_RADII];
   const chain = resolveChain(strategy, params.rScreen, params);
-  const pill = strategy === 'G';
-  const rows: { link: string; value: number; token: boolean; pill?: boolean; fit?: ReturnType<typeof fitOf>; gap?: number }[] = [
-    { link: 'R_screen', value: params.rScreen, token: false },
-    { link: 'inset', value: chain.inset, token: false },
+  const g = layout(chain, params.rScreen, params, options);
+  const elements = cornerElements(chain, params, options.showClose);
+  const limit = dialogRadiusLimit(elements);
+  const limitOk = limit === null || chain.rDialog <= limit + 0.5;
+
+  const rows: { what: string; shape: string; value: number; pill?: boolean; offset?: string; gap?: number; fit?: Fit }[] = [
+    { what: 'Угол экрана', shape: '—', value: params.rScreen },
     {
-      link: 'R_dialog',
+      what: 'Остров Dialog',
+      shape: 'прямоугольник',
       value: chain.rDialog,
-      token: true,
-      fit: fitOf(params.rScreen, chain.inset, chain.rDialog),
-      gap: cornerGap(params.rScreen, chain.inset, chain.rDialog),
+      offset: `${fmt(g.x)} сбоку / ${fmt(g.bottom)} снизу`,
+      gap: cornerGap(params.rScreen, g.x, g.bottom, chain.rDialog),
+      fit: fitOf(params.rScreen, g.x, g.bottom, chain.rDialog),
     },
-    { link: 'padding', value: params.padding, token: false },
-    {
-      link: 'R_button',
-      value: chain.rButton,
-      token: true,
-      pill,
-      fit: fitOf(chain.rDialog, params.padding, chain.rButton),
-      gap: cornerGap(chain.rDialog, params.padding, chain.rButton),
-    },
+    ...elements.map((e) => ({
+      what: e.name,
+      shape: e.shape === 'rect' ? 'прямоугольник' : e.shape === 'pill' ? 'капсула' : 'круг',
+      value: e.radius,
+      pill: e.shape !== 'rect',
+      offset: `${fmt(e.ox)} сбоку / ${fmt(e.oy)} ${e.name.startsWith('Крестик') ? 'сверху' : 'снизу'}`,
+      gap: cornerGap(chain.rDialog, e.ox, e.oy, e.radius),
+      fit: fitOf(chain.rDialog, e.ox, e.oy, e.radius, e.shape),
+    })),
   ];
 
   return (
@@ -287,16 +324,17 @@ export function CornerRadiusPage() {
 
         <div className="crp-meta">
           <span className="pf-badge pf-badge--warning">Ждёт решения</span>
-          <span className="pf-label-s crp-muted">стенд для выбора стратегии</span>
+          <span className="pf-label-s crp-muted">стенд по Dialog Rider</span>
           <span className="pf-label-s">
             <IssueLink link={ISSUE} />
           </span>
         </div>
 
         <p className="pf-body-m crp-lead">
-          Цепочка R_screen ─ inset ─ R_dialog ─ padding ─ R_button концентрична, когда каждый внутренний радиус равен внешнему
-          минус отступ между ними. Одно звено обязано плавать — стратегия решает какое. Старт — макет Dialog Rider: inset 16,
-          padding 16.
+          Реальный Dialog Rider: остров radius-32 в 16 от боков экрана и 34 от низа (safe area, без токена), кнопки radius-16
+          высотой 56 в столбик, IconSurface в круге, крестик по желанию. Цепочка R_screen ─ inset ─ R_dialog ─ padding ─ R_button
+          концентрична, когда каждый внутренний радиус равен внешнему минус отступ. Обложки и аватара у Dialog нет — в углах
+          бывают только кнопки и крестик.
         </p>
 
         <section className="crp-section" aria-labelledby="crp-controls-title">
@@ -312,6 +350,36 @@ export function CornerRadiusPage() {
               onChange={setStrategy}
             />
             <Segment
+              id="crp-buttons"
+              label="Кнопки (Buttons)"
+              value={buttons}
+              options={[
+                { value: 'one', label: 'Одна' },
+                { value: 'two', label: 'Две столбиком' },
+              ]}
+              onChange={setButtons}
+            />
+            <Segment
+              id="crp-icon"
+              label="Show Icon"
+              value={showIcon}
+              options={[
+                { value: 'on', label: 'Да' },
+                { value: 'off', label: 'Нет' },
+              ]}
+              onChange={setShowIcon}
+            />
+            <Segment
+              id="crp-close"
+              label="Show Close"
+              value={showClose}
+              options={[
+                { value: 'on', label: 'Да' },
+                { value: 'off', label: 'Нет' },
+              ]}
+              onChange={setShowClose}
+            />
+            <Segment
               id="crp-mode"
               label="Угол"
               value={mode}
@@ -321,29 +389,15 @@ export function CornerRadiusPage() {
               ]}
               onChange={setMode}
             />
-            <Segment
-              id="crp-buttons"
-              label="Кнопки"
-              value={buttons}
-              options={[
-                { value: 'one', label: 'Одна' },
-                { value: 'two', label: 'Две в ряд' },
-              ]}
-              onChange={setButtons}
-            />
           </div>
           <p className="pf-body-m crp-muted">{STRATEGIES.find((s) => s.value === strategy)?.hint}</p>
           <div className="crp-sliders">
             <Slider id="rScreen" label="R_screen — свой угол" value={params.rScreen} min={0} max={62} onChange={set} />
-            <Slider id="inset" label={strategy === 'B' ? 'inset — минимум' : 'inset'} value={params.inset} min={0} max={40} onChange={set} />
-            {strategy === 'B' && <Slider id="insetMax" label="inset — максимум" value={params.insetMax} min={0} max={62} onChange={set} />}
-            <Slider id="padding" label="padding" value={params.padding} min={0} max={32} onChange={set} />
+            <Slider id="inset" label={strategy === 'B' ? 'inset сбоку — минимум' : 'inset сбоку'} value={params.inset} min={0} max={40} onChange={set} />
+            {strategy === 'B' && <Slider id="insetMax" label="inset сбоку — максимум" value={params.insetMax} min={0} max={62} onChange={set} />}
+            {strategy !== 'D' && <Slider id="padding" label="padding (Footer сбоку)" value={params.padding} min={0} max={32} onChange={set} />}
             {strategy === 'A' && <Slider id="rMin" label="Минимум радиуса" value={params.rMin} min={0} max={32} onChange={set} radius />}
             {strategy === 'B' && <Slider id="rButton" label="R_button" value={params.rButton} min={0} max={32} onChange={set} radius />}
-            <Slider id="buttonHeight" label="Высота кнопки h" value={params.buttonHeight} min={32} max={64} onChange={set} />
-            {buttons === 'two' && (
-              <Slider id="rInner" label="Внутренние углы кнопок" value={params.rInner} min={0} max={32} onChange={set} radius />
-            )}
           </div>
         </section>
 
@@ -352,63 +406,65 @@ export function CornerRadiusPage() {
             Устройства
           </h2>
           <p className="pf-body-m crp-lead">
-            Красная обводка и метка «Зазор сужается» — внутренний радиус меньше концентричного: в углу зазор уже отступа, угол
-            диалога или кнопки лезет к краю. «Допустимо» — радиус больше концентричного, зазор в углу шире отступа.
+            Красная обводка — «Зазор сужается» (радиус прямоугольника меньше R − отступ: угол лезет к краю) или «Обрезается»
+            (элемент выходит за форму). Круг и капсула — всегда «Допустимо», пока не обрезаются. «Допустимо» у прямоугольника —
+            радиус больше концентричного, зазор в углу шире отступа.
           </p>
           <div className="crp-devices">
             {devices.map((d) => (
-              <Device
-                key={d.label}
-                label={d.label}
-                rScreen={d.radius}
-                chain={resolveChain(strategy, d.radius, params)}
-                params={params}
-                mode={mode}
-                buttons={buttons}
-              />
+              <Device key={d.label} label={d.label} rScreen={d.radius} chain={resolveChain(strategy, d.radius, params)} params={params} options={options} />
             ))}
           </div>
         </section>
 
         <section className="crp-section" aria-labelledby="crp-chain-title">
           <h2 id="crp-chain-title" className="pf-heading-m">
-            Цепочка для своего угла · R_screen {params.rScreen}
+            Углы для своего экрана · R_screen {params.rScreen}
           </h2>
+          <div className="crp-limit">
+            <span className="pf-body-m">
+              Ограничение: R_dialog ≤ мин. радиус прямоугольника в углу + отступ ={' '}
+              {limit === null ? 'нет — в углах только круг и капсула' : `${fmt(limit)} pt`}
+            </span>
+            {limit !== null && (
+              <span className={badgeClass(limitOk ? 'success' : 'error')}>
+                {limitOk ? `R_dialog ${fmt(chain.rDialog)} — в пределах` : `R_dialog ${fmt(chain.rDialog)} — больше`}
+              </span>
+            )}
+          </div>
           <div className="ds-token-table-wrap">
             <table className="ds-token-table crp-table">
               <thead>
                 <tr>
-                  <th scope="col">Звено</th>
-                  <th scope="col">Значение, pt</th>
+                  <th scope="col">Что в углу</th>
+                  <th scope="col">Форма</th>
+                  <th scope="col">Радиус, pt</th>
                   <th scope="col">Токен Rider</th>
+                  <th scope="col">Отступ от края, pt</th>
                   <th scope="col">Зазор в углу, pt</th>
                   <th scope="col">Сверка</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.link}>
-                    <td>
-                      <code className="pf-code-s">{r.link}</code>
-                    </td>
+                  <tr key={r.what}>
+                    <td>{r.what}</td>
+                    <td>{r.shape}</td>
                     <td>{fmt(r.value)}</td>
-                    <td>{r.token ? <TokenNote value={r.value} pill={r.pill} /> : <span className="crp-muted">—</span>}</td>
-                    <td>{r.gap === undefined ? <span className="crp-muted">—</span> : fmt(Math.round(r.gap * 10) / 10)}</td>
                     <td>
-                      {r.fit ? (
-                        <span className={badgeClass(FIT_META[r.fit].tone)}>{FIT_META[r.fit].label}</span>
-                      ) : (
-                        <span className="crp-muted">—</span>
-                      )}
+                      <TokenNote value={r.value} pill={r.pill} />
                     </td>
+                    <td>{r.offset ?? <span className="crp-muted">—</span>}</td>
+                    <td>{r.gap === undefined ? <span className="crp-muted">—</span> : fmt(Math.round(r.gap * 10) / 10)}</td>
+                    <td>{r.fit ? <FitBadge fit={r.fit} /> : <span className="crp-muted">—</span>}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="pf-label-s crp-muted">
-            Зазор считается по диагонали для дуги; у плавного угла он близок, но не равен. Токены — шкала Rider radius-2…32 и
-            radius-pill; значение вне шкалы помечено «нет токена».
+            Числа — мастер Dialog 1576:8287 (Rider Components). Без токена: низ 34 (safe area), высота кнопки 56, круг крестика 28,
+            строки текста. Зазор считается по дуге; у плавного угла он близок, но не равен.
           </p>
         </section>
       </div>
@@ -483,7 +539,7 @@ ${DS_PRODUCT_ACCENT_STYLE}
 .crp-slider-value { display: flex; align-items: center; gap: var(--pf-spacing-8); }
 .crp-devices {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(${SCREEN_W * SCALE}px, 1fr)); /* pf-gap: рамка 393 pt × 0,55 */
+  grid-template-columns: repeat(auto-fill, minmax(${SCREEN_W * SCALE}px, 1fr)); /* pf-gap: рамка 390 pt × 0,55 */
   gap: var(--pf-spacing-16);
 }
 .crp-device { display: flex; flex-direction: column; gap: var(--pf-spacing-8); min-width: 0; }
@@ -497,9 +553,12 @@ ${DS_PRODUCT_ACCENT_STYLE}
   background: var(--pf-bg-surface-main);
   display: flex;
   flex-direction: column;
+  padding-top: ${DIALOG.padTop}px; /* space-20 Dialog */
 }
+.crp-content { padding: ${DIALOG.contentTop}px ${DIALOG.contentSide}px ${DIALOG.contentBottom}px; /* space-16 / 20 / 8 Dialog */ }
 .crp-icon {
-  width: 48px; height: 48px; /* pf-gap: иконка в круге диалога Rider, 48 pt */
+  align-self: center;
+  width: ${DIALOG.icon}px; height: ${DIALOG.icon}px; /* IconSurface 68 Dialog: иконка + space-20 */
   border-radius: var(--pf-radius-pill);
   background: var(--pf-bg-accent-status-warning-main);
   color: var(--pf-text-warning);
@@ -507,14 +566,26 @@ ${DS_PRODUCT_ACCENT_STYLE}
   font: var(--pf-font-heading-s);
   flex-shrink: 0;
 }
-.crp-title { margin-top: var(--pf-spacing-16) !important; height: 24px; /* pf-gap: строка заголовка в расчёте высоты */ }
-.crp-text {
-  margin-top: var(--pf-spacing-8) !important;
-  height: 40px; /* pf-gap: две строки текста в расчёте высоты */
+.crp-dialog .crp-title { height: ${TITLE_H}px; text-align: center; /* pf-gap: строка заголовка в расчёте высоты */ }
+.crp-dialog .crp-text {
+  margin-top: ${DIALOG.titleGap}px; /* space-6 Dialog */
+  height: ${SUBTITLE_H}px; /* pf-gap: две строки подзаголовка в расчёте высоты */
   overflow: hidden;
+  text-align: center;
   color: var(--pf-text-secondary);
 }
-.crp-buttons { margin-top: auto; display: flex; gap: ${BUTTON_GAP}px; /* spacing-8 */ }
+.crp-buttons { display: flex; flex-direction: column; gap: ${DIALOG.buttonGap}px; /* space-8 Dialog */ }
+.crp-button--secondary { background: var(--pf-bg-surface-muted); color: var(--pf-text-primary); }
+.crp-close {
+  position: absolute;
+  width: ${DIALOG.close.size}px; height: ${DIALOG.close.size}px; /* круг крестика 28 — без токена */
+  border-radius: var(--pf-radius-pill);
+  background: var(--pf-bg-surface-muted);
+  color: var(--pf-text-secondary);
+  display: inline-flex; align-items: center; justify-content: center;
+  font: var(--pf-font-label-s);
+}
+.crp-limit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pf-spacing-8); }
 .crp-button {
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--pf-bg-accent-main);

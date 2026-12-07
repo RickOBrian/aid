@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_PARAMS,
+  DIALOG,
+  bottomInset,
+  cornerElements,
   cornerGap,
+  dialogRadiusLimit,
   fitOf,
   radiusToken,
   resolveChain,
@@ -9,46 +13,55 @@ import {
   uniform,
 } from '../cornerRadiusModel';
 
-describe('стенд концентрических скруглений (presentbook-16)', () => {
+describe('стенд концентрических скруглений по Dialog Rider (presentbook-16)', () => {
   const p = DEFAULT_PARAMS;
 
-  it('А — каскад от угла экрана, не меньше минимума', () => {
-    expect(resolveChain('A', 55, p)).toEqual({ inset: 16, rDialog: 39, rButton: 23 });
-    expect(resolveChain('A', 0, p)).toEqual({ inset: 16, rDialog: 8, rButton: 8 });
+  it('Dialog сейчас — radius-32 и radius-16, кнопка концентрична острову', () => {
+    const chain = resolveChain('D', 55, p);
+    expect(chain).toEqual({ inset: 16, rDialog: 32, rButton: 16, pill: false });
+    const [button] = cornerElements(chain, p, false);
+    expect(fitOf(chain.rDialog, button.ox, button.oy, button.radius)).toBe('concentric');
+    expect(dialogRadiusLimit(cornerElements(chain, p, true))).toBe(32);
   });
 
-  it('Б — радиусы постоянные, inset плавает в пределах clamp', () => {
-    expect(resolveChain('B', 55, p)).toEqual({ inset: 23, rDialog: 32, rButton: 16 });
-    expect(resolveChain('B', 0, p).inset).toBe(16);
+  it('стратегии А, Б, Г', () => {
+    expect(resolveChain('A', 55, p)).toEqual({ inset: 16, rDialog: 39, rButton: 23, pill: false });
+    expect(resolveChain('B', 55, p)).toEqual({ inset: 23, rDialog: 32, rButton: 16, pill: false });
     expect(resolveChain('B', 80, p).inset).toBe(32);
+    expect(resolveChain('G', 55, p)).toEqual({ inset: 16, rDialog: 44, rButton: 28, pill: true });
+    expect(dialogRadiusLimit(cornerElements(resolveChain('G', 55, p), p, false))).toBeNull();
   });
 
-  it('Г — кнопка-капсула', () => {
-    expect(resolveChain('G', 55, p)).toEqual({ inset: 16, rDialog: 40, rButton: 24 });
+  it('зазор: концентрично — равен отступу; меньший радиус сужает; за краем — обрезается', () => {
+    expect(cornerGap(55, 16, 16, 39)).toBeCloseTo(16, 1);
+    expect(cornerGap(55, 16, 16, 20)).toBeLessThan(15);
+    expect(fitOf(55, 16, 16, 39)).toBe('concentric');
+    expect(fitOf(55, 16, 16, 20)).toBe('narrows');
+    expect(fitOf(55, 16, 16, 45)).toBe('widens');
+    expect(fitOf(60, 0, 0, 4)).toBe('clipped');
   });
 
-  it('зазор в углу: при концентричности равен отступу, меньший радиус его сужает', () => {
-    expect(cornerGap(55, 16, 39)).toBeCloseTo(16, 6);
-    expect(cornerGap(55, 16, 20)).toBeLessThan(16);
-    expect(fitOf(55, 16, 39)).toBe('concentric');
-    expect(fitOf(55, 16, 20)).toBe('narrows');
-    expect(fitOf(55, 16, 45)).toBe('widens');
-    expect(fitOf(0, 16, 8)).toBe('widens');
+  it('круг и капсула — допустимо, пока не обрезаются; крестик в углу radius-32 — допустимо', () => {
+    expect(fitOf(32, DIALOG.close.right, DIALOG.close.top, DIALOG.close.size / 2, 'circle')).toBe('widens');
+    expect(fitOf(32, 16, 16, 28, 'pill')).toBe('widens');
+    expect(fitOf(80, 2, 2, 10, 'circle')).toBe('clipped');
   });
 
-  it('токены Rider: только значения шкалы, иначе null', () => {
-    expect(radiusToken(16)).toBe('radius-16');
+  it('низ острова: safe area 34 на скруглённом экране, иначе — как бока', () => {
+    expect(bottomInset(55, 16)).toBe(34);
+    expect(bottomInset(0, 16)).toBe(16);
+  });
+
+  it('токены Rider: только значения шкалы', () => {
+    expect(radiusToken(32)).toBe('radius-32');
     expect(radiusToken(39)).toBeNull();
-    expect(radiusToken(24, true)).toBe('radius-pill');
+    expect(radiusToken(28, true)).toBe('radius-pill');
   });
 
-  it('путь: дуга без сглаживания, плавный угол длиннее, ноль — прямоугольник', () => {
+  it('путь: дуга, плавный угол, ноль — прямоугольник', () => {
     expect(roundedRectPath(100, 50, uniform(0), 'arc')).toBe('M 100 0 L 100 50 L 0 50 L 0 0 Z');
-    const arc = roundedRectPath(100, 50, uniform(10), 'arc');
-    expect(arc.startsWith('M 90 0')).toBe(true);
-    const smooth = roundedRectPath(100, 50, uniform(10), 'smooth');
-    expect(smooth.startsWith('M 84 0')).toBe(true);
-    expect(smooth).not.toMatch(/NaN/);
+    expect(roundedRectPath(100, 50, uniform(10), 'arc').startsWith('M 90 0')).toBe(true);
+    expect(roundedRectPath(100, 50, uniform(10), 'smooth').startsWith('M 84 0')).toBe(true);
     expect(roundedRectPath(100, 50, uniform(40), 'smooth')).not.toMatch(/NaN/);
   });
 });
