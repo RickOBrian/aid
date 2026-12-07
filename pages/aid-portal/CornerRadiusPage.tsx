@@ -163,7 +163,7 @@ function layout(chain: Chain, rScreen: number, p: Params, o: Options) {
   const h = DIALOG.padTop + (o.showIcon ? DIALOG.icon : 0) + contentH + footerH + DIALOG.padBottom;
   const w = SCREEN_W - 2 * chain.inset;
   const bottom = bottomInset(rScreen, chain.inset);
-  return { w, h, x: chain.inset, y: SCREEN_H - bottom - h, bottom, n, btnW: w - 2 * p.padding };
+  return { w, h, x: chain.inset, y: SCREEN_H - bottom - h, bottom, n, btnW: w - 2 * chain.padding };
 }
 
 function Device({
@@ -180,7 +180,7 @@ function Device({
   options: Options;
 }) {
   const g = layout(chain, rScreen, params, options);
-  const elements = cornerElements(chain, params, options.showClose);
+  const elements = cornerElements(chain, options.showClose);
   const dialogFit = fitOf(rScreen, g.x, g.bottom, chain.rDialog);
   const fits = elements.map((e) => fitOf(chain.rDialog, e.ox, e.oy, e.radius, e.shape));
   const buttonFit = fits[0];
@@ -226,7 +226,7 @@ function Device({
                   style={{
                     ...clipStyle(btnPath),
                     position: 'absolute',
-                    left: params.padding,
+                    left: chain.padding,
                     top: btnY(i),
                     width: g.btnW,
                     height: DIALOG.buttonHeight,
@@ -244,7 +244,7 @@ function Device({
               <path
                 key={i}
                 d={btnPath}
-                transform={`translate(${g.x + params.padding} ${g.y + btnY(i)})`}
+                transform={`translate(${g.x + chain.padding} ${g.y + btnY(i)})`}
                 className={isError(buttonFit) ? 'crp-outline-error' : 'crp-outline-none'}
               />
             ))}
@@ -291,7 +291,7 @@ export function CornerRadiusPage() {
   const devices = [{ label: 'Свой угол', radius: params.rScreen }, ...DEVICE_RADII];
   const chain = resolveChain(strategy, params.rScreen, params);
   const g = layout(chain, params.rScreen, params, options);
-  const elements = cornerElements(chain, params, options.showClose);
+  const elements = cornerElements(chain, options.showClose);
   const limit = dialogRadiusLimit(elements);
   const limitOk = limit === null || chain.rDialog <= limit + 0.5;
 
@@ -574,8 +574,7 @@ ${DS_PRODUCT_ACCENT_STYLE}
   text-align: center;
   color: var(--pf-text-secondary);
 }
-.crp-buttons { display: flex; flex-direction: column; gap: ${DIALOG.buttonGap}px; /* space-8 Dialog */ }
-.crp-button--secondary { background: var(--pf-bg-surface-muted); color: var(--pf-text-primary); }
+.crp-button.crp-button--secondary { background: var(--pf-bg-surface-muted); color: var(--pf-text-primary); }
 .crp-close {
   position: absolute;
   width: ${DIALOG.close.size}px; height: ${DIALOG.close.size}px; /* круг крестика 28 — без токена */

@@ -63,7 +63,7 @@ export interface Params {
   inset: number;
   /** Б — верхняя граница clamp. */
   insetMax: number;
-  /** Отступ кнопок от края острова (низ острова и бока Footer). */
+  /** Отступ кнопок от боков острова (Footer); низ острова — DIALOG.padBottom, не двигается. */
   padding: number;
   /** Б — постоянный радиус кнопки. */
   rButton: number;
@@ -84,6 +84,8 @@ export interface Chain {
   inset: number;
   rDialog: number;
   rButton: number;
+  /** Отступ кнопок от боков острова (Footer); в «Dialog сейчас» — space-16 мастера. */
+  padding: number;
   /** Кнопка-капсула (Г). */
   pill: boolean;
 }
@@ -91,18 +93,18 @@ export interface Chain {
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 
 export function resolveChain(strategy: Strategy, rScreen: number, p: Params): Chain {
-  if (strategy === 'D') return { inset: p.inset, rDialog: DIALOG.radius, rButton: DIALOG.buttonRadius, pill: false };
+  if (strategy === 'D') return { inset: DIALOG.insetSide, rDialog: DIALOG.radius, rButton: DIALOG.buttonRadius, padding: DIALOG.footerSide, pill: false };
   if (strategy === 'A') {
     const rDialog = Math.max(p.rMin, rScreen - p.inset);
-    return { inset: p.inset, rDialog, rButton: Math.max(p.rMin, rDialog - p.padding), pill: false };
+    return { inset: p.inset, rDialog, rButton: Math.max(p.rMin, rDialog - p.padding), padding: p.padding, pill: false };
   }
   if (strategy === 'B') {
     const rDialog = p.rButton + p.padding;
     const max = Math.max(p.inset, p.insetMax);
-    return { inset: clamp(rScreen - rDialog, p.inset, max), rDialog, rButton: p.rButton, pill: false };
+    return { inset: clamp(rScreen - rDialog, p.inset, max), rDialog, rButton: p.rButton, padding: p.padding, pill: false };
   }
   const rButton = DIALOG.buttonHeight / 2;
-  return { inset: p.inset, rDialog: rButton + p.padding, rButton, pill: true };
+  return { inset: p.inset, rDialog: rButton + p.padding, rButton, padding: p.padding, pill: true };
 }
 
 /** Низ острова: safe area 34 на экране со скруглением, иначе — как бока (space-16 в мастере). */
@@ -174,9 +176,9 @@ export interface CornerElement {
 }
 
 /** Элементы в углах острова для текущего варианта Dialog. */
-export function cornerElements(chain: Chain, p: Params, showClose: boolean): CornerElement[] {
+export function cornerElements(chain: Chain, showClose: boolean): CornerElement[] {
   const out: CornerElement[] = [
-    { name: 'Кнопка (нижние углы)', shape: chain.pill ? 'pill' : 'rect', radius: chain.rButton, ox: p.padding, oy: DIALOG.padBottom },
+    { name: 'Кнопка (нижние углы)', shape: chain.pill ? 'pill' : 'rect', radius: chain.rButton, ox: chain.padding, oy: DIALOG.padBottom },
   ];
   if (showClose) {
     out.push({ name: 'Крестик (правый верхний)', shape: 'circle', radius: DIALOG.close.size / 2, ox: DIALOG.close.right, oy: DIALOG.close.top });

@@ -18,18 +18,19 @@ describe('стенд концентрических скруглений по Di
 
   it('Dialog сейчас — radius-32 и radius-16, кнопка концентрична острову', () => {
     const chain = resolveChain('D', 55, p);
-    expect(chain).toEqual({ inset: 16, rDialog: 32, rButton: 16, pill: false });
-    const [button] = cornerElements(chain, p, false);
+    expect(chain).toEqual({ inset: 16, rDialog: 32, rButton: 16, padding: 16, pill: false });
+    expect(resolveChain('D', 55, { ...p, inset: 30, padding: 4 })).toEqual(chain);
+    const [button] = cornerElements(chain, false);
     expect(fitOf(chain.rDialog, button.ox, button.oy, button.radius)).toBe('concentric');
-    expect(dialogRadiusLimit(cornerElements(chain, p, true))).toBe(32);
+    expect(dialogRadiusLimit(cornerElements(chain, true))).toBe(32);
   });
 
   it('стратегии А, Б, Г', () => {
-    expect(resolveChain('A', 55, p)).toEqual({ inset: 16, rDialog: 39, rButton: 23, pill: false });
-    expect(resolveChain('B', 55, p)).toEqual({ inset: 23, rDialog: 32, rButton: 16, pill: false });
+    expect(resolveChain('A', 55, p)).toEqual({ inset: 16, rDialog: 39, rButton: 23, padding: 16, pill: false });
+    expect(resolveChain('B', 55, p)).toEqual({ inset: 23, rDialog: 32, rButton: 16, padding: 16, pill: false });
     expect(resolveChain('B', 80, p).inset).toBe(32);
-    expect(resolveChain('G', 55, p)).toEqual({ inset: 16, rDialog: 44, rButton: 28, pill: true });
-    expect(dialogRadiusLimit(cornerElements(resolveChain('G', 55, p), p, false))).toBeNull();
+    expect(resolveChain('G', 55, p)).toEqual({ inset: 16, rDialog: 44, rButton: 28, padding: 16, pill: true });
+    expect(dialogRadiusLimit(cornerElements(resolveChain('G', 55, p), false))).toBeNull();
   });
 
   it('зазор: концентрично — равен отступу; меньший радиус сужает; за краем — обрезается', () => {
@@ -39,6 +40,9 @@ describe('стенд концентрических скруглений по Di
     expect(fitOf(55, 16, 16, 20)).toBe('narrows');
     expect(fitOf(55, 16, 16, 45)).toBe('widens');
     expect(fitOf(60, 0, 0, 4)).toBe('clipped');
+    // разные отступы: остров А при экране 62 — бока 16, низ 34
+    expect(fitOf(62, 16, 34, 46)).toBe('concentric');
+    expect(fitOf(62, 16, 34, 20)).toBe('narrows');
   });
 
   it('круг и капсула — допустимо, пока не обрезаются; крестик в углу radius-32 — допустимо', () => {
