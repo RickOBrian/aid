@@ -284,13 +284,15 @@ function VariantCard({
     <article className="crp-variant" aria-current={active ? 'true' : undefined}>
       <div className="crp-variant-head">
         <h3 className="pf-heading-s">{variant.title}</h3>
-        {active ? (
-          <span className="pf-badge pf-badge--info">На макетах</span>
-        ) : (
-          <button type="button" className="crp-pick pf-label-s" onClick={onPick}>
-            Показать
-          </button>
-        )}
+        <button
+          type="button"
+          className="crp-pick pf-label-s"
+          aria-pressed={active}
+          aria-label={`Показать на макетах: ${variant.title}`}
+          onClick={onPick}
+        >
+          {active ? 'На макетах' : 'Показать'}
+        </button>
       </div>
       <p className="pf-body-m">{variant.meaning}</p>
       <div className="crp-proscons">
@@ -528,6 +530,7 @@ const CRP_STYLE = `
 .crp-variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); /* §8: не больше трёх карточек в ряд */ gap: var(--pf-spacing-16); }
 @media (max-width: 767px) { .crp-variants, .crp-variants--two { grid-template-columns: 1fr; } }
 .crp-variant {
+  background: var(--pf-bg-surface-main);
   border: 1px solid var(--pf-line-default);
   border-radius: var(--pf-radius-l);
   padding: var(--pf-spacing-24);
@@ -543,6 +546,7 @@ const CRP_STYLE = `
   color: var(--ds-accent); text-decoration: var(--ds-link-decoration);
 }
 .crp-pick:hover { text-decoration: underline; }
+.crp-pick[aria-pressed="true"] { color: var(--pf-text-secondary); cursor: default; text-decoration: none; }
 .crp-pick:focus-visible { outline: var(--pf-focus-ring); outline-offset: var(--pf-focus-offset); }
 .crp-proscons { display: grid; gap: var(--pf-spacing-12); }
 .crp-list { margin: var(--pf-spacing-4) 0 0; padding-left: var(--pf-spacing-20); display: grid; gap: var(--pf-spacing-4); }
