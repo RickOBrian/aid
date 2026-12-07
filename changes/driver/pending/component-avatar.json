@@ -23,7 +23,8 @@
     }
   ],
   "openQuestions": [
-    "Corn: белая Icons/Primary Light Ind — 1.80/2.43:1 (день/ночь), ниже 3:1 (accessibility.md §3). Дизайнеру: а) тёмная Icons/Primary Dark Ind, 7.72/5.73:1 — рекомендация; б) белая — тогда запись component-deviation-icon-surface-corn-contrast и вопрос PD"
+    "Corn: белая Icons/Primary Light Ind — 1.80/2.43:1 (день/ночь), ниже 3:1 (accessibility.md §3). Дизайнеру: а) тёмная Icons/Primary Dark Ind, 7.72/5.73:1 — рекомендация; б) белая — тогда запись component-deviation-icon-surface-corn-contrast и вопрос PD",
+    "Avatar Initials, один цвет букв на все размеры: белые на Pastels/Azure днём 3,84:1 при норме 4,5:1. Дизайнеру: а) Texts/Primary (днём тёмные, ночью белые) на том же фоне, 4,92/5,12:1 — рекомендация; б) белые, фон Pastels/Morion, 6,44/10,62:1; в) оставить — тогда запись component-deviation-avatar-initials-contrast и вопрос PD"
   ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
@@ -91,7 +92,8 @@
     "findings": [
       "20 из 22 экземпляров avatar — Type=Icon как иконка в круге; фон bar/slider — Icons/* вместо фон-токена",
       "Круг — VECTOR, без auto layout; описание сета «label»",
-      "bar/slider (другой компонент, в #502 не правится): фон на Icons/* — Icons/Positive → Bg/Positive (то же значение); для Icons/Special, Icons/Warning, Icons/Inactive Light Ind фон-аналога нет"
+      "bar/slider (другой компонент, в #502 не правится): фон на Icons/* — Icons/Positive → Bg/Positive (то же значение); для Icons/Special, Icons/Warning, Icons/Inactive Light Ind фон-аналога нет",
+      "Avatar Initials: Texts/Primary Light Ind на Pastels/Azure, 18 px Medium — день 3,84:1 при норме 4,5:1 (accessibility.md §3), ночь 5,12:1; так в мастере 89:4937"
     ],
     "iconPairing": {
       "rule": "Справочно: иконки с контрастом ≥ 3:1 в обеих темах по тону; выбранная дизайнером — в toneBindings (на Corn — вне этого списка, см. openQuestions)",
