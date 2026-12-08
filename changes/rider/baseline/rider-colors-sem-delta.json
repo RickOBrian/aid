@@ -1,0 +1,19 @@
+{
+  "_format": "Дельта к снимку rider-colors-sem-2026-12-02.json: изменения color-sem после снимка Ц2 (исключения из заморозки по слову PD). Снимок не переписывается.",
+  "base": "rider-colors-sem-2026-12-02.json",
+  "changes": [
+    {
+      "date": "2026-12-02",
+      "task": "rider-19 · AID-152 (issue #761)",
+      "id": "VariableID:1925:219",
+      "key": "9c84bda906dffacea0b9f3618c6452a99b4dd4d4",
+      "name": "Icon/Quaternary",
+      "field": "night",
+      "before": "#0F0F1F@0.54",
+      "after": "#FFFFFF@0.26",
+      "version": "2.4.1",
+      "reason": "Решение PD 2026-12-02: «Нужно срочно токен Icon Quaternary изменить на значение FFFFFF 26% в темной теме райдера…»",
+      "verified": "Чтение Figma после записи: Day #0F0F1F@0.26, Night #FFFFFF@0.26"
+    }
+  ]
+}

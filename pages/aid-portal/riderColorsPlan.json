@@ -1,0 +1,490 @@
+{
+  "_format": [
+    "Данные страницы «Rider · Цвета: план переработки» — aidteam.pro/rider/preview/colors-plan (presentbook-14, AID-127).",
+    "Статус шага меняет только владелец шага: правкой этого файла в PR, код страницы не трогается. Шаг закрывается только приёмкой.",
+    "updated — дата последней правки (ГГГГ-ММ-ДД); поставьте свою при каждой правке.",
+    "goal — цель одной-двумя фразами. now — блок «Сейчас»: step (шаг или «План целиком»), lead (кто ведёт), blocker (что мешает; пусто — ничего).",
+    "waitingPd — что ждёт PD: [{ text, note? }]. facts — факты на старте: [строки]. order — порядок шагов: [строки].",
+    "steps — 18 шагов Ц0–Ц17, порядок как в плане: { id: \"Ц0\", title, description, where (где применяется), owner (исполнитель), comment, status, statusNote?, links? }.",
+    "status — одно из: not-started (Не начат), in-progress (В работе), waiting-decision (Ждёт решения), in-review (На приёмке), accepted (Принят). statusNote — уточнение к статусу, коротко.",
+    "links — ссылки шага, видны в колонке «Комментарий»: [{ label, url }] — Figma, PR, issue. Подпись — человеческая («PR #589 — changelog»), не голый адрес.",
+    "figmaFiles — страницы Ц1: { name, fileKey, pages: [{ name, nodeId, note? }] }. nodeId — через дефис (2001-68545), ссылка собирается без параметра t=. note — пометка (например «отдельно»).",
+    "figmaAlso — другие файлы: [{ name, fileKey }]."
+  ],
+  "task": "AID-127",
+  "issue": "https://github.com/RickOBrian/aid/issues/726",
+  "updated": "2026-12-02",
+  "goal": "Привести систему цветов Rider к стандартам AID: имена, группировка, описания. Значения цветов не меняются, макеты визуально не меняются. Опора — где и как цвет применён в макетах, а не только старые имена.",
+  "now": {
+    "step": "Ц2 · Заморозка и база",
+    "lead": "Чат «🎨 Rider · Токены и стили»",
+    "blocker": ""
+  },
+  "waitingPd": [
+    {
+      "text": "Решения внутри шагов — по ходу работы.",
+      "note": "Тени и градиенты — в эту волну или следующую (Ц6); два скилла color-usage-scan и token-rename — по «да» PD; CI-проверка старых имён — Только PD п.6; утверждение таблицы Ц8; публикация Ц13; волна Б Ц16."
+    }
+  ],
+  "facts": [
+    "Rider Tokens, чтение 2026-12-01: 162 цветовых токена в color-sem, режимы Day/Night, все значения — литералы, Core нет.",
+    "Группы: Background 46, Text 23, Icon 21, Stroke 17, Pastel 17, Stories 11, Button 9, Legacy Button 7, Route 6, Technical 3, Field 2.",
+    "Дубли значений — 28 групп. Без описания — 55.",
+    "Ещё: тени 28 и градиенты 16 цветов, 6 стилей градиентов.",
+    "Проба замера на Order Flow (DEV): 61 % заливок и обводок привязаны к токенам Rider, используются 73 токена из 162; есть применения не по роли (Text/Primary на обводках 56, Background/Accent на векторах 190, Stroke/Separator на тексте 18).",
+    "Эпик rider-2 · AID-132 (issue #735), задачи Ц2–Ц17 — AID-133…AID-148.",
+    "2026-12-02, по слову PD (исключение из заморозки Ц2): Icon/Quaternary Night #0F0F1F 54 % → #FFFFFF 26 %, версия 2.4.1 (rider-19, AID-152). Значение учитывать в Ц3–Ц13 как текущее."
+  ],
+  "order": [
+    "Ц3, Ц4, Ц6 — параллельно.",
+    "Ц9, Ц10, Ц12 — параллельно, все до Ц13.",
+    "Шаг закрывается только приёмкой; статус меняет только владелец шага."
+  ],
+  "steps": [
+    {
+      "id": "Ц0",
+      "title": "Рамка",
+      "description": "Только semantic, без Core; имена через дефис (bg-base-main); значения не меняем",
+      "where": "Решения PD",
+      "owner": "PD, Штаб",
+      "comment": "Решения приняты 01.12, запись в «Решения PD» — при старте",
+      "status": "accepted"
+    },
+    {
+      "id": "Ц1",
+      "title": "Границы",
+      "description": "Страницы, где сейчас применены токены и стили Rider; статистика подключения библиотеки (какие ещё файлы её используют)",
+      "where": "Figma: New Rider DEV (10 стр.), New Rider Drafts (18 стр.), Rider Components, Rider Icons",
+      "owner": "PD; статистика — администратор Figma",
+      "comment": "Страницы даны PD 02.12; копии «— Switched Styles» не берём; test, Backlog UI, Toll Roads — отдельной пометкой",
+      "status": "accepted",
+      "statusNote": "статистика библиотеки — не начата",
+      "links": [
+        {
+          "label": "New Rider DEV — Figma",
+          "url": "https://www.figma.com/design/5mg6h0oB8yRDoUfTruogca/"
+        },
+        {
+          "label": "New Rider Drafts — Figma",
+          "url": "https://www.figma.com/design/eSitSKeHzy5fOUF1n3zg2B/"
+        },
+        {
+          "label": "Rider Components — Figma",
+          "url": "https://www.figma.com/design/79UryRdexwKAv8vDIV5v4v/"
+        },
+        {
+          "label": "Rider Icons — Figma",
+          "url": "https://www.figma.com/design/n6LppQbTv85yI29h6u30DI/"
+        }
+      ]
+    },
+    {
+      "id": "Ц2",
+      "title": "Заморозка и база",
+      "description": "Довести начатые правки цветов, новые остановить; слить или закрыть ветки Figma; снимок всех 162: ключ, имя, значения Day/Night, описание, области",
+      "where": "Rider Tokens; репо changes/rider, tokens/",
+      "owner": "Штаб, 🎨 Rider · Токены и стили",
+      "comment": "#589 смержен, #570 закрыт; #592 и таблицы Figma (AID-93) заморожены до Ц15; Icon/Attention Deep Night остаётся #FF661A. Исключение из заморозки по слову PD 02.12: Icon/Quaternary Night #0F0F1F 54 % → #FFFFFF 26 % (2.4.1, rider-19) — в дельте к снимку",
+      "status": "in-review",
+      "links": [
+        {
+          "label": "Задача AID-133 — issue #736",
+          "url": "https://github.com/RickOBrian/aid/issues/736"
+        },
+        {
+          "label": "Rider Tokens — Figma",
+          "url": "https://www.figma.com/design/yrfG6u9osujKX8e1B14lpT/"
+        },
+        {
+          "label": "PR #753 — снимок 165 переменных и заморозка",
+          "url": "https://github.com/RickOBrian/aid/pull/753"
+        },
+        {
+          "label": "PR #763 — Icon/Quaternary ночью #FFFFFF 26 % (rider-19)",
+          "url": "https://github.com/RickOBrian/aid/pull/763"
+        },
+        {
+          "label": "Снимок color-sem — файл",
+          "url": "https://github.com/RickOBrian/aid/blob/main/changes/rider/baseline/rider-colors-sem-2026-12-02.json"
+        }
+      ],
+      "statusNote": "Снимок и заморозка смержены (#753); ждут приёмки Штаба/PD; ветки Figma смотрит PD"
+    },
+    {
+      "id": "Ц3",
+      "title": "Карта использования",
+      "description": "Для каждого токена: файл → флоу → экран, роль (фон, текст, иконка, обводка), на каком фоне, прямо или через компонент; голый цвет и старые стили; попутно — контраст пар текст/фон",
+      "where": "Все страницы Ц1",
+      "owner": "Чат 🎨 Rider · Токены и стили, подагенты по страницам",
+      "comment": "Проба на Order Flow прошла; Navigation (108 тыс. узлов) — по экранам",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-134 — issue #737",
+          "url": "https://github.com/RickOBrian/aid/issues/737"
+        },
+        {
+          "label": "Order Flow (DEV) — Figma, где была проба",
+          "url": "https://www.figma.com/design/5mg6h0oB8yRDoUfTruogca/?node-id=5262-23040"
+        }
+      ]
+    },
+    {
+      "id": "Ц4",
+      "title": "Потребители вне Figma",
+      "description": "Где ещё живут имена и цвета: код iOS/Android, Presentbook, Token Comparator, Style Migration, проверка компонентов, Library Updater и Components Swapper, гайды, pending; стиль карты (SDK), админка сторис и промо, Lottie, иллюстрации",
+      "where": "Репо, код, админки",
+      "owner": "Штаб; код — разработчики Rider; LU — Артур",
+      "comment": "Главное неизвестное — берёт ли код имена из Figma",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-135 — issue #738",
+          "url": "https://github.com/RickOBrian/aid/issues/738"
+        }
+      ]
+    },
+    {
+      "id": "Ц5",
+      "title": "Разбор",
+      "description": "Каждый токен: верен · неверно назван · неверно применён · две роли в одном · не используется",
+      "where": "По итогам Ц3–Ц4",
+      "owner": "Штаб, Standards",
+      "comment": "Решаем по факту применения",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-136 — issue #739",
+          "url": "https://github.com/RickOBrian/aid/issues/739"
+        }
+      ]
+    },
+    {
+      "id": "Ц6",
+      "title": "Стандарт под Rider",
+      "description": "Отклонение «нет Core»; группы карты, кнопок, служебных; «static» при разных значениях в темах; бренд-цвета Apple Pay, Sber Pay; тени и градиенты — в эту волну или нет",
+      "where": "Стандарты AID, products/rider",
+      "owner": "Standards; must — PD",
+      "comment": "Без этого новые имена не пройдут проверку",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-137 — issue #740",
+          "url": "https://github.com/RickOBrian/aid/issues/740"
+        }
+      ]
+    },
+    {
+      "id": "Ц7",
+      "title": "Таблица «было → стало»",
+      "description": "162 строки: новое имя, группа, описание, Code Syntax (web, iOS, Android), где используется, на что влияет. Один файл соответствия для всех",
+      "where": "Репо (mapping.json)",
+      "owner": "Штаб, Standards",
+      "comment": "Единственный список имён: из него работают скрипт, инструменты, памятка, выгрузка для кода",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-138 — issue #741",
+          "url": "https://github.com/RickOBrian/aid/issues/741"
+        }
+      ]
+    },
+    {
+      "id": "Ц8",
+      "title": "Утверждение",
+      "description": "Таблица целиком и спорные строки по одной",
+      "where": "Решения PD",
+      "owner": "PD",
+      "comment": "Решение — в журнал дословно",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-139 — issue #742",
+          "url": "https://github.com/RickOBrian/aid/issues/742"
+        }
+      ]
+    },
+    {
+      "id": "Ц9",
+      "title": "Инструменты",
+      "description": "Перевести на новые имена или ключи по файлу соответствия",
+      "where": "Token Comparator, Style Migration, проверка компонентов, Presentbook, Library Updater, Components Swapper",
+      "owner": "Developer под задачу; Артур — LU и Swapper; Review",
+      "comment": "До релиза — иначе сломаются в день переименования",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-140 — issue #743",
+          "url": "https://github.com/RickOBrian/aid/issues/743"
+        }
+      ]
+    },
+    {
+      "id": "Ц10",
+      "title": "Код",
+      "description": "Выгрузка соответствия для разработчиков, порядок смены имён",
+      "where": "Репозитории iOS и Android",
+      "owner": "Разработчики Rider, PD",
+      "comment": "Если в коде свои имена — шаг сжимается до уведомления",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-141 — issue #744",
+          "url": "https://github.com/RickOBrian/aid/issues/744"
+        }
+      ]
+    },
+    {
+      "id": "Ц11",
+      "title": "Проба на копии",
+      "description": "Переименование на копии библиотеки и флоу; сверка цвета каждого узла до/после в Day и Night — 0 расхождений; прототип со служебными переменными; проверка отката",
+      "where": "Копии Figma",
+      "owner": "🎨 Rider · Токены и стили; проверка — Штаб",
+      "comment": "Скриншоты — для глаз, сверку делает скрипт",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-142 — issue #745",
+          "url": "https://github.com/RickOBrian/aid/issues/745"
+        }
+      ]
+    },
+    {
+      "id": "Ц12",
+      "title": "Люди",
+      "description": "Памятка «было → стало»; старое имя в описании токена; дата вне продуктового релиза; канал вопросов на первую неделю",
+      "where": "Дизайнеры, бот, Presentbook",
+      "owner": "Штаб, Ops",
+      "comment": "Дизайнеры ищут по старым именам",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-143 — issue #746",
+          "url": "https://github.com/RickOBrian/aid/issues/746"
+        }
+      ]
+    },
+    {
+      "id": "Ц13",
+      "title": "Волна А: переименование",
+      "description": "Переименовать те же переменные скриптом по файлу соответствия; именованная версия как точка отката; публикация",
+      "where": "Rider Tokens",
+      "owner": "🎨 Rider · Токены и стили; публикует и ставит версию человек",
+      "comment": "Major 3.0.0; ключи и привязки сохраняются",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-144 — issue #747",
+          "url": "https://github.com/RickOBrian/aid/issues/747"
+        },
+        {
+          "label": "Rider Tokens — Figma",
+          "url": "https://www.figma.com/design/yrfG6u9osujKX8e1B14lpT/"
+        }
+      ]
+    },
+    {
+      "id": "Ц14",
+      "title": "Обновление файлов",
+      "description": "Сначала принять старые обновления; пилот 1–2 флоу → все файлы; сверка",
+      "where": "Figma, страницы Ц1",
+      "owner": "Дизайнеры, PD; проверка — Штаб",
+      "comment": "Принять обновление в файле может только человек",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-145 — issue #748",
+          "url": "https://github.com/RickOBrian/aid/issues/748"
+        }
+      ]
+    },
+    {
+      "id": "Ц15",
+      "title": "Репо и витрина",
+      "description": "Changelog, таблицы Presentbook, pending, гайды — на новые имена",
+      "where": "Репо, Presentbook",
+      "owner": "Developer · Presentbook, Standards, Merge",
+      "comment": "Прошлое переименование оставило старые имена в Presentbook",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-146 — issue #749",
+          "url": "https://github.com/RickOBrian/aid/issues/749"
+        }
+      ]
+    },
+    {
+      "id": "Ц16",
+      "title": "Волна Б: исправление применений",
+      "description": "Перепривязать неверно применённые; разделить токены с двумя ролями",
+      "where": "Макеты и компоненты Figma",
+      "owner": "🎨 Rider · Токены и стили, Designer по компонентам",
+      "comment": "Только если цвет совпадает в обеих темах, иначе — список «на потом»",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-147 — issue #750",
+          "url": "https://github.com/RickOBrian/aid/issues/750"
+        }
+      ]
+    },
+    {
+      "id": "Ц17",
+      "title": "Закрепление",
+      "description": "Правило «цвет меняется только с отчётом влияния»; линт неверных применений; CI-проверка старых имён; повторный замер. Готово: 0 расхождений, 0 старых имён, доля токенов не ниже исходной",
+      "where": "Стандарт, figma-lint, CI",
+      "owner": "Standards, Штаб; CI — слово PD",
+      "comment": "Скрипты сохранить — повторить для Driver",
+      "status": "not-started",
+      "links": [
+        {
+          "label": "Задача AID-148 — issue #751",
+          "url": "https://github.com/RickOBrian/aid/issues/751"
+        }
+      ]
+    }
+  ],
+  "figmaFiles": [
+    {
+      "name": "New Rider DEV",
+      "fileKey": "5mg6h0oB8yRDoUfTruogca",
+      "pages": [
+        {
+          "name": "Order Flow",
+          "nodeId": "5262-23040"
+        },
+        {
+          "name": "Taxi for friends",
+          "nodeId": "2314-16494"
+        },
+        {
+          "name": "GEO Problems",
+          "nodeId": "2247-29895"
+        },
+        {
+          "name": "Where",
+          "nodeId": "2247-16932"
+        },
+        {
+          "name": "Permissions",
+          "nodeId": "2314-23316"
+        },
+        {
+          "name": "Service coverage",
+          "nodeId": "2251-13938"
+        },
+        {
+          "name": "Profile",
+          "nodeId": "5221-7897"
+        },
+        {
+          "name": "History",
+          "nodeId": "5221-11791"
+        },
+        {
+          "name": "Navigation",
+          "nodeId": "2001-68545"
+        },
+        {
+          "name": "Taxi Start Page",
+          "nodeId": "2007-5985"
+        }
+      ]
+    },
+    {
+      "name": "New Rider Drafts",
+      "fileKey": "eSitSKeHzy5fOUF1n3zg2B",
+      "pages": [
+        {
+          "name": "Order Flow",
+          "nodeId": "3036-34049"
+        },
+        {
+          "name": "Show my location",
+          "nodeId": "2202-89169"
+        },
+        {
+          "name": "GEO Problems",
+          "nodeId": "2171-97842"
+        },
+        {
+          "name": "Where",
+          "nodeId": "1003-114668"
+        },
+        {
+          "name": "Navigation",
+          "nodeId": "0-1"
+        },
+        {
+          "name": "Service coverage",
+          "nodeId": "1160-137672"
+        },
+        {
+          "name": "Permissions",
+          "nodeId": "2179-202403"
+        },
+        {
+          "name": "Taxi for friends",
+          "nodeId": "1838-64459"
+        },
+        {
+          "name": "Illustrations Request",
+          "nodeId": "5374-721192"
+        },
+        {
+          "name": "Tariffs (⌛️)",
+          "nodeId": "628-199856"
+        },
+        {
+          "name": "Profile",
+          "nodeId": "2868-5716"
+        },
+        {
+          "name": "not work",
+          "nodeId": "4265-87093"
+        },
+        {
+          "name": "No car",
+          "nodeId": "4271-207968"
+        },
+        {
+          "name": "Errors",
+          "nodeId": "4811-140012"
+        },
+        {
+          "name": "History",
+          "nodeId": "6316-202613"
+        },
+        {
+          "name": "Toll Roads (⏸️)",
+          "nodeId": "7292-962620",
+          "note": "отдельной пометкой"
+        },
+        {
+          "name": "test",
+          "nodeId": "2596-210222",
+          "note": "отдельной пометкой"
+        },
+        {
+          "name": "Backlog UI",
+          "nodeId": "5371-80571",
+          "note": "отдельной пометкой"
+        }
+      ]
+    }
+  ],
+  "figmaAlso": [
+    {
+      "name": "Rider Tokens",
+      "fileKey": "yrfG6u9osujKX8e1B14lpT"
+    },
+    {
+      "name": "Rider Components",
+      "fileKey": "79UryRdexwKAv8vDIV5v4v"
+    },
+    {
+      "name": "Rider Icons",
+      "fileKey": "n6LppQbTv85yI29h6u30DI"
+    }
+  ]
+}
