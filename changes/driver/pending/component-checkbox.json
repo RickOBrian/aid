@@ -81,7 +81,7 @@
         "contrastMethod": "WCAG 2.x, значения токенов Driver Tokens & Styles день / ночь, прочитаны в Figma 2026-11-30"
       },
       "Loading": {
-        "layer": "loader по центру box; у отмеченного — вместо check",
+        "layer": "loader — экземпляр Spinner Driver (#712) 16×16 по центру box; у отмеченного — вместо check",
         "byVariant": {
           "Checked=True": {
             "fill": "Controls/Checked",
@@ -89,7 +89,8 @@
             "contrast": {
               "day": "13.9:1",
               "night": "13.9:1"
-            }
+            },
+            "spinner": "Size=16, Tone=Primary Inverted"
           },
           "Checked=False": {
             "fill": "Controls/Accent",
@@ -97,7 +98,9 @@
             "contrast": {
               "day": "13.9:1",
               "night": "13.9:1"
-            }
+            },
+            "spinner": "Size=16, Tone=Primary",
+            "ring": "кольцо 1px Strokes/Tertiary остаётся"
           }
         },
         "note": "Checked=False: в мастере loader на Controls/Checked, Icons/Primary — те же значения. У Switch (#484) Checked=False — Icons/Secondary",
@@ -107,7 +110,9 @@
           "Checked=True",
           "Checked=False"
         ],
-        "contrastMethod": "WCAG 2.x, значения токенов Driver Tokens & Styles день / ночь, прочитаны в Figma 2026-12-08"
+        "contrastMethod": "WCAG 2.x, значения токенов Driver Tokens & Styles день / ночь, прочитаны в Figma 2026-12-08",
+        "size": "Spinner Size=16 (в мастере вектор 24 шире диска 22)",
+        "dependency": "Spinner (#712) публикуется раньше Checkbox"
       }
     },
     "modes": [
@@ -214,6 +219,13 @@
       "quote": "согласен со всем",
       "about": "диск неотмеченного — Controls/Accent вместо Icons/Primary Inverted; уточняет токен в 8а, вид прежний",
       "status": "ответ на список утреннего сбора, передан Штабом LU 2026-12-08; значения сверены в Figma: день #FFFFFF, ночь #2D2C2E у обоих, scope Controls/Accent — FRAME_FILL, SHAPE_FILL"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "arturuxui",
+      "quote": "Да, записать",
+      "about": "State=Loading: loader 16 (Spinner), кольцо неотмеченного при загрузке остаётся",
+      "status": "чат Driver · Checkbox, ответ на вопрос «Записать в pending loader 16 (Spinner) и кольцо при загрузке?»"
     }
   ],
   "openQuestions": [
