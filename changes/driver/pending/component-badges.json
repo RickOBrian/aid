@@ -137,7 +137,10 @@
     "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; в мастерах пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
     "tokenGaps": {
       "fill/counter": "нет сильных заливок статусов: BadgeCount на Fields/Warning, BadgeDot и notification на Icons/Warning — токены не по назначению, Bg/Warning бледный; та же дыра, что bar/slider в #502; в сборке — текущие привязанные токены без хекса; PD — вопрос «сильные заливки статусов Bg/*» (Standards 02.11)",
-      "icon/medium-color": "иконка medium/color 89:4195 на Pastels/Rose, не Icons/* (правило arturuxui 01.12); розового в Icons/* нет; дизайнер 2026-12-08 оставляет Pastels/Rose без нового токена — исключение не решено; до решения привязка прежняя, без хекса"
+      "icon/medium-color": "иконка medium/color 89:4195 на Pastels/Rose, не Icons/* (правило arturuxui 01.12); розового в Icons/* нет; дизайнер 2026-12-08 оставляет Pastels/Rose без нового токена — исключение не решено; до решения привязка прежняя, без хекса",
+      "stroke/medium-color": "обводка medium/color 89:4195 на Pastels/Rose — scope FRAME_FILL и SHAPE_FILL, не Strokes/*; нужен токен Strokes/* с тем же значением, одним запросом с icon/medium-color; scope Pastels/* не расширять (Standards 2026-12-08)",
+      "icon/big": "иконка big 89:4192 залита Gradients/Motivation, не Icons/* (правило arturuxui 01.12); решение не предложено, вопрос arturuxui задаёт Standards (2026-12-08); до решения привязка прежняя",
+      "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора"
     },
     "variants": {
       "Badge": {
