@@ -26,7 +26,9 @@
       "Controls/Accent",
       "Strokes/Tertiary",
       "Strokes/Primary",
-      "radius-20"
+      "radius-20",
+      "Icons/Primary",
+      "Icons/Primary Inverted"
     ],
     "variants": {
       "Checked": [
@@ -77,6 +79,35 @@
           }
         },
         "contrastMethod": "WCAG 2.x, значения токенов Driver Tokens & Styles день / ночь, прочитаны в Figma 2026-11-30"
+      },
+      "Loading": {
+        "layer": "loader по центру box; у отмеченного — вместо check",
+        "byVariant": {
+          "Checked=True": {
+            "fill": "Controls/Checked",
+            "loader": "Icons/Primary Inverted",
+            "contrast": {
+              "day": "13.9:1",
+              "night": "13.9:1"
+            }
+          },
+          "Checked=False": {
+            "fill": "Controls/Accent",
+            "loader": "Icons/Primary",
+            "contrast": {
+              "day": "13.9:1",
+              "night": "13.9:1"
+            }
+          }
+        },
+        "note": "Checked=False: в мастере loader на Controls/Checked, Icons/Primary — те же значения. У Switch (#484) Checked=False — Icons/Secondary",
+        "a11y": "busy, подпись «Загрузка» для скринридера, нажатие недоступно",
+        "reducedMotion": "без вращения, статичный loader",
+        "appliesTo": [
+          "Checked=True",
+          "Checked=False"
+        ],
+        "contrastMethod": "WCAG 2.x, значения токенов Driver Tokens & Styles день / ночь, прочитаны в Figma 2026-12-08"
       }
     },
     "modes": [
@@ -119,7 +150,6 @@
       "node": "6173:15871"
     },
     "auditBlocks": {
-      "cover": "454:7721",
       "0": "454:7724",
       "1": "454:7726",
       "2": "454:7728",
@@ -129,6 +159,7 @@
       "6": "454:7736",
       "7": "454:7738",
       "8": "454:7740",
+      "cover": "454:7721",
       "8.1": "507:13202"
     },
     "auditPrototypes": {
@@ -140,6 +171,7 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
+  "updated": "2026-12-08",
   "author": "arturuxui",
   "decisions": [
     {
