@@ -35,7 +35,9 @@
       "node": "6976:99952"
     }
   },
-  "relatedTokenChanges": [],
+  "relatedTokenChanges": [
+    "token-colors-semantic-option-2026-12-08"
+  ],
   "reviewRoute": null,
   "sourcePath": null,
   "status": "pending",
@@ -75,7 +77,7 @@
       "by": "frank.daniil, передал arturuxui через Штаб LU",
       "quote": "новый токен не нужен, подойдет имеющийся Pastels/Rose",
       "about": "Иконка medium/color — оставить розовой",
-      "status": "вид сохраняется (розовая), но новыми токенами Icons/* и Strokes/*, не Pastels/Rose — ждёт PD"
+      "status": "вид сохраняется (розовая), но новыми токенами Icons/Option и Strokes/Option, не Pastels/Rose"
     },
     {
       "date": "2026-12-08",
@@ -88,11 +90,16 @@
       "by": "arturuxui, в чате Standards",
       "quote": "Для Icons нужен новый токен, который будет совпадать значениями с Pastels/Rose, верно я понимаю? Для обводок тоже нужен его аналог?",
       "about": "medium/color: уточняющий вопрос, Standards подтвердил — токены Icons/* и Strokes/*",
-      "status": "добавление токенов и имена — token-change-gate, ждёт PD"
+      "status": "решено: Icons/Option и Strokes/Option, PR #773"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "arturuxui, в чате Штаба LU (передал Штаб)",
+      "quote": "Не надо спрашивать — такие решения о добавлении, удалении или изменении токенов и стилей могу принимать и я, так как мы тут с ним равны. Если решили добавлять токены, то делай",
+      "about": "Два токена для medium/color добавляются без вопроса PD. Имена Icons/Option и Strokes/Option arturuxui подтвердил в чате Token Libraries (передал Token Libraries)"
     }
   ],
   "openQuestions": [
-    "PD, token-change-gate: два новых токена для medium/color одним запросом — Icons/* (иконка) и Strokes/* (обводка), оба со значениями Pastels/Rose: #CC5A87 днём, #BD4B78 ночью; имена решает PD",
     "PD, вопрос 6: токен сильной заливки BadgeCount и BadgeDot (#506)",
     "Куратор arturuxui: reward, notification и остальные вопросы блока 8 (495:3522); мнение дизайнера из комментариев 2026-10-28, не решение: 4б, 6а, 7а, 12а"
   ],
@@ -120,10 +127,11 @@
       "Icons/Secondary",
       "Icons/Primary Light Ind",
       "Icons/Accent",
+      "Icons/Option — новый, PR #773, библиотека не опубликована",
       "Strokes/Primary",
       "Strokes/Secondary",
       "Strokes/Informative",
-      "Pastels/Rose",
+      "Strokes/Option — новый, PR #773, библиотека не опубликована",
       "Pastels/Nebula",
       "Buttons/Secondary",
       "Gradients/Motivation",
@@ -147,11 +155,9 @@
       "radius-10",
       "radius-12"
     ],
-    "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; в мастерах пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
+    "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; medium/color Pastels/Rose → Icons/Option (VariableID:1122:95) и Strokes/Option (VariableID:1122:96) файла ouP1hUC4YjVRpfgdvzy3FA, привязка после публикации библиотеки; в мастерах пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
     "tokenGaps": {
       "fill/counter": "нет сильных заливок статусов: BadgeCount на Fields/Warning, BadgeDot и notification на Icons/Warning — токены не по назначению, Bg/Warning бледный; та же дыра, что bar/slider в #502; в сборке — текущие привязанные токены без хекса; PD — вопрос «сильные заливки статусов Bg/*» (Standards 02.11)",
-      "icon/medium-color": "иконка medium/color 89:4195 на Pastels/Rose, розового в Icons/* нет — нужен новый токен Icons/*, значения Pastels/Rose: #CC5A87 днём, #BD4B78 ночью; имя и добавление — token-change-gate, «да» PD; до него привязка прежняя, без хекса",
-      "stroke/medium-color": "обводка medium/color 89:4195 на Pastels/Rose (scope FRAME_FILL и SHAPE_FILL) — нужен новый токен Strokes/*, значения Pastels/Rose: #CC5A87 днём, #BD4B78 ночью; имя и добавление — token-change-gate, «да» PD; до него привязка прежняя, без хекса; scope Pastels/* не расширять",
       "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора"
     },
     "variants": {
@@ -180,7 +186,7 @@
         },
         "overflow": "больше 99 → «99+» (max 99, как в коде BadgeCount)"
       },
-      "note": "неинтерактивны; недоступность задаёт родитель — opacity 40 % или токены Disabled, не оба (#506 п.3); Tone Neutral — обводка Strokes/Secondary, текст Texts/Secondary, иконка Icons/Secondary (вторичный, small); Mono — обводка Strokes/Primary, текст Texts/Primary (medium/mono); Tag — фон Pastels/Nebula, текст Texts/Primary, иконка Icons/Primary"
+      "note": "неинтерактивны; недоступность задаёт родитель — opacity 40 % или токены Disabled, не оба (#506 п.3); Tone Neutral — обводка Strokes/Secondary, текст Texts/Secondary, иконка Icons/Secondary (вторичный, small); Mono — обводка Strokes/Primary, текст Texts/Primary (medium/mono); Tag — фон Pastels/Nebula, текст Texts/Primary, иконка Icons/Primary; Tone Color (medium/color) — обводка Strokes/Option, иконка Icons/Option, текст Texts/Primary"
     },
     "unsupportedStates": [
       "Disabled",
