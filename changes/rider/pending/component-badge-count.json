@@ -6,7 +6,7 @@
   "artifact": "BadgeCount",
   "componentId": "badge-count",
   "product": "rider",
-  "changeSummary": "BadgeCount Rider: числовой каунтер (алиас Counter), как в Driver. Один тон — Accent, один размер 24, круг при одной цифре, value и max — значения, не варианты. Предаудит 2026-11-27: черновик 2696:28857 — фрейм на Archive, аналога в Rider Components нет; отступы не привязаны к space-4/space-8, лишняя скрытая обводка Stroke/Primary.",
+  "changeSummary": "BadgeCount Rider: числовой каунтер (алиас Counter), как в Driver. Один тон — Accent, один размер 24, круг при одной цифре, value — значение, не вариант; порог фиксирован — 99+ (не больше двух цифр). Предаудит 2026-11-27: черновик 2696:28857 — фрейм на Archive, аналога в Rider Components нет; отступы не привязаны к space-4/space-8, лишняя скрытая обводка Stroke/Primary.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -64,7 +64,12 @@
         "node": "2696:28894"
       }
     ],
-    "auditArchive": "465:630"
+    "auditArchive": "465:630",
+    "floatingExample": {
+      "day": "3398:1541",
+      "night": "3398:1557",
+      "row": "2758:1172"
+    }
   },
   "decisions": [
     {
@@ -132,14 +137,33 @@
       "by": "PD",
       "about": "Описание Background/Accent — расширить, одна правка с BadgeDot, AID-120 (блок 8, вопрос 9)",
       "quote": "8 Расширить описание"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "PD",
+      "about": "Порог только 99+, без поднятия сценарием (комментарий Figma 2031583372); заменяет решение 27.11 «допустимо и больше»",
+      "quote": "1да"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "PD",
+      "about": "На иконке — точка BadgeDot, не число; пример «на иконке» убран из BadgeCount, примеры с точкой здесь не приводятся (комментарий 2031584531)",
+      "quote": "2да (но примеры с точкой нет смысла здесь приводить, тк это другой компонент)"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "PD",
+      "about": "Добавить пример на Button Floating 52×52 (комментарий 2031594331); в Floating нет свойства бейджа — пример обёрткой, стык AID-70",
+      "quote": "3да"
     }
   ],
   "openQuestions": [
     "Стык с MenuRow AID-118: экземпляр перед шевроном или слот trailing — решает аудит MenuRow (блок 8, вопрос 10, узел 2717:672)",
-    "Значение 0 и пустое значение не заданы (component-standards §10) — вопрос продукту"
+    "Значение 0 и пустое значение не заданы (component-standards §10) — вопрос продукту",
+    "Button Floating (AID-70) без свойства бейджа: пример на Floating собран обёрткой — встроить бейдж в Floating отдельной задачей"
   ],
   "status": "pending",
   "created": "2026-11-27",
   "author": "sergej",
-  "updated": "2026-11-30"
+  "updated": "2026-12-08"
 }
