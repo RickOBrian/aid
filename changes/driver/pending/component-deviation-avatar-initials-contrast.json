@@ -1,0 +1,25 @@
+{
+  "id": "component-deviation-avatar-initials-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "Avatar",
+  "product": "driver",
+  "standard": "skills/_shared/standards/accessibility.md §3 — контраст обычного текста не ниже 4,5:1 (WCAG AA)",
+  "actual": "Type=Initials: Texts/Primary Light Ind на Pastels/Azure, Subtitles/Subtitle 1 (Roboto Medium 18/24 — обычный текст) — день 3,84:1 (#FFFFFF на #6386A3), ночь 5,12:1 (#FFFFFF на #437299) — проходит. Так в мастере Driver 89:4937.",
+  "reason": "Дизайнер оставил белые буквы, зная цифры (08.12). Не пробел токена: проходящая пара есть.",
+  "recommendation": "Texts/Primary на том же фоне — 4,92/5,12:1; либо белые буквы на Pastels/Morion — 6,44/10,62:1.",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-avatar-initials-contrast.json",
+  "decisions": [
+    {
+      "date": "2026-12-08",
+      "by": "дизайнер frank.daniil, передал arturuxui через Штаб LU",
+      "quote": "в",
+      "about": "Буквы Avatar Initials: вариант «в» — оставить как есть, тогда отход и вопрос PD"
+    }
+  ],
+  "decidedBy": "ждёт PD",
+  "created": "2026-12-08",
+  "author": "arturuxui"
+}

@@ -6,7 +6,7 @@
   "artifact": "Avatar, IconSurface",
   "componentId": "avatar",
   "product": "driver",
-  "changeSummary": "Avatar Driver — развитие (designer-19, issue #487, задача AID-LU-25), флоу figma-library-workflow 0.8.0 §3.1. Мастер `avatar` 89:4931 (Rows): одна ось Type = Photo / No photo / Letters / Icon, все 44×44, без auto layout, без свойств; Web-компонента нет. 20 из 22 экземпляров — Type=Icon как «иконка в цветном круге» (Controls/bar/slider 89:2930 — 16, Rows/line 89:5009 — 4), Photo — 2 (Rows/ActiveOrderClientView 89:4949 растянут до 48, Widgets/instruction/rounded 89:3249 — до 56). Токены мастера на переменных Driver и совпадают с каноном data.ts. По ответам куратора arturuxui 27.10 «1а, 2а, 3а, 4 — оба, 5а, 6а, 7а, 8а»: разделить на Avatar (Photo / Initials / Placeholder) и IconSurface (иконка в круге), bar/slider и line перевести на IconSurface; ось Size 44 / 48 / 56 с таблицей размеров иконки и букв (ряд — за дизайнером); свойства Text initials, Instance swap icon, фото — заливкой слоя image; фон круга IconSurface — фон-токен, не Icons/*; имена Avatar / IconSurface вне группы Rows/; online-бейдж — идеей, не в этой задаче. Вопрос 4 (иконка на пастели ночью: Icons/Primary Light Ind или Icons/Secondary Inverted) — ответ дизайнера получен 07.12: белая в обеих темах (proposal.toneBindings; Corn не подтверждён); на пейдже оба варианта в обеих темах с контрастом — днём на Corn 1.8:1 в любом варианте, ночью белая лучше на Cobalt и Azure, Secondary Inverted — на Corn. Сборка также: auto layout, круг рамкой с радиусом на токене вместо VECTOR, описание сета вместо «label». Аудит — пейдж «👀 Avatar · audit» 460:889, блоки 0–8, день и ночь на 360; мастер не правился. Ответы Standards 30.10 (#506): п.4 — имена Avatar и IconSurface приняты (naming-conventions §4); п.5 — initial 1.0.0: выпущенной версии нет (currentVersion null, release-gate, component-gate); п.8 — lookup фон-токена IconSurface. Lookup 02.11 (data.ts Driver, контраст иконки WCAG 1.4.11, порог 3:1; полупрозрачные иконки — поверх пастели): фон-токены Bg/Tertiary и Bg/Primary Light Ind не проходят (день 1.0–1.32:1); пары «пастель × иконка» — таблица proposal.contrast. Одной иконки на все три пастели в обеих темах нет, но для каждой пастели пара есть: Corn — Icons/Primary Dark Ind 7.72/5.73:1 (Icons/Secondary Dark Ind 3.91/3.52:1); Cobalt — Icons/Primary 4.57/3.78:1, Icons/Primary Light Ind 3.04/3.78:1; Azure — Icons/Primary 3.62/5.12:1, Icons/Primary Light Ind 3.84/5.12:1. Фон остаётся Pastels/*, новый токен не нужен: у IconSurface ось Tone (Corn / Cobalt / Azure) × Size, в каждом тоне фон и иконка привязаны в мастере (proposal.toneBindings) — Corn, Cobalt и Azure → Icons/Primary Light Ind, день и ночь (ответ дизайнера 07.12, вопрос 4); серая подложка Pastels/Concrete — без изменений, Icons/Secondary. На Corn белая иконка 1.80/2.43:1, ниже 3:1: Corn не подтверждён, цифры возвращаются дизайнеру (openQuestions). Текущей версии нет. Заметка о миграции: разделение сета и переименование ломают свойства экземпляров Figma — новые мастеры Avatar и IconSurface, старый avatar 89:4931 — в Archive, замена в bar/slider, line, ActiveOrderClientView, instruction/rounded (§3.9); выпущенной версии нет, поэтому impact initial.",
+  "changeSummary": "Avatar Driver — развитие (designer-19, issue #487, задача AID-LU-25), флоу figma-library-workflow 0.8.0 §3.1. Мастер `avatar` 89:4931 (Rows): одна ось Type = Photo / No photo / Letters / Icon, все 44×44, без auto layout, без свойств; Web-компонента нет. 20 из 22 экземпляров — Type=Icon как «иконка в цветном круге» (Controls/bar/slider 89:2930 — 16, Rows/line 89:5009 — 4), Photo — 2 (Rows/ActiveOrderClientView 89:4949 растянут до 48, Widgets/instruction/rounded 89:3249 — до 56). Токены мастера на переменных Driver и совпадают с каноном data.ts. По ответам куратора arturuxui 27.10 «1а, 2а, 3а, 4 — оба, 5а, 6а, 7а, 8а»: разделить на Avatar (Photo / Initials / Placeholder) и IconSurface (иконка в круге), bar/slider и line перевести на IconSurface; ось Size 44 / 48 / 56 с таблицей размеров иконки и букв (ряд — за дизайнером); свойства Text initials, Instance swap icon, фото — заливкой слоя image; фон круга IconSurface — фон-токен, не Icons/*; имена Avatar / IconSurface вне группы Rows/; online-бейдж — идеей, не в этой задаче. Вопрос 4 (иконка на пастели ночью: Icons/Primary Light Ind или Icons/Secondary Inverted) — ответ дизайнера получен 07.12: белая в обеих темах (proposal.toneBindings); на пейдже оба варианта в обеих темах с контрастом — днём на Corn 1.8:1 в любом варианте, ночью белая лучше на Cobalt и Azure, Secondary Inverted — на Corn. Сборка также: auto layout, круг рамкой с радиусом на токене вместо VECTOR, описание сета вместо «label». Аудит — пейдж «👀 Avatar · audit» 460:889, блоки 0–8, день и ночь на 360; мастер не правился. Ответы Standards 30.10 (#506): п.4 — имена Avatar и IconSurface приняты (naming-conventions §4); п.5 — initial 1.0.0: выпущенной версии нет (currentVersion null, release-gate, component-gate); п.8 — lookup фон-токена IconSurface. Lookup 02.11 (data.ts Driver, контраст иконки WCAG 1.4.11, порог 3:1; полупрозрачные иконки — поверх пастели): фон-токены Bg/Tertiary и Bg/Primary Light Ind не проходят (день 1.0–1.32:1); пары «пастель × иконка» — таблица proposal.contrast. Одной иконки на все три пастели в обеих темах нет, но для каждой пастели пара есть: Corn — Icons/Primary Dark Ind 7.72/5.73:1 (Icons/Secondary Dark Ind 3.91/3.52:1); Cobalt — Icons/Primary 4.57/3.78:1, Icons/Primary Light Ind 3.04/3.78:1; Azure — Icons/Primary 3.62/5.12:1, Icons/Primary Light Ind 3.84/5.12:1. Фон остаётся Pastels/*, новый токен не нужен: у IconSurface ось Tone (Corn / Cobalt / Azure) × Size, в каждом тоне фон и иконка привязаны в мастере (proposal.toneBindings) — Corn, Cobalt и Azure → Icons/Primary Light Ind, день и ночь (ответ дизайнера 07.12, вопрос 4); серая подложка Pastels/Concrete — без изменений, Icons/Secondary. На Corn белая иконка 1.80/2.43:1, ниже 3:1: дизайнер 08.12 оставил белую — отход component-deviation-icon-surface-corn-contrast, ждёт PD. Буквы Avatar Initials днём 3.84:1 при норме 4.5:1, дизайнер 08.12 оставил — отход component-deviation-avatar-initials-contrast, ждёт PD. Текущей версии нет. Заметка о миграции: разделение сета и переименование ломают свойства экземпляров Figma — новые мастеры Avatar и IconSurface, старый avatar 89:4931 — в Archive, замена в bar/slider, line, ActiveOrderClientView, instruction/rounded (§3.9); выпущенной версии нет, поэтому impact initial.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -20,11 +20,23 @@
       "date": "2026-12-07",
       "by": "дизайнер, передал arturuxui через Штаб LU",
       "quote": "Я оставлял коммент для похожего компонента, что иконка должна быть всегд белой в обеих темах. Давай для аватара так же сделаем, кроме случая когда подложка серая, там все окей"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "дизайнер frank.daniil, передал arturuxui через Штаб LU",
+      "quote": "б",
+      "about": "Иконка на Corn: вариант «б» — всё равно белая, тогда отход и вопрос PD"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "дизайнер frank.daniil, передал arturuxui через Штаб LU",
+      "quote": "в",
+      "about": "Буквы Avatar Initials: вариант «в» — оставить как есть, тогда отход и вопрос PD"
     }
   ],
   "openQuestions": [
-    "Corn: белая Icons/Primary Light Ind — 1.80/2.43:1 (день/ночь), ниже 3:1 (accessibility.md §3). Дизайнеру: а) тёмная Icons/Primary Dark Ind, 7.72/5.73:1 — рекомендация; б) белая — тогда запись component-deviation-icon-surface-corn-contrast и вопрос PD",
-    "Avatar Initials, один цвет букв на все размеры: белые на Pastels/Azure днём 3,84:1 при норме 4,5:1. Дизайнеру: а) Texts/Primary (днём тёмные, ночью белые) на том же фоне, 4,92/5,12:1 — рекомендация; б) белые, фон Pastels/Morion, 6,44/10,62:1; в) оставить — тогда запись component-deviation-avatar-initials-contrast и вопрос PD"
+    "PD: принять ли отход component-deviation-icon-surface-corn-contrast — белая иконка на Corn 1,80/2,43:1 при норме 3:1",
+    "PD: принять ли отход component-deviation-avatar-initials-contrast — белые буквы на Azure днём 3,84:1 при норме 4,5:1"
   ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
@@ -96,7 +108,7 @@
       "Avatar Initials: Texts/Primary Light Ind на Pastels/Azure, 18 px Medium — день 3,84:1 при норме 4,5:1 (accessibility.md §3), ночь 5,12:1; так в мастере 89:4937"
     ],
     "iconPairing": {
-      "rule": "Справочно: иконки с контрастом ≥ 3:1 в обеих темах по тону; выбранная дизайнером — в toneBindings (на Corn — вне этого списка, см. openQuestions)",
+      "rule": "Справочно: иконки с контрастом ≥ 3:1 в обеих темах по тону; выбранная дизайнером — в toneBindings (на Corn — вне этого списка, component-deviation-icon-surface-corn-contrast)",
       "Corn": [
         "Icons/Primary Dark Ind",
         "Icons/Secondary Dark Ind"
@@ -171,12 +183,12 @@
       }
     },
     "toneBindings": {
-      "status": "Cobalt и Azure — подтверждены дизайнером 2026-12-07 (decisions); Corn — не подтверждён: ждёт ответа дизайнера с цифрами контраста (openQuestions)",
+      "status": "Белая иконка на всех тонах — выбор дизайнера (decisions, 2026-12-07 и 2026-12-08); Corn — отход от контраста, ждёт PD (component-deviation-icon-surface-corn-contrast)",
       "Corn": {
         "background": "Pastels/Corn",
         "icon": "Icons/Primary Light Ind",
         "contrast": "1.80/2.43",
-        "contrastNote": "Ниже 3:1 днём и ночью — openQuestions"
+        "contrastNote": "Ниже 3:1 днём и ночью — component-deviation-icon-surface-corn-contrast, ждёт PD"
       },
       "Cobalt": {
         "background": "Pastels/Cobalt",
@@ -209,6 +221,6 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "author": "arturuxui"
 }
