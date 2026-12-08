@@ -75,11 +75,24 @@
       "by": "frank.daniil, передал arturuxui через Штаб LU",
       "quote": "новый токен не нужен, подойдет имеющийся Pastels/Rose",
       "about": "Иконка medium/color — оставить розовой",
-      "status": "не применено — расходится с правилом arturuxui «только Icons/*»; исключение решает arturuxui после ответа Standards"
+      "status": "вид сохраняется (розовая), но новыми токенами Icons/* и Strokes/*, не Pastels/Rose — ждёт PD"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Да, порой градиенты могут применяться не только в заливках фонов, но и в иконках и текстах. Градиенты мы делаем стилями, но стопы градиентов — токены, так что все хорошо. Записывай, что там градиент",
+      "about": "Иконка big 89:4192 (motivation_round) остаётся на стиле Gradients/Motivation, стопы Motivation/Step 1 и Motivation/Step 2 — не отклонение и не пробел. Этим же ответом — на вопрос Standards «записать два новых токена и оставить градиент»"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Для Icons нужен новый токен, который будет совпадать значениями с Pastels/Rose, верно я понимаю? Для обводок тоже нужен его аналог?",
+      "about": "medium/color: уточняющий вопрос, Standards подтвердил — токены Icons/* и Strokes/*",
+      "status": "добавление токенов и имена — token-change-gate, ждёт PD"
     }
   ],
   "openQuestions": [
-    "arturuxui после ответа Standards: иконка medium/color на Pastels/Rose (выбор дизайнера 2026-12-08) — исключение из правила «только Icons/*» или новый токен Icons/*; контраст к Bg/Primary 3,9:1 днём и 3,47:1 ночью, scope FRAME_FILL и SHAPE_FILL",
+    "PD, token-change-gate: два новых токена для medium/color одним запросом — Icons/* (иконка) и Strokes/* (обводка), оба со значениями Pastels/Rose: #CC5A87 днём, #BD4B78 ночью; имена решает PD",
     "PD, вопрос 6: токен сильной заливки BadgeCount и BadgeDot (#506)",
     "Куратор arturuxui: reward, notification и остальные вопросы блока 8 (495:3522); мнение дизайнера из комментариев 2026-10-28, не решение: 4б, 6а, 7а, 12а"
   ],
@@ -137,9 +150,8 @@
     "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; в мастерах пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
     "tokenGaps": {
       "fill/counter": "нет сильных заливок статусов: BadgeCount на Fields/Warning, BadgeDot и notification на Icons/Warning — токены не по назначению, Bg/Warning бледный; та же дыра, что bar/slider в #502; в сборке — текущие привязанные токены без хекса; PD — вопрос «сильные заливки статусов Bg/*» (Standards 02.11)",
-      "icon/medium-color": "иконка medium/color 89:4195 на Pastels/Rose, не Icons/* (правило arturuxui 01.12); розового в Icons/* нет; дизайнер 2026-12-08 оставляет Pastels/Rose без нового токена — исключение не решено; до решения привязка прежняя, без хекса",
-      "stroke/medium-color": "обводка medium/color 89:4195 на Pastels/Rose — scope FRAME_FILL и SHAPE_FILL, не Strokes/*; нужен токен Strokes/* с тем же значением, одним запросом с icon/medium-color; scope Pastels/* не расширять (Standards 2026-12-08)",
-      "icon/big": "иконка big 89:4192 залита Gradients/Motivation, не Icons/* (правило arturuxui 01.12); решение не предложено, вопрос arturuxui задаёт Standards (2026-12-08); до решения привязка прежняя",
+      "icon/medium-color": "иконка medium/color 89:4195 на Pastels/Rose, розового в Icons/* нет — нужен новый токен Icons/*, значения Pastels/Rose: #CC5A87 днём, #BD4B78 ночью; имя и добавление — token-change-gate, «да» PD; до него привязка прежняя, без хекса",
+      "stroke/medium-color": "обводка medium/color 89:4195 на Pastels/Rose (scope FRAME_FILL и SHAPE_FILL) — нужен новый токен Strokes/*, значения Pastels/Rose: #CC5A87 днём, #BD4B78 ночью; имя и добавление — token-change-gate, «да» PD; до него привязка прежняя, без хекса; scope Pastels/* не расширять",
       "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора"
     },
     "variants": {
