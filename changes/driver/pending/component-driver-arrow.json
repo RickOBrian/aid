@@ -6,6 +6,10 @@
   "artifact": "Driver Arrow",
   "componentId": "driver-arrow",
   "product": "driver",
+  "taskKey": "AID-LU-29",
+  "issue": 491,
+  "task": "designer-23",
+  "pr": 500,
   "changeSummary": "Компонент Driver Arrow — стрелка положения водителя на иллюстрациях arrow_location из файла иконок (задача AID-LU-29, issue #491). Собран 09.12 на пейдже 🚧 Driver Arrow · construction 863:2283 после публикации иллюстраций arturuxui: набор 863:2300, варианты Size=20 863:2284 и Size=60 863:2292, в каждом экземпляр иконки Arrow, слой outline — Icons/Primary Inverted. Цвет — два свойства INSTANCE_SWAP: Color 20 (в Size=20) и Color 60 (в Size=60), Preferred — шесть иконок своего размера, по умолчанию violet; одно общее свойство невозможно — у свойства набора одно значение по умолчанию, и Size=60 получал иконку 20 (решение arturuxui 09.12). При смене Size цвет сбрасывается на violet. Контейнер дизайнер создаёт сам; рекомендации (72×72 для Size=60, Shadows/Shadow 3, обрезка выключена, вращается только стрелка) — в описании набора и гайде. Гайд — блоки 0–8, 10, 11, секция Changelog · Driver Arrow 866:3407, аудит — секцией Driver Arrow · audit · 2026-12-09 869:4955 на пейдже Archive 619:3734 (протокол 0.10.0 §3.1 п.6). Блок 10 — отчёт ds-component-check 0.3.0 от 09.12 со статусами правок. Driver arrow small 89:5932 уходит в Archive, Route Progress 89:5939 и пин Driver 89:5852 переходят на Driver Arrow (§3.9, таблица — блок 11); поворот вложенной стрелки в экземпляре Figma не переопределяет — задаётся в мастере родителя.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
@@ -59,6 +63,7 @@
       "Пин Driver": "89:5852",
       "Route Progress": "89:5939"
     },
+    "componentKey": "87af1f38540def2a0d4bee64bca06031b4274b0d",
     "iconsFile": {
       "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
       "page": "5653:46",
@@ -93,7 +98,8 @@
   "updated": "2026-12-09",
   "author": "arturuxui",
   "openQuestions": [
-    "Полный прогон ds-component-check — при запросе приёмки"
+    "Первая строка описания набора 863:2300 «Driver Arrow · не опубликовано» без 1.0.0 (§3.3) против скилла ds-component-check §4.2 п.5 и D9; на обложке 869:3494 — «1.0.0 · не опубликовано» — вопрос Standards, блок 10",
+    "Плавный поворот (блок 5, 866:3107): анимация компонента с демо или поведение родителя — вопрос Standards, блок 10"
   ],
   "decisions": [
     {
