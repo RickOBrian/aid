@@ -6,7 +6,7 @@
   "artifact": "Badges",
   "componentId": "badges",
   "product": "driver",
-  "changeSummary": "Семья бейджей Driver — развитие (designer-27, issue #507, номер AID ждёт ai-tasks), платформы — все, флоу figma-library-workflow 0.8.0 §3.1. Девять одиночных мастеров страницы Badges без вариантов, свойств и описаний: small 89:4201 (вход Rows/address), medium/mono 89:4198 (Rows/tarif), medium/color 89:4195 (Rows/options), mini_notification 89:4216 (Tabs 89:5234), без входа — reward 89:4185, big 89:4192, tag 89:4205, notification 89:4209, Counter 89:4214. Код: BadgeCount (Counter) и BadgeDot (mini_notification) — Web в Presentbook, не выпущены; для остальных семи реализаций нет. Отступы, радиусы и шрифты на токенах; хексов-допущений нет. Находки: tag ночью нечитаем — Texts/Secondary Dark Ind (чёрный 54%) на Pastels/Nebula #3E4C45; цифра small на Texts/Tertiary 38% (~2,7:1); красная заливка Counter, notification и mini_notification стоит на токенах поля и иконки (Fields/Warning, Icons/Warning), своего токена заливки нет, Bg/Warning — бледный фон; ночной контраст белого числа 3,2:1 уже записан исключением component-deviation-badge-count-night-contrast; обводка big на Buttons/Secondary; reward — раскладка 360 с локальными фреймами вместо экземпляров; имя big повторяет Buttons/big; в Badges Spec Counter помечен 🚫 при 86 экземплярах в Order. Предложение аудита (14 вопросов блока 8; ответы дизайнера на вопросы 5, 8, 11 — в decisions): small, medium/mono, medium/color, big → один Badge с осями Size S/M/L и Tone Neutral/Mono/Soft/Color; tag → Tag; Counter → BadgeCount, mini_notification → BadgeDot — как в коде; reward — не компонент, а два Badge Size=L; notification — в архив или BadgeCount с хвостом; свойства Label, Icon, Show icon, Show label, у счётчика Value; длинная подпись — одна строка с многоточием; переполнение «99+». Хозяева: Standards — имена, повтор big, токен заливки; дизайнер — tag ночью, контраст small и переполнение (отвечено 2026-12-07 и 2026-12-08); куратор — остальное. Аудит — пейдж «👀 Badges · audit» 495:1119, блоки 0–8, день и ночь на 360; из мастеров бейджей изменён только medium/color — привязки иконки и обводки (2026-12-08); в Rows/options перепривязан экземпляр 89:4970 (2026-12-09). Имена сетов (RickOBrian/aid#506 п.4, naming-conventions §4 — Role + Entity + Qualifier, Role первым, без пробелов): Badge (Role, одиночное слово — базовый элемент семьи, как Comment), Tag, BadgeCount, BadgeDot; нынешние имена мастеров с пробелами, слешами и подчёркиваниями (medium/color, mini_notification) и имя big уходят; канон standaloneNames — #549. Недоступное (#506 п.3): у бейджей своего недоступного состояния нет, компонент неинтерактивен; когда родитель в State=Disabled — либо opacity 40 % на родителе, либо токены продукта Disabled, не оба сразу; 50 % не применяется. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: четыре контурных мастера → Badge с Size и Tone, Counter → BadgeCount, mini_notification → BadgeDot, tag → Tag, reward → два Badge Size=L; ссылки 86 экземпляров Counter в Order и входы Rows/address, Rows/tarif, Rows/options, Tabs 89:5234 перепроверить. Вопросы к куратору arturuxui из блока 8 остаются открытыми.",
+  "changeSummary": "Семья бейджей Driver — развитие (designer-27, issue #507, номер AID ждёт ai-tasks), платформы — все, флоу figma-library-workflow 0.8.0 §3.1. Девять одиночных мастеров страницы Badges без вариантов, свойств и описаний: small 89:4201 (вход Rows/address), medium/mono 89:4198 (Rows/tarif), medium/color 89:4195 (Rows/options), mini_notification 89:4216 (Tabs 89:5234), без входа — reward 89:4185, big 89:4192, tag 89:4205, notification 89:4209, Counter 89:4214. Код: BadgeCount (Counter) и BadgeDot (mini_notification) — Web в Presentbook, не выпущены; для остальных семи реализаций нет. Отступы, радиусы и шрифты на токенах; хексов-допущений нет. Находки: tag ночью нечитаем — Texts/Secondary Dark Ind (чёрный 54%) на Pastels/Nebula #3E4C45; цифра small на Texts/Tertiary 38% (~2,7:1); красная заливка Counter, notification и mini_notification стоит на токенах поля и иконки (Fields/Warning, Icons/Warning), своего токена заливки нет, Bg/Warning — бледный фон; ночной контраст белого числа 3,2:1 уже записан исключением component-deviation-badge-count-night-contrast; обводка big на Buttons/Secondary; reward — раскладка 360 с локальными фреймами вместо экземпляров; имя big повторяет Buttons/big; в Badges Spec Counter помечен 🚫 при 86 экземплярах в Order. Предложение аудита (14 вопросов блока 8; ответы дизайнера на вопросы 5, 8, 11 — в decisions): small, medium/mono, medium/color, big → один Badge с осями Size S/M/L и Tone Neutral/Mono/Soft и пять цветов опции — Option/Option Secondary/Option Tertiary/Option Special/Option Neutral; tag → Tag; Counter → BadgeCount, mini_notification → BadgeDot — как в коде; reward — не компонент, а два Badge Size=L; notification — в архив или BadgeCount с хвостом; свойства Label, Icon, Show icon, Show label, у счётчика Value; длинная подпись — одна строка с многоточием; переполнение «99+». Хозяева: Standards — имена, повтор big, токен заливки; дизайнер — tag ночью, контраст small и переполнение (отвечено 2026-12-07 и 2026-12-08); куратор — остальное. Аудит — пейдж «👀 Badges · audit» 495:1119, блоки 0–8, день и ночь на 360; из мастеров бейджей изменён только medium/color — привязки иконки и обводки (2026-12-08); в Rows/options перепривязан экземпляр 89:4970 (2026-12-09). Имена сетов (RickOBrian/aid#506 п.4, naming-conventions §4 — Role + Entity + Qualifier, Role первым, без пробелов): Badge (Role, одиночное слово — базовый элемент семьи, как Comment), Tag, BadgeCount, BadgeDot; нынешние имена мастеров с пробелами, слешами и подчёркиваниями (medium/color, mini_notification) и имя big уходят; канон standaloneNames — #549. Недоступное (#506 п.3): у бейджей своего недоступного состояния нет, компонент неинтерактивен; когда родитель в State=Disabled — либо opacity 40 % на родителе, либо токены продукта Disabled, не оба сразу; 50 % не применяется. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: четыре контурных мастера → Badge с Size и Tone, Counter → BadgeCount, mini_notification → BadgeDot, tag → Tag, reward → два Badge Size=L; ссылки 86 экземпляров Counter в Order и входы Rows/address, Rows/tarif, Rows/options, Tabs 89:5234 перепроверить. Вопросы к куратору arturuxui из блока 8 остаются открытыми.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -37,7 +37,8 @@
   },
   "relatedTokenChanges": [
     "token-colors-semantic-option-2026-12-08",
-    "token-colors-semantic-option-secondary-2026-12-09"
+    "token-colors-semantic-option-secondary-2026-12-09",
+    "token-colors-semantic-option-pastels-2026-12-09"
   ],
   "reviewRoute": null,
   "sourcePath": null,
@@ -105,12 +106,17 @@
       "quote": "Да, и бронзовый",
       "about": "Ответ на вопрос «Нужны ли бейджам опций другие цвета, кроме розового?»: бронзовый у опции «До двери» (Rows/options, экземпляр 89:4970) сохраняется, для него — токены Icons/* и Strokes/* по образцу Option",
       "status": "токены Icons/Option Secondary и Strokes/Option Secondary опубликованы, PR #777; имена arturuxui подтвердил в чате Token Libraries (передал Token Libraries)"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "Все пять",
+      "about": "Ответ на вопрос «Сколько цветов делаем у бейджа опции?»: Tone Option, Option Secondary, Option Tertiary, Option Special, Option Neutral вместо Tone Color"
     }
   ],
   "openQuestions": [
     "PD, вопрос 6: токен сильной заливки BadgeCount и BadgeDot (#506)",
-    "Куратор arturuxui: reward, notification и остальные вопросы блока 8 (495:3522); мнение дизайнера из комментариев 2026-10-28, не решение: 4б, 6а, 7а, 12а",
-    "Standards: розовая и бронзовая опции — два цвета одного Tone=Color; как разделить в осях Badge (два значения Tone или отдельная ось) — до сборки"
+    "Куратор arturuxui: reward, notification и остальные вопросы блока 8 (495:3522); мнение дизайнера из комментариев 2026-10-28, не решение: 4б, 6а, 7а, 12а"
   ],
   "proposal": {
     "componentName": "Badge",
@@ -138,11 +144,17 @@
       "Icons/Accent",
       "Icons/Option",
       "Icons/Option Secondary",
+      "Icons/Option Tertiary",
+      "Icons/Option Special",
+      "Icons/Option Neutral",
       "Strokes/Primary",
       "Strokes/Secondary",
       "Strokes/Informative",
       "Strokes/Option",
       "Strokes/Option Secondary",
+      "Strokes/Option Tertiary",
+      "Strokes/Option Special",
+      "Strokes/Option Neutral",
       "Pastels/Nebula",
       "Buttons/Secondary",
       "Gradients/Motivation",
@@ -166,7 +178,7 @@
       "radius-10",
       "radius-12"
     ],
-    "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; medium/color Pastels/Rose → Icons/Option (VariableID:1122:95) и Strokes/Option (VariableID:1122:96) файла ouP1hUC4YjVRpfgdvzy3FA — в мастере 89:4195 привязаны 2026-12-08; бронзовая опция (экземпляр 89:4970) — Icons/Option Secondary (VariableID:1140:100) и Strokes/Option Secondary (VariableID:1140:116), привязаны 2026-12-09; в мастерах small и tag пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
+    "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; medium/color Pastels/Rose → Icons/Option (VariableID:1122:95) и Strokes/Option (VariableID:1122:96) файла ouP1hUC4YjVRpfgdvzy3FA — в мастере 89:4195 привязаны 2026-12-08; бронзовая опция (экземпляр 89:4970) — Icons/Option Secondary (VariableID:1140:100) и Strokes/Option Secondary (VariableID:1140:116), привязаны 2026-12-09; Option Tertiary (VariableID:1149:105, 1149:153), Option Special (VariableID:1149:121, 1149:169), Option Neutral (VariableID:1149:137, 1149:185) — Icons и Strokes, PR #779, в бейджах появятся на сборке; в мастерах small и tag пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
     "tokenGaps": {
       "fill/counter": "нет сильных заливок статусов: BadgeCount на Fields/Warning, BadgeDot и notification на Icons/Warning — токены не по назначению, Bg/Warning бледный; та же дыра, что bar/slider в #502; в сборке — текущие привязанные токены без хекса; PD — вопрос «сильные заливки статусов Bg/*» (Standards 02.11)",
       "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора"
@@ -182,7 +194,11 @@
           "Neutral",
           "Mono",
           "Soft",
-          "Color"
+          "Option",
+          "Option Secondary",
+          "Option Tertiary",
+          "Option Special",
+          "Option Neutral"
         ],
         "properties": {
           "Label": "TEXT",
@@ -197,7 +213,7 @@
         },
         "overflow": "больше 99 → «99+» (max 99, как в коде BadgeCount)"
       },
-      "note": "неинтерактивны; недоступность задаёт родитель — opacity 40 % или токены Disabled, не оба (#506 п.3); Tone Neutral — обводка Strokes/Secondary, текст Texts/Secondary, иконка Icons/Secondary (вторичный, small); Mono — обводка Strokes/Primary, текст Texts/Primary (medium/mono); Tag — фон Pastels/Nebula, текст Texts/Primary, иконка Icons/Primary; Tone Color (medium/color) — обводка Strokes/Option, иконка Icons/Option, текст Texts/Primary; бронзовая опция — Strokes/Option Secondary и Icons/Option Secondary, текст Texts/Primary"
+      "note": "неинтерактивны; недоступность задаёт родитель — opacity 40 % или токены Disabled, не оба (#506 п.3); Tone Neutral — обводка Strokes/Secondary, текст Texts/Secondary, иконка Icons/Secondary (вторичный, small); Mono — обводка Strokes/Primary, текст Texts/Primary (medium/mono); Tag — фон Pastels/Nebula, текст Texts/Primary, иконка Icons/Primary; Tone Option (medium/color), Option Secondary, Option Tertiary, Option Special, Option Neutral — обводка Strokes/* и иконка Icons/* того же имени, что у Tone, текст Texts/Primary; в коде имена Tone без пробела: OptionSecondary и далее"
     },
     "unsupportedStates": [
       "Disabled",
