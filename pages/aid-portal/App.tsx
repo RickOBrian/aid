@@ -6,6 +6,7 @@ import { TtmPage } from './TtmPage';
 import { ManagePage } from './ManagePage';
 import { TasksPage } from './TasksPage';
 import { TeamPage } from './TeamPage';
+import { CornerRadiusPage } from './CornerRadiusPage';
 import { RiderColorsPlanPage } from './RiderColorsPlanPage';
 import { TabBarPreviewPage } from './TabBarPreviewPage';
 import { IconsPage } from './IconsPage';
@@ -180,6 +181,15 @@ export function App() {
     return (
       <ProductAccentScope productId="rider">
         <RiderColorsPlanPage />
+      </ProductAccentScope>
+    );
+  }
+
+  // Стенд концентрических скруглений Rider (AID-153, presentbook-16): только по прямой ссылке.
+  if (managePath === '/rider/preview/corner-radius') {
+    return (
+      <ProductAccentScope productId="rider">
+        <CornerRadiusPage />
       </ProductAccentScope>
     );
   }
