@@ -119,10 +119,16 @@
       "quote": "Рекомендации аудита",
       "about": "Блок 8, вопрос 4 (reward) → а: не компонент, два Badge Size=L; вопрос 9 (notification) → а: в архив, событие показывает BadgeCount",
       "replaces": "мнение frank.daniil 2026-10-28 на блоке 8.1 (503:1350) к вопросу 4: «Б» (комментарий 1985182229); к вопросу 9 ответа дизайнера не было"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Да, заводим",
+      "about": "Вопрос 6: заливка BadgeCount, BadgeDot и notification — новый токен Bg/Warning Solid #D62347 day/night, FRAME_FILL+SHAPE_FILL, Driver Colors/Semantic, без PD"
     }
   ],
   "openQuestions": [
-    "PD, вопрос 6: токен сильной заливки BadgeCount и BadgeDot (#506)",
+    "Вопрос 6: ждём публикации Bg/Warning Solid (Token Libraries, 1.17.0 после #779)",
     "Куратор arturuxui: вопросы блока 8 (495:3522) 1, 2, 3, 7, 10, 12, 13, 14 (reward и notification решены 2026-12-09); мнение дизайнера из комментариев 2026-10-28, не решение: 6а, 7а, 12а"
   ],
   "proposal": {
