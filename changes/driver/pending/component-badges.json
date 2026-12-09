@@ -43,7 +43,7 @@
   "status": "pending",
   "created": "2026-10-28",
   "author": "arturuxui",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "decisions": [
     {
       "date": "2026-12-07",
@@ -97,11 +97,18 @@
       "by": "arturuxui, в чате Штаба LU (передал Штаб)",
       "quote": "Не надо спрашивать — такие решения о добавлении, удалении или изменении токенов и стилей могу принимать и я, так как мы тут с ним равны. Если решили добавлять токены, то делай",
       "about": "Два токена для medium/color добавляются без вопроса PD. Имена Icons/Option и Strokes/Option arturuxui подтвердил в чате Token Libraries (передал Token Libraries)"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "Да, и бронзовый",
+      "about": "Ответ на вопрос «Нужны ли бейджам опций другие цвета, кроме розового?»: бронзовый у опции «До двери» (Rows/options, экземпляр 89:4970) сохраняется, для него — токены Icons/* и Strokes/* по образцу Option"
     }
   ],
   "openQuestions": [
     "PD, вопрос 6: токен сильной заливки BadgeCount и BadgeDot (#506)",
-    "Куратор arturuxui: reward, notification и остальные вопросы блока 8 (495:3522); мнение дизайнера из комментариев 2026-10-28, не решение: 4б, 6а, 7а, 12а"
+    "Куратор arturuxui: reward, notification и остальные вопросы блока 8 (495:3522); мнение дизайнера из комментариев 2026-10-28, не решение: 4б, 6а, 7а, 12а",
+    "Standards: розовая и бронзовая опции — два цвета одного Tone=Color; как разделить в осях Badge (два значения Tone или отдельная ось) — до сборки"
   ],
   "proposal": {
     "componentName": "Badge",
@@ -158,7 +165,9 @@
     "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; medium/color Pastels/Rose → Icons/Option (VariableID:1122:95) и Strokes/Option (VariableID:1122:96) файла ouP1hUC4YjVRpfgdvzy3FA — в мастере 89:4195 привязаны 2026-12-08; в мастерах small и tag пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
     "tokenGaps": {
       "fill/counter": "нет сильных заливок статусов: BadgeCount на Fields/Warning, BadgeDot и notification на Icons/Warning — токены не по назначению, Bg/Warning бледный; та же дыра, что bar/slider в #502; в сборке — текущие привязанные токены без хекса; PD — вопрос «сильные заливки статусов Bg/*» (Standards 02.11)",
-      "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора"
+      "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора",
+      "icon/option-bronze": "иконка бронзовой опции 89:4970 на Pastels/Bronze, не Icons/* — нужен новый токен Icons/*, значения Pastels/Bronze: #A37B5B днём, #996843 ночью (контраст к Bg/Primary 3,79:1 и 3,45:1 при норме 3:1); имя — token-change-gate, решает arturuxui; до токена привязка прежняя, без хекса",
+      "stroke/option-bronze": "обводка бронзовой опции 89:4970 на Pastels/Bronze (scope FRAME_FILL и SHAPE_FILL) — нужен новый токен Strokes/*, значения Pastels/Bronze: #A37B5B днём, #996843 ночью (контраст к Bg/Primary 3,79:1 и 3,45:1 при норме 3:1); имя — token-change-gate, решает arturuxui; до токена привязка прежняя, без хекса"
     },
     "variants": {
       "Badge": {
