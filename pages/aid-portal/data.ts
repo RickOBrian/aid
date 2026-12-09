@@ -386,13 +386,31 @@ const iconsRows: SemanticColorRow[] = [
     name: 'Option',
     day: { hex: '#CC5A87', opacity: 100 },
     night: { hex: '#BD4B78', opacity: 100 },
-    description: 'Для иконок опций заказа. Например, «Детское кресло».',
+    description: 'Специфическое применение: только иконки опций заказа. Например, «Детское кресло».',
   },
   {
     name: 'Option Secondary',
     day: { hex: '#A37B5B', opacity: 100 },
     night: { hex: '#996843', opacity: 100 },
-    description: 'Для иконок опций заказа, второй цвет. Например, «До двери».',
+    description: 'Специфическое применение: только иконки опций заказа. Например, «До двери».',
+  },
+  {
+    name: 'Option Tertiary',
+    day: { hex: '#6386A3', opacity: 100 },
+    night: { hex: '#437299', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, банковская карта и самолёт.',
+  },
+  {
+    name: 'Option Special',
+    day: { hex: '#6997CC', opacity: 100 },
+    night: { hex: '#5C86B8', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, автобусная полоса.',
+  },
+  {
+    name: 'Option Neutral',
+    day: { hex: '#4D4D5C', opacity: 100 },
+    night: { hex: '#818199', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, «Не курить».',
   },
 ];
 
@@ -461,13 +479,31 @@ const strokesRows: SemanticColorRow[] = [
     name: 'Option',
     day: { hex: '#CC5A87', opacity: 100 },
     night: { hex: '#BD4B78', opacity: 100 },
-    description: 'Для обводок опций заказа. Например, «Детское кресло».',
+    description: 'Специфическое применение: только обводки бейджей опций заказа. Например, «Детское кресло».',
   },
   {
     name: 'Option Secondary',
     day: { hex: '#A37B5B', opacity: 100 },
     night: { hex: '#996843', opacity: 100 },
-    description: 'Для обводок опций заказа, второй цвет. Например, «До двери».',
+    description: 'Специфическое применение: только обводки бейджей опций заказа. Например, «До двери».',
+  },
+  {
+    name: 'Option Tertiary',
+    day: { hex: '#6386A3', opacity: 100 },
+    night: { hex: '#437299', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. В паре с Icons/Option Tertiary.',
+  },
+  {
+    name: 'Option Special',
+    day: { hex: '#6997CC', opacity: 100 },
+    night: { hex: '#5C86B8', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. В паре с Icons/Option Special.',
+  },
+  {
+    name: 'Option Neutral',
+    day: { hex: '#4D4D5C', opacity: 100 },
+    night: { hex: '#818199', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. В паре с Icons/Option Neutral.',
   },
 ];
 
