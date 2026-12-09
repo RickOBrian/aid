@@ -65,7 +65,7 @@
       "date": "2026-12-08",
       "by": "frank.daniil, передал arturuxui через Штаб LU",
       "quote": "а",
-      "about": "Вопрос 5: tag — Texts/Primary и Icons/Primary",
+      "about": "Вопрос 5: tag — Texts/Primary и Icons/Primary. Ответ на вопрос из openQuestions этой записи до коммита ea2d7b1e (2026-12-08): «а) Texts/Primary и Icons/Primary … б) Texts/Secondary и Icons/Secondary»; на пейдже 8.1 (503:1706) Primary — вариант б",
       "replaces": "«да» 2026-12-07 на вопрос 5"
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "date": "2026-12-09",
-      "by": "arturuxui, куратор",
+      "by": "arturuxui, куратор, в чате Badges",
       "quote": "Рекомендации аудита",
       "about": "Блок 8, вопрос 4 (reward) → а: не компонент, два Badge Size=L; вопрос 9 (notification) → а: в архив, событие показывает BadgeCount",
       "replaces": "мнение frank.daniil 2026-10-28 на блоке 8.1 (503:1350) к вопросу 4: «Б» (комментарий 1985182229); к вопросу 9 ответа дизайнера не было"
