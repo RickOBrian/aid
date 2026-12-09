@@ -90,7 +90,20 @@
           "checkedTrue": "Icons/Primary",
           "checkedFalse": "Icons/Secondary"
         },
-        "contrastNote": "Checked=False на Controls/Accent — около 4,6:1 днём и ночью"
+        "contrastNote": "Checked=False на Controls/Accent — около 4,6:1 днём и ночью",
+        "behavior": "переключение заблокировано, Checked не меняется до конца ожидания; трек — по Checked (анкета 27.10, 1а)",
+        "a11y": "роль switch и значение Checked прежние; занято: aria-busy=\"true\" / iOS accessibilityValue «загрузка» + updatesFrequently / Compose semantics stateDescription «загрузка»; подпись для скринридера не меняется; loader скрыт от скринридера (aria-hidden, accessibilityHidden, invisibleToUser)",
+        "animation": {
+          "property": "rotation 0→360° слоя loader",
+          "easing": "linear",
+          "repeat": "infinite",
+          "duration": "нет токена — пробел loading-spinner-cycle (заведён в Button #498, общий со Spinner #712), ждёт PD",
+          "reducedMotion": "без вращения, loader статичен"
+        },
+        "appliesTo": [
+          "Checked=True",
+          "Checked=False"
+        ]
       }
     },
     "tokenGaps": [
