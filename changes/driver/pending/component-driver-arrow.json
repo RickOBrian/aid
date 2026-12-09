@@ -41,7 +41,12 @@
       "day",
       "night"
     ],
-    "masterDescriptionBeforeRelease": "Driver Arrow · не опубликовано"
+    "masterDescriptionBeforeRelease": "Driver Arrow · не опубликовано",
+    "codeNote": "В коде одно свойство color (violet | violet_3d | green | red | blue | gray) и size (20 | 60). Два свойства Color 20 и Color 60 — ограничение Figma, в API не переносятся.",
+    "findings": [
+      "Блок 8: Route Progress — временная копия (отсоединённый вариант 50 %) до миграции Route Progress (§3.9); после миграции заменить настоящим экземпляром, поворот стрелки — в его мастере (Standards 09.12)",
+      "figma.auditPage 460:2122 пуст; после удаления пейджа по слову arturuxui — заменить на секцию 869:4955 (Standards 09.12)"
+    ]
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
