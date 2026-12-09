@@ -44,13 +44,12 @@
     "masterDescriptionBeforeRelease": "Driver Arrow · не опубликовано",
     "codeNote": "В коде одно свойство color (violet | violet_3d | green | red | blue | gray) и size (20 | 60). Два свойства Color 20 и Color 60 — ограничение Figma, в API не переносятся.",
     "findings": [
-      "Блок 8: Route Progress — временная копия (отсоединённый вариант 50 %) до миграции Route Progress (§3.9); после миграции заменить настоящим экземпляром, поворот стрелки — в его мастере (Standards 09.12)",
-      "figma.auditPage 460:2122 пуст; аудит перенесён в Archive секцией 869:4955 (09.12). После удаления пейджа по слову arturuxui — auditPage убрать, остаётся auditSection (Standards 09.12)"
+      "Блок 8: Route Progress — временная копия (отсоединённый вариант 50 %) до миграции Route Progress (§3.9); после миграции заменить настоящим экземпляром, поворот стрелки — в его мастере (Standards 09.12)"
     ]
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "460:2122",
+    "auditPage": null,
     "componentPage": "194:3106",
     "components": {
       "Driver Arrow": "863:2300",
@@ -94,7 +93,6 @@
   "updated": "2026-12-09",
   "author": "arturuxui",
   "openQuestions": [
-    "Пустой пейдж 👀 Driver Arrow · audit 460:2122 — удалить после сверки (§3.1 п.6), по слову arturuxui",
     "Полный прогон ds-component-check — при запросе приёмки"
   ],
   "decisions": [
@@ -115,6 +113,12 @@
       "by": "arturuxui (ответ в чате 💠 Driver Arrow)",
       "quote": "Color 20 ／ Color 60",
       "about": "Цвет — два свойства INSTANCE_SWAP: Color 20 у Size=20 и Color 60 у Size=60, вместо одного Color (одно свойство набора ставило Size=60 иконку 20); вариантом Color не делать"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "Удаляй, только ссылку в сборке сделай на секцию Driver Arrow · audit» на странице архива",
+      "about": "Пустой пейдж 👀 Driver Arrow · audit 460:2122 удалён; ссылка «Аудит — для истории →» на обложке сборки ведёт на секцию 869:4955 в Archive 619:3734"
     }
   ]
 }

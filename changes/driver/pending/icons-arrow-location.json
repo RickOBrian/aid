@@ -16,7 +16,7 @@
   },
   "proposal": {
     "iconName": "arrow_location",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Driver arrow small 89:5932; аудит 460:2122, варианты рядом 506:5723; целевой файл — иконки Driver AwRpEGfyeNjRbZP8KGG1wy",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Driver arrow small 89:5932; аудит — секция 869:4955 в Archive 619:3734, варианты рядом 506:5723; целевой файл — иконки Driver AwRpEGfyeNjRbZP8KGG1wy",
     "tokensCurrent": [
       "Icons/Accent",
       "Strokes/Primary Inverted"
@@ -94,7 +94,9 @@
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "460:2122",
+    "auditPage": null,
+    "auditSection": "869:4955",
+    "archivePage": "619:3734",
     "componentPage": "194:3106",
     "components": {
       "Driver arrow small": "89:5932"
