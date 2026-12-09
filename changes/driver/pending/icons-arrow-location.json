@@ -77,7 +77,7 @@
     }
   },
   "relatedTokenChanges": [
-    "changes/driver/pending/token-gradients-arrow-location.json"
+    "token-gradients-arrow-location"
   ],
   "reviewRoute": null,
   "sourcePath": null,

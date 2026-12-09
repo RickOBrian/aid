@@ -16,21 +16,78 @@
   },
   "proposal": {
     "variables": [
-      { "name": "Arrow Location/Bottom/Step 1", "position": 0, "day": "#C166F9", "night": "#C166F9" },
-      { "name": "Arrow Location/Bottom/Step 2", "position": 100, "day": "#9542FF", "night": "#9542FF" },
-      { "name": "Arrow Location/Top/Step 1", "position": 0, "day": "#7941C0", "night": "#7941C0" },
-      { "name": "Arrow Location/Top/Step 2", "position": 100, "day": "#8526FF", "night": "#8526FF" },
-      { "name": "Arrow Location/Left/Step 1", "position": 0, "day": "#6203DC", "night": "#6203DC" },
-      { "name": "Arrow Location/Left/Step 2", "position": 100, "day": "#9937FB", "night": "#9937FB" }
+      {
+        "name": "Arrow Location/Bottom/Step 1",
+        "position": 0,
+        "day": "#C166F9",
+        "night": "#C166F9"
+      },
+      {
+        "name": "Arrow Location/Bottom/Step 2",
+        "position": 100,
+        "day": "#9542FF",
+        "night": "#9542FF"
+      },
+      {
+        "name": "Arrow Location/Top/Step 1",
+        "position": 0,
+        "day": "#7941C0",
+        "night": "#7941C0"
+      },
+      {
+        "name": "Arrow Location/Top/Step 2",
+        "position": 100,
+        "day": "#8526FF",
+        "night": "#8526FF"
+      },
+      {
+        "name": "Arrow Location/Left/Step 1",
+        "position": 0,
+        "day": "#6203DC",
+        "night": "#6203DC"
+      },
+      {
+        "name": "Arrow Location/Left/Step 2",
+        "position": 100,
+        "day": "#9937FB",
+        "night": "#9937FB"
+      }
     ],
     "variablesNote": "Коллекция gradients, скрыты от публикации, scopes ALL_SCOPES — как у остальных переменных коллекции",
     "styles": [
-      { "name": "Gradients/Arrow Location/Bottom", "type": "GRADIENT_RADIAL", "stops": ["Arrow Location/Bottom/Step 1", "Arrow Location/Bottom/Step 2"], "transformFrom": "89:5936" },
-      { "name": "Gradients/Arrow Location/Top", "type": "GRADIENT_RADIAL", "stops": ["Arrow Location/Top/Step 1", "Arrow Location/Top/Step 2"], "transformFrom": "89:5937" },
-      { "name": "Gradients/Arrow Location/Left", "type": "GRADIENT_RADIAL", "stops": ["Arrow Location/Left/Step 1", "Arrow Location/Left/Step 2"], "transformFrom": "89:5938" }
+      {
+        "name": "Gradients/Arrow Location/Bottom",
+        "type": "GRADIENT_RADIAL",
+        "stops": [
+          "Arrow Location/Bottom/Step 1",
+          "Arrow Location/Bottom/Step 2"
+        ],
+        "transformFrom": "89:5936"
+      },
+      {
+        "name": "Gradients/Arrow Location/Top",
+        "type": "GRADIENT_RADIAL",
+        "stops": [
+          "Arrow Location/Top/Step 1",
+          "Arrow Location/Top/Step 2"
+        ],
+        "transformFrom": "89:5937"
+      },
+      {
+        "name": "Gradients/Arrow Location/Left",
+        "type": "GRADIENT_RADIAL",
+        "stops": [
+          "Arrow Location/Left/Step 1",
+          "Arrow Location/Left/Step 2"
+        ],
+        "transformFrom": "89:5938"
+      }
     ],
     "appliesTo": "грани экземпляров arrow_location в файле компонентов: face-top, face-bottom, face-left",
-    "modes": ["day", "night"],
+    "modes": [
+      "day",
+      "night"
+    ],
     "confidence": "high"
   },
   "figma": {
@@ -39,10 +96,16 @@
     "changelogTable": "352:204",
     "source": {
       "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-      "nodes": ["89:5936", "89:5937", "89:5938"]
+      "nodes": [
+        "89:5936",
+        "89:5937",
+        "89:5938"
+      ]
     }
   },
-  "relatedTokenChanges": ["changes/driver/pending/icons-arrow-location.json"],
+  "relatedTokenChanges": [
+    "icons-arrow-location"
+  ],
   "reviewRoute": "/tokens/gradients",
   "sourcePath": "pages/aid-portal/gradientsData.ts",
   "status": "pending",
