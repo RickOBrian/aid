@@ -29,7 +29,9 @@
   },
   "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
   "sourcePath": "pages/aid-portal/data.ts",
-  "status": "pending",
+  "status": "released",
   "created": "2026-12-09",
-  "author": "arturuxui"
+  "author": "arturuxui",
+  "releasedVersion": "1.15.0",
+  "released": "2026-12-09"
 }
