@@ -68,6 +68,11 @@ export function isStepStatus(value: unknown): value is StepStatus {
   return typeof value === 'string' && (STEP_STATUSES as string[]).includes(value);
 }
 
+/** Страница портала (`/rider/preview/…`): открывается в той же вкладке, адрес — через `withBase()`. */
+export function isInternalUrl(url: string): boolean {
+  return url.startsWith('/') && !url.startsWith('//');
+}
+
 /** Ссылка на страницу Figma: node-id через дефис, без параметра t=. */
 export function figmaUrl(fileKey: string, nodeId?: string): string {
   const base = `https://www.figma.com/design/${fileKey}/`;
@@ -100,7 +105,7 @@ export function validatePlan(plan: RiderColorsPlan): string[] {
       if (!s[key]?.trim()) errors.push(`${s.id}: пусто поле ${key}`);
     }
     for (const l of s.links ?? []) {
-      if (!/^https:\/\//.test(l.url)) errors.push(`${s.id}: ссылка «${l.label}» не https`);
+      if (!/^https:\/\//.test(l.url) && !isInternalUrl(l.url)) errors.push(`${s.id}: ссылка «${l.label}» не https и не страница портала`);
       if (/[?&]t=/.test(l.url)) errors.push(`${s.id}: ссылка «${l.label}» с параметром t=`);
     }
   });
