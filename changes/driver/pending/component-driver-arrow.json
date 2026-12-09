@@ -9,7 +9,7 @@
   "changeSummary": "Компонент Driver Arrow — стрелка положения водителя на иллюстрациях arrow_location из файла иконок (задача AID-LU-29, issue #491). Решение arturuxui 09.12: варианты Size=20 и Size=60; цвет — свойство INSTANCE_SWAP с Preferred-значениями (6 иконок своего размера); контейнер дизайнер создаёт сам, рекомендации по размеру контейнера и тени — в описании и гайде Driver Arrow. Сборка — после публикации иллюстраций arturuxui (план 09.12, шаг Б). Driver arrow small 89:5932 уходит в Archive, Route Progress 89:5939 и пин Driver 89:5852 переходят на Driver Arrow (§3.9).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
-  "proposedVersion": null,
+  "proposedVersion": "1.0.0",
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
@@ -38,7 +38,8 @@
     "modes": [
       "day",
       "night"
-    ]
+    ],
+    "masterDescriptionBeforeRelease": "Driver Arrow · не опубликовано"
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",

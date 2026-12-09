@@ -11,7 +11,7 @@
   "status": "temporary",
   "reviewAt": "release",
   "pendingRef": "changes/driver/pending/component-deviation-arrow-location-faces.json",
-  "decidedBy": "arturuxui, 2026-11-09; ждёт PD, #566",
+  "decidedBy": "arturuxui, 2026-11-09; 2026-12-09 отход расширен на 12 иконок решением arturuxui: «Вариации цветов тоже делаем внутри файла иконок, и делаем их пропсом в компоненте Driver Arrow с Preferred значениями» — хексы green, red, blue, gray и violet_3d опираются на него; ждёт PD, #566",
   "created": "2026-11-09",
   "updated": "2026-12-09",
   "author": "arturuxui"
