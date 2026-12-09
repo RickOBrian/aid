@@ -6,7 +6,7 @@
   "artifact": "Driver Arrow",
   "componentId": "driver-arrow",
   "product": "driver",
-  "changeSummary": "Компонент Driver Arrow — стрелка положения водителя на иллюстрациях arrow_location из файла иконок (задача AID-LU-29, issue #491). Решение arturuxui 09.12: варианты Size=20 и Size=60; цвет — свойство INSTANCE_SWAP с Preferred-значениями (6 иконок своего размера); контейнер дизайнер создаёт сам, рекомендации по размеру контейнера и тени — в описании и гайде Driver Arrow. Сборка — после публикации иллюстраций arturuxui (план 09.12, шаг Б). Driver arrow small 89:5932 уходит в Archive, Route Progress 89:5939 и пин Driver 89:5852 переходят на Driver Arrow (§3.9).",
+  "changeSummary": "Компонент Driver Arrow — стрелка положения водителя на иллюстрациях arrow_location из файла иконок (задача AID-LU-29, issue #491). Собран 09.12 на пейдже 🚧 Driver Arrow · construction 863:2283 после публикации иллюстраций arturuxui: набор 863:2300, варианты Size=20 863:2284 и Size=60 863:2292, в каждом экземпляр иконки Arrow, слой outline — Icons/Primary Inverted. Цвет — два свойства INSTANCE_SWAP: Color 20 (в Size=20) и Color 60 (в Size=60), Preferred — шесть иконок своего размера, по умолчанию violet; одно общее свойство невозможно — у свойства набора одно значение по умолчанию, и Size=60 получал иконку 20 (решение arturuxui 09.12). При смене Size цвет сбрасывается на violet. Контейнер дизайнер создаёт сам; рекомендации (72×72 для Size=60, Shadows/Shadow 3, обрезка выключена, вращается только стрелка) — в описании набора и гайде. Гайд — блоки 0–8, 10, 11, секция Changelog · Driver Arrow 866:3407, аудит перенесён секцией Driver Arrow · audit 869:4955. Driver arrow small 89:5932 уходит в Archive, Route Progress 89:5939 и пин Driver 89:5852 переходят на Driver Arrow (§3.9, таблица — блок 11); поворот вложенной стрелки в экземпляре Figma не переопределяет — задаётся в мастере родителя.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -23,7 +23,9 @@
       ]
     },
     "properties": {
-      "Color": "INSTANCE_SWAP; Preferred для Size=20 — arrow_location_<violet|violet_3d|green|red|blue|gray>_20, для Size=60 — те же _60; по умолчанию violet"
+      "Color 20": "INSTANCE_SWAP, только в Size=20; Preferred — arrow_location_<violet|violet_3d|green|red|blue|gray>_20; по умолчанию violet",
+      "Color 60": "INSTANCE_SWAP, только в Size=60; Preferred — те же _60; по умолчанию violet",
+      "note": "при смене Size цвет сбрасывается на violet — выставить заново"
     },
     "outline": "слой outline у экземпляра иконки — Icons/Primary Inverted (день #FFFFFF, ночь #2D2C2E), имя слоя не менять",
     "containerNote": "Контейнер с тенью не вращается, вращается стрелка (решение 09.12). Рекомендация для Size=60: контейнер 72×72, тень Shadows/Shadow 3 (0/4, размытие 12, чёрный 16 %), обрезка содержимого выключена; для Size=20 — по месту, в описание и гайд.",
@@ -46,6 +48,9 @@
     "auditPage": "460:2122",
     "componentPage": "194:3106",
     "components": {
+      "Driver Arrow": "863:2300",
+      "Driver Arrow · Size=20": "863:2284",
+      "Driver Arrow · Size=60": "863:2292",
       "Driver arrow small (старый)": "89:5932",
       "Пин Driver": "89:5852",
       "Route Progress": "89:5939"
@@ -54,7 +59,25 @@
       "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
       "page": "5653:46",
       "section": "5654:46"
-    }
+    },
+    "constructionPage": "863:2283",
+    "auditSection": "869:4955",
+    "guideSection": "866:2913",
+    "changelogSection": "866:3407",
+    "guideBlocks": {
+      "0": "869:3494",
+      "1": "866:2915",
+      "2": "866:3104",
+      "3": "866:3105",
+      "4": "866:3106",
+      "5": "866:3107",
+      "6": "866:3108",
+      "7": "866:3109",
+      "8": "866:3110",
+      "10": "869:3584",
+      "11": "869:3696"
+    },
+    "masterSection": "863:2300"
   },
   "relatedTokenChanges": [],
   "reviewRoute": null,
@@ -65,7 +88,8 @@
   "updated": "2026-12-09",
   "author": "arturuxui",
   "openQuestions": [
-    "Сборка — после публикации иллюстраций Illustrations/Wilhelm (ждёт arturuxui)"
+    "Пустой пейдж 👀 Driver Arrow · audit 460:2122 — удалить после сверки (§3.1 п.6), по слову arturuxui",
+    "Полный прогон ds-component-check — при запросе приёмки"
   ],
   "decisions": [
     {
@@ -79,6 +103,12 @@
       "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
       "quote": "Вверх",
       "about": "Обе иконки смотрят вверх (как пин); 20×20 повёрнута на 90° против прежней; в Route Progress при замене экземпляра — поворот 90°"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ в чате 💠 Driver Arrow)",
+      "quote": "Color 20 ／ Color 60",
+      "about": "Цвет — два свойства INSTANCE_SWAP: Color 20 у Size=20 и Color 60 у Size=60, вместо одного Color (одно свойство набора ставило Size=60 иконку 20); вариантом Color не делать"
     }
   ]
 }
