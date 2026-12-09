@@ -122,6 +122,15 @@
         },
         "need": "≥ 3:1 днём и ночью (нетекстовый элемент: accessibility.md, UI components & graphics, Non-text contrast)",
         "route": "token-change-gate, решение PD; хекс не ставится"
+      },
+      {
+        "id": "loading-spinner-cycle",
+        "role": "время цикла loader (состояние Loading)",
+        "kind": "motion / duration",
+        "riderAnalog": "Duration/Loop",
+        "value": null,
+        "decision": "PD — через token-change-gate, общий с Button #498 и Spinner #712",
+        "source": "Standards, сверка #484 09.12"
       }
     ]
   },
