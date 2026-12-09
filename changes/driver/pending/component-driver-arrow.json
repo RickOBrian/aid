@@ -1,0 +1,83 @@
+{
+  "id": "component-driver-arrow",
+  "type": "component",
+  "changeType": "added",
+  "taskType": "create",
+  "artifact": "Driver Arrow",
+  "componentId": "driver-arrow",
+  "product": "driver",
+  "changeSummary": "Компонент Driver Arrow — стрелка положения водителя на иллюстрациях arrow_location из файла иконок (задача AID-LU-29, issue #491). Решение arturuxui 09.12: варианты Size=20 и Size=60; цвет — свойство INSTANCE_SWAP с Preferred-значениями (6 иконок своего размера); контейнер дизайнер создаёт сам, рекомендации по размеру контейнера и тени — в описании и гайде Driver Arrow. Сборка — после публикации иллюстраций arturuxui (план 09.12, шаг Б). Driver arrow small 89:5932 уходит в Archive, Route Progress 89:5939 и пин Driver 89:5852 переходят на Driver Arrow (§3.9).",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "Driver Arrow — стрелка положения водителя: Size 20 и 60, цвет иконкой arrow_location с Preferred-значениями; направление задаёт родитель"
+  },
+  "proposal": {
+    "variants": {
+      "Size": [
+        "20",
+        "60"
+      ]
+    },
+    "properties": {
+      "Color": "INSTANCE_SWAP; Preferred для Size=20 — arrow_location_<violet|violet_3d|green|red|blue|gray>_20, для Size=60 — те же _60; по умолчанию violet"
+    },
+    "outline": "слой outline у экземпляра иконки — Icons/Primary Inverted (день #FFFFFF, ночь #2D2C2E), имя слоя не менять",
+    "containerNote": "Контейнер с тенью не вращается, вращается стрелка (решение 09.12). Рекомендация для Size=60: контейнер 72×72, тень Shadows/Shadow 3 (0/4, размытие 12, чёрный 16 %), обрезка содержимого выключена; для Size=20 — по месту, в описание и гайд.",
+    "unsupportedStates": [
+      "Pressed",
+      "Hovered",
+      "Focused",
+      "Disabled"
+    ],
+    "unsupportedStatesNote": "декоративный неинтерактивный индикатор; серый цвет — состояние пина Disabled, а не состояние компонента",
+    "a11y": "декоративная: скрыта от экранного диктора, положение озвучивает родитель",
+    "modes": [
+      "day",
+      "night"
+    ]
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": "460:2122",
+    "componentPage": "194:3106",
+    "components": {
+      "Driver arrow small (старый)": "89:5932",
+      "Пин Driver": "89:5852",
+      "Route Progress": "89:5939"
+    },
+    "iconsFile": {
+      "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
+      "page": "5653:46",
+      "section": "5654:46"
+    }
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "status": "pending",
+  "deviationRef": "changes/driver/pending/component-deviation-arrow-location-faces.json",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "author": "arturuxui",
+  "openQuestions": [
+    "Сборка — после публикации иллюстраций Illustrations/Wilhelm (ждёт arturuxui)"
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "будет две иконки 20×20 и 60×60, с соответствующими вариантами компонента. Вариации цветов тоже делаем внутри файла иконок, и делаем их пропсом в компоненте Driver Arrow с Preferred значениями. Контейнер дизайнер создаёт сам, а рекомендации по его размерам и конкретной тени пишем в описание и гайды компонента Driver Arrow.",
+      "about": "Иконки 20 и 60, цвета — в файле иконок, свойство цвета в компоненте Driver Arrow с Preferred; контейнер и тень — в описании и гайде"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "Вверх",
+      "about": "Обе иконки смотрят вверх (как пин); 20×20 повёрнута на 90° против прежней; в Route Progress при замене экземпляра — поворот 90°"
+    }
+  ]
+}
