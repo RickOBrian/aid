@@ -1,0 +1,227 @@
+{
+  "id": "icons-arrow-location",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Illustrations/Wilhelm",
+  "collectionName": "illustrations",
+  "product": "driver",
+  "changeSummary": "Иллюстрации arrow_location — стрелка положения водителя (задача AID-LU-29, issue #491). Текущее состояние: артефакт Illustrations/Wilhelm в файле иконок Driver AwRpEGfyeNjRbZP8KGG1wy — страница Illustrations 5653:46, секция 5654:46, 12 мастеров arrow_location_<violet|violet_3d|green|red|blue|gray>_<20|60> (5 цветов состояний пина и фиолетовая 3D; размеры 20×20 и 60×60), все смотрят вверх, свойств и вариантов нет. Слои мастера: outline (#FFFFFF без переменной, контур в кривых — обводка 1 px у 20 и 2 px у 60 вне силуэта) и группа faces (mask + face-right / face-left / face-bottom, радиальные градиенты на хексах — отход component-deviation-arrow-location-faces, ждёт PD в #566). Цвет обводки по теме даёт Icons/Primary Inverted (день #FFFFFF, ночь #2D2C2E, только заливка фигуры) на слое outline у экземпляра в файле компонентов; имя слоя outline не менять. Грани одинаковые днём и ночью — ассет на цвет и размер один. Поворот задаёт родитель (компонент Driver Arrow, запись component-driver-arrow); тень — на неповорачиваемом контейнере (usageNote). Версия — initial 1.0.0; таблица «Changelog · Illustrations» 5655:156, строка 1.0.0 «Добавлено»; опубликовано 09.12; в таблице дата 2026-12-09, автор arturuxui; JSON-чейнжлог tokens/driver-illustrations-changelog.json (1.0.0) заведён; регистрацию артефакта в стандартах и products/driver делает Standards отдельным PR. Мастера опубликованы arturuxui 09.12; Driver Arrow собран на них. Источник геометрии — файл компонентов o0IUYIS7vadbmXPXd81ql9: 20×20 — Driver arrow small 89:5932 (смотрела вправо, повёрнута на 90°), 60×60 — стрелки пина Driver 89:5852, violet_3d_60 — из 89:5888, уменьшена до 56 px по силуэту, чтобы с обводкой войти в 60; перенос SVG-экспортом без изменения формы и градиентов. Миграция (§3.9): Driver arrow small — в Archive, Route Progress 89:5939 и пин Driver 89:5852 — на Driver Arrow; в Route Progress при замене — поворот 90°, сбросить пустые переопределения effects/strokes. Кода нет. История: 09.11 стрелка признана иллюстрацией и переехала в файл иконок с хексами; 07.12 имя arrow_location и обводка Icons/Primary Inverted; 08.12 грани день = ночь; 09.12 грани переводили на токены Gradients/Arrow Location и откатили; 09.12 решены контейнер и тень, иконки 20/60, цвета и отдельный чейнжлог — дословно в decisions.",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": "1.0.0",
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "Добавлены иллюстрации arrow_location — стрелка положения водителя: пять цветов и фиолетовая 3D, размеры 20×20 и 60×60"
+  },
+  "proposal": {
+    "iconName": "arrow_location",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Driver arrow small 89:5932; аудит — секция 869:4955 в Archive 619:3734, варианты рядом 506:5723; целевой файл — иконки Driver AwRpEGfyeNjRbZP8KGG1wy",
+    "tokensCurrent": [
+      "Icons/Accent",
+      "Strokes/Primary Inverted"
+    ],
+    "tokensRequired": [
+      "Icons/Primary Inverted"
+    ],
+    "rawValues": {
+      "faces": {
+        "violet": "#C166F9→#9542FF, #7941C0→#8526FF, #6203DC→#9937FB",
+        "violet_3d": "#C166F9→#9542FF, #7941C0→#8526FF, #6203DC→#9937FB (положение градиентов — как у пина Navigating 3D)",
+        "green": "#0BB04D→#6CE691, #13814E→#0EA057, #016844→#02A157",
+        "red": "#D62347→#FB70AA, #D62347→#E82E54, #B11D3B→#E22B50",
+        "blue": "#0D61FF→#2CC0FF, #0059FF→#2C75FF, #0345BE→#538FFF",
+        "gray": "#6A6A6A→#959EA2, #585858→#818181, #424242→#818181"
+      },
+      "facesNote": "простые хексы в радиальных градиентах трёх граней — решение arturuxui 09.11; токенов нет"
+    },
+    "unsupportedStates": [
+      "Pressed",
+      "Hovered",
+      "Focused",
+      "Disabled"
+    ],
+    "unsupportedStatesNote": "декоративный неинтерактивный индикатор положения (component-states-guide §5); смысл передаёт родитель — Route Progress или пин Driver",
+    "modes": [
+      "day",
+      "night"
+    ],
+    "modesNote": "обводка переключается по теме через Icons/Primary Inverted (день #FFFFFF, ночь #2D2C2E) на слое outline у экземпляра, не в мастере; грани одинаковые днём и ночью — дизайнер подтвердил 08.12",
+    "valueKinds": {
+      "colors": "semantic-token (outline: Icons/Primary Inverted у экземпляра; в мастере файла иконок — #FFFFFF без переменной)",
+      "faces": "hardcode (исключение: component-deviation-arrow-location-faces)",
+      "size": "raw-value (20, 60 — сетка иллюстраций)"
+    },
+    "a11y": "декоративная: скрыта от экранного диктора, положение озвучивает родитель",
+    "confidence": "medium",
+    "namingException": false,
+    "architectureException": false,
+    "reviewAt": "release",
+    "findings": [
+      "Грани — шесть хексов в радиальных градиентах; решением 09.11 остаются хексами; ночью сейчас стрелка дневная",
+      "Форма и хексы продублированы в пине Driver 89:5852 (Navigating 2D 89:5881 и 3D) — заменить экземпляром",
+      "Пустые переопределения effects/strokes в экземплярах Route Progress 89:5939",
+      "Тень только на корне пина 89:5881 (0/4, размытие 12, чёрный 16 %); поворот инстанса пина поворачивает и тень — решено 09.12: контейнер с тенью не поворачивается, вращается стрелка внутри (usageNote)",
+      "В файле иконок нет привязок цветов к переменным и нет градиентов — arrow_location будет первой с градиентами"
+    ],
+    "usageNote": "Поворот и тень (решение arturuxui 09.12): стрелку оборачивают в неповорачиваемый контейнер, тень вешают на контейнер, поворачивают только стрелку внутри — тень всегда падает вниз, как в оригинале. Пин Driver: контейнер — корень варианта 72×72 (тень 0/4, размытие 12, чёрный 16 %, обрезка содержимого выключена), стрелка 44×59 вращается вокруг центра контейнера; наибольшее удаление точки стрелки от центра — 36,6, при повороте выступ за 72×72 не больше 1 px, обрезку не включать. Код: web — filter: drop-shadow на обёртке, transform: rotate на вложенной стрелке; iOS и Android — тень на контейнере, вращение у дочернего вида. Описание — в описании и гайде компонента Driver Arrow (контейнер и тень пишет дизайнер, решение 09.12).",
+    "iconNames": [
+      "arrow_location_violet_20",
+      "arrow_location_violet_60",
+      "arrow_location_violet_3d_20",
+      "arrow_location_violet_3d_60",
+      "arrow_location_green_20",
+      "arrow_location_green_60",
+      "arrow_location_red_20",
+      "arrow_location_red_60",
+      "arrow_location_blue_20",
+      "arrow_location_blue_60",
+      "arrow_location_gray_20",
+      "arrow_location_gray_60"
+    ],
+    "sizes": [
+      20,
+      60
+    ],
+    "colors": {
+      "violet": "Navigating 2D",
+      "violet_3d": "Navigating 3D",
+      "green": "Online",
+      "red": "Offline",
+      "blue": "Queue",
+      "gray": "Disabled"
+    }
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": null,
+    "auditSection": "869:4955",
+    "archivePage": "619:3734",
+    "componentPage": "194:3106",
+    "components": {
+      "Driver arrow small": "89:5932"
+    },
+    "auditBlocks": {
+      "8.1 Варианты рядом": "506:5723"
+    },
+    "input": {
+      "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+      "node": "89:5932"
+    },
+    "targetFile": {
+      "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
+      "label": "иконки Driver",
+      "page": "5653:46",
+      "section": "5654:46",
+      "changelogTable": "5655:156",
+      "components": {
+        "arrow_location_violet_20": "5655:61",
+        "arrow_location_violet_60": "5654:73",
+        "arrow_location_violet_3d_20": "5655:76",
+        "arrow_location_violet_3d_60": "5655:91",
+        "arrow_location_green_20": "5655:107",
+        "arrow_location_green_60": "5654:130",
+        "arrow_location_red_20": "5655:123",
+        "arrow_location_red_60": "5654:157",
+        "arrow_location_blue_20": "5655:139",
+        "arrow_location_blue_60": "5654:184",
+        "arrow_location_gray_20": "5655:155",
+        "arrow_location_gray_60": "5654:211"
+      }
+    }
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "status": "pending",
+  "deviationRef": "changes/driver/pending/component-deviation-arrow-location-faces.json",
+  "created": "2026-10-27",
+  "updated": "2026-12-09",
+  "author": "arturuxui",
+  "openQuestions": [],
+  "decisions": [
+    {
+      "date": "2026-11-09",
+      "by": "arturuxui",
+      "about": "После обсуждения с Сергеем: стрелка — по сути иллюстрация и переезжает в файл иконок Driver; токенов на градиенты нет, внутри граней простые хексы"
+    },
+    {
+      "date": "2026-12-07",
+      "by": "arturuxui",
+      "quote": "Да, внеси",
+      "about": "Обводка — Icons/Primary Inverted вместо Strokes/Primary Inverted, внести в pending-запись"
+    },
+    {
+      "date": "2026-12-07",
+      "by": "дизайнер (передано через Штаб LU; дата — дата передачи)",
+      "quote": "Сейчас там все ок в варианте когда обводка Strokes/Primary Inverted (днем она белая, а ночью -черная)",
+      "about": "Обводка меняется с темой"
+    },
+    {
+      "date": "2026-12-07",
+      "by": "arturuxui (передано через Штаб LU)",
+      "quote": "тут я его поправил, что там, возможно, будем делать не обводкой, а заливным объектом, поэтому подберем подходящий токен из Icons, если там нельзя сделать обводкой, это уже точнее подскажет агент",
+      "about": "Обводка заливным объектом на токене Icons/*"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "дизайнер (передано через Штаб LU)",
+      "quote": "да",
+      "about": "Грани стрелки одинаковые днём и ночью"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (куратор, вопрос 8 аудита)",
+      "quote": "при повороте тень должна оставаться все равно указывать вниз, как в оригинале … Мне кажется, что лучше контейнер и гайд.",
+      "about": "Тень пина при повороте: контейнер с тенью не поворачивается, вращается стрелка внутри; описать в гайде и описании компонента"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "Откатить и фиолетовые",
+      "about": "Отмена решения 09.12 «3б» (грани на токенах Gradients/Arrow Location): токены и стили удалены из Driver Tokens, грани снова на хексах; в силе решение 09.11 — стрелка-иллюстрация в файле иконок, внутри простые хексы. Запись token-gradients-arrow-location снята, запись отхода component-deviation-arrow-location-faces возвращена"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "будет две иконки 20×20 и 60×60, с соответствующими вариантами компонента. Вариации цветов тоже делаем внутри файла иконок, и делаем их пропсом в компоненте Driver Arrow с Preferred значениями. Контейнер дизайнер создаёт сам, а рекомендации по его размерам и конкретной тени пишем в описание и гайды компонента Driver Arrow.",
+      "about": "Иконки 20 и 60, цвета — в файле иконок, свойство цвета в компоненте Driver Arrow с Preferred; контейнер и тень — в описании и гайде"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "По цвету",
+      "about": "Имена цветных иконок по цвету: arrow_location_<violet|green|red|blue|gray>_<20|60>; соответствие состояниям пина — в Driver Arrow и пине"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "Да, отдельная violet_3d",
+      "about": "Отдельная иконка arrow_location_violet_3d_20/_60 по форме пина Navigating 3D 89:5888"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "Отдельный чейнжлог Illustrations",
+      "about": "Своя таблица чейнжлога на странице Illustrations файла иконок, initial 1.0.0; таблица Icons/Wilhelm не меняется"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "Из пина 89:5881",
+      "about": "Форма 60×60 — стрелка пина 89:5881 (44,3×58,6 в габарите 60); 20×20 — Driver arrow small 89:5932"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "Вверх",
+      "about": "Обе иконки смотрят вверх (как пин); 20×20 повёрнута на 90° против прежней; в Route Progress при замене экземпляра — поворот 90°"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (в чате Standards, передано)",
+      "quote": "09.12, arturuxui",
+      "about": "Дата и автор строки 1.0.0 таблицы «Changelog · Illustrations» 5655:156: 2026-12-09, arturuxui; JSON-чейнжлог tokens/driver-illustrations-changelog.json 1.0.0"
+    }
+  ]
+}

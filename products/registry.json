@@ -41,7 +41,8 @@
         "tokens/driver-spacing-sem-changelog.json",
         "tokens/driver-radius-sem-changelog.json",
         "tokens/driver-effects-shadows-changelog.json",
-        "tokens/driver-icons-changelog.json"
+        "tokens/driver-icons-changelog.json",
+        "tokens/driver-illustrations-changelog.json"
       ],
       "componentRegistry": null,
       "releaseRoot": "changes/driver",
