@@ -1,0 +1,66 @@
+{
+  "id": "token-colors-semantic-option-pastels-2026-12-09",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "changeSummary": "Токены опций заказа ссылаются на Pastels: Option → Rose, Option Secondary → Bronze (цвета прежние). Добавлены Option Tertiary → Azure, Option Special → Cobalt, Option Neutral → Charcoal в Icons и Strokes. В описаниях — специфическое применение. Pastels не меняются.",
+  "currentVersion": "1.15.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.16.0",
+  "proposedChangelogEntry": {
+    "type": "minor",
+    "changes": [
+      {
+        "kind": "added",
+        "description": "Добавлены переменные Option Tertiary, Option Special и Option Neutral в группы Icons и Strokes для опций заказа.",
+        "details": "Icons/Option Tertiary (scope: Shape), Strokes/Option Tertiary (scope: Stroke)\nPastels/Azure: #6386A3 (Day), #437299 (Night)\n\nIcons/Option Special (scope: Shape), Strokes/Option Special (scope: Stroke)\nPastels/Cobalt: #6997CC (Day), #5C86B8 (Night)\n\nIcons/Option Neutral (scope: Shape), Strokes/Option Neutral (scope: Stroke)\nPastels/Charcoal: #4D4D5C (Day), #818199 (Night)"
+      },
+      {
+        "kind": "changed",
+        "description": "Переменные Option и Option Secondary в группах Icons и Strokes ссылаются на Pastels, цвета не изменились. В описаниях указано специфическое применение.",
+        "details": "Icons/Option, Strokes/Option\n#CC5A87 (Day), #BD4B78 (Night) → Pastels/Rose\n\nIcons/Option Secondary, Strokes/Option Secondary\n#A37B5B (Day), #996843 (Night) → Pastels/Bronze"
+      }
+    ]
+  },
+  "addedTokens": [
+    "Icons · Option Tertiary",
+    "Icons · Option Special",
+    "Icons · Option Neutral",
+    "Strokes · Option Tertiary",
+    "Strokes · Option Special",
+    "Strokes · Option Neutral"
+  ],
+  "tokenAliases": {
+    "Icons/Option": "Pastels/Rose",
+    "Strokes/Option": "Pastels/Rose",
+    "Icons/Option Secondary": "Pastels/Bronze",
+    "Strokes/Option Secondary": "Pastels/Bronze",
+    "Icons/Option Tertiary": "Pastels/Azure",
+    "Strokes/Option Tertiary": "Pastels/Azure",
+    "Icons/Option Special": "Pastels/Cobalt",
+    "Strokes/Option Special": "Pastels/Cobalt",
+    "Icons/Option Neutral": "Pastels/Charcoal",
+    "Strokes/Option Neutral": "Pastels/Charcoal"
+  },
+  "figmaVariables": {
+    "Icons/Option Tertiary": "VariableID:1149:105",
+    "Icons/Option Special": "VariableID:1149:121",
+    "Icons/Option Neutral": "VariableID:1149:137",
+    "Strokes/Option Tertiary": "VariableID:1149:153",
+    "Strokes/Option Special": "VariableID:1149:169",
+    "Strokes/Option Neutral": "VariableID:1149:185"
+  },
+  "relatedTokenChanges": [
+    "token-colors-semantic-option-2026-12-08",
+    "token-colors-semantic-option-secondary-2026-12-09"
+  ],
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "released",
+  "created": "2026-12-09",
+  "author": "arturuxui",
+  "releasedVersion": "1.16.0",
+  "released": "2026-12-09"
+}

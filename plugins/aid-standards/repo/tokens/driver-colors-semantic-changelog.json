@@ -1,11 +1,55 @@
 {
   "artifact": "Colors/Semantic",
-  "currentVersion": "1.13.0",
+  "currentVersion": "1.16.0",
   "figmaTable": {
     "fileKey": "ouP1hUC4YjVRpfgdvzy3FA",
     "nodeId": "45:905"
   },
   "entries": [
+    {
+      "version": "1.16.0",
+      "date": "2026-12-09",
+      "author": "Артур",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Option Tertiary, Option Special и Option Neutral в группы Icons и Strokes для опций заказа.",
+          "details": "Icons/Option Tertiary (scope: Shape), Strokes/Option Tertiary (scope: Stroke)\nPastels/Azure: #6386A3 (Day), #437299 (Night)\n\nIcons/Option Special (scope: Shape), Strokes/Option Special (scope: Stroke)\nPastels/Cobalt: #6997CC (Day), #5C86B8 (Night)\n\nIcons/Option Neutral (scope: Shape), Strokes/Option Neutral (scope: Stroke)\nPastels/Charcoal: #4D4D5C (Day), #818199 (Night)"
+        },
+        {
+          "kind": "changed",
+          "description": "Переменные Option и Option Secondary в группах Icons и Strokes ссылаются на Pastels, цвета не изменились. В описаниях указано специфическое применение.",
+          "details": "Icons/Option, Strokes/Option\n#CC5A87 (Day), #BD4B78 (Night) → Pastels/Rose\n\nIcons/Option Secondary, Strokes/Option Secondary\n#A37B5B (Day), #996843 (Night) → Pastels/Bronze"
+        }
+      ]
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-09",
+      "author": "Артур",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Icons/Option Secondary и Strokes/Option Secondary для опций заказа.",
+          "details": "Icons/Option Secondary (scope: Shape)\n#A37B5B (Day)\n#996843 (Night)\n\nStrokes/Option Secondary (scope: Stroke)\n#A37B5B (Day)\n#996843 (Night)"
+        }
+      ]
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-08",
+      "author": "Артур",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Icons/Option и Strokes/Option для опций заказа.",
+          "details": "Icons/Option (scope: Shape)\n#CC5A87 (Day)\n#BD4B78 (Night)\n\nStrokes/Option (scope: Stroke)\n#CC5A87 (Day)\n#BD4B78 (Night)"
+        }
+      ]
+    },
     {
       "version": "1.13.0",
       "date": "2026-10-14",
