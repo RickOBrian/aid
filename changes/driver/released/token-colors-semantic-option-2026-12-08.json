@@ -1,0 +1,34 @@
+{
+  "id": "token-colors-semantic-option-2026-12-08",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "taskKey": "AID-LU-33",
+  "changeSummary": "Добавлены Icons/Option (иконки) и Strokes/Option (обводки) для опций заказа, значения как у Pastels/Rose; Pastels/Rose не меняется. Нужны бейджу medium/color («Детское кресло»), PR #508.",
+  "currentVersion": "1.13.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.14.0",
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "minor",
+    "description": "Добавлены переменные Icons/Option и Strokes/Option для опций заказа.",
+    "details": "Icons/Option (scope: Shape)\n#CC5A87 (Day)\n#BD4B78 (Night)\n\nStrokes/Option (scope: Stroke)\n#CC5A87 (Day)\n#BD4B78 (Night)"
+  },
+  "addedTokens": [
+    "Icons · Option",
+    "Strokes · Option"
+  ],
+  "figmaVariables": {
+    "Icons/Option": "VariableID:1122:95",
+    "Strokes/Option": "VariableID:1122:96"
+  },
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "released",
+  "created": "2026-12-08",
+  "author": "arturuxui",
+  "releasedVersion": "1.14.0",
+  "released": "2026-12-08"
+}

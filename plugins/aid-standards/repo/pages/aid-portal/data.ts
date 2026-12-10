@@ -382,6 +382,18 @@ const iconsRows: SemanticColorRow[] = [
     night: { hex: '#0099E5', opacity: 100 },
     description: '',
   },
+  {
+    name: 'Option',
+    day: { hex: '#CC5A87', opacity: 100 },
+    night: { hex: '#BD4B78', opacity: 100 },
+    description: 'Для иконок опций заказа. Например, «Детское кресло».',
+  },
+  {
+    name: 'Option Secondary',
+    day: { hex: '#A37B5B', opacity: 100 },
+    night: { hex: '#996843', opacity: 100 },
+    description: 'Для иконок опций заказа, второй цвет. Например, «До двери».',
+  },
 ];
 
 const strokesRows: SemanticColorRow[] = [
@@ -444,6 +456,18 @@ const strokesRows: SemanticColorRow[] = [
     day: { hex: '#23AD58', opacity: 100 },
     night: { hex: '#23AD58', opacity: 100 },
     description: '',
+  },
+  {
+    name: 'Option',
+    day: { hex: '#CC5A87', opacity: 100 },
+    night: { hex: '#BD4B78', opacity: 100 },
+    description: 'Для обводок опций заказа. Например, «Детское кресло».',
+  },
+  {
+    name: 'Option Secondary',
+    day: { hex: '#A37B5B', opacity: 100 },
+    night: { hex: '#996843', opacity: 100 },
+    description: 'Для обводок опций заказа, второй цвет. Например, «До двери».',
   },
 ];
 
