@@ -62,6 +62,12 @@
       "productId": "driver"
     },
     {
+      "collectionName": "driver-illustrations",
+      "artifact": "Illustrations/Wilhelm",
+      "pageFile": "IconsPage.tsx",
+      "productId": "driver"
+    },
+    {
       "collectionName": "driver-typography-sem",
       "artifact": "Typography/Semantic",
       "pageFile": "TypographyPage.tsx",
