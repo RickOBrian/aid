@@ -40,7 +40,9 @@
       "about": "Снять вопрос к PD и с двух отходов по контрасту в Avatar? Контраст в accessibility.md — should; по решению PD 2026-12-01 для should хватает записи и «соответствует» Standards"
     }
   ],
-  "openQuestions": [],
+  "openQuestions": [
+    "Дизайнер: ряд размеров иконки и букв по Size 44 / 48 / 56"
+  ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
     "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер avatar 89:4931; аудит 460:889, блок 8.1 «Варианты рядом» 507:15697",
