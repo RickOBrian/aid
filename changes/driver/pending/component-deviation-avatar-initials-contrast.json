@@ -8,7 +8,7 @@
   "actual": "Type=Initials: Texts/Primary Light Ind на Pastels/Azure, Subtitles/Subtitle 1 (Roboto Medium 18/24 — обычный текст) — день 3,84:1 (#FFFFFF на #6386A3), ночь 5,12:1 (#FFFFFF на #437299) — проходит. Так в мастере Driver 89:4937.",
   "reason": "Дизайнер оставил белые буквы, зная цифры (08.12). Не пробел токена: проходящая пара есть.",
   "recommendation": "Texts/Primary на том же фоне — 4,92/5,12:1; либо белые буквы на Pastels/Morion — 6,44/10,62:1.",
-  "status": "temporary",
+  "status": "accepted",
   "reviewAt": "release",
   "pendingRef": "changes/driver/pending/component-deviation-avatar-initials-contrast.json",
   "decisions": [
@@ -17,9 +17,15 @@
       "by": "дизайнер frank.daniil, передал arturuxui через Штаб LU",
       "quote": "в",
       "about": "Буквы Avatar Initials: вариант «в» — оставить как есть, тогда отход и вопрос PD"
+    },
+    {
+      "date": "2026-12-11",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Да, снять",
+      "about": "Снять вопрос к PD и с двух отходов по контрасту в Avatar? Контраст в accessibility.md — should; по решению PD 2026-12-01 для should хватает записи и «соответствует» Standards"
     }
   ],
-  "decidedBy": "ждёт PD",
+  "decidedBy": "Выбор — дизайнер frank.daniil 2026-12-08; вопрос к PD снял arturuxui 2026-12-11",
   "created": "2026-12-08",
   "author": "arturuxui"
 }
