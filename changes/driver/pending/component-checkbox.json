@@ -53,7 +53,7 @@
         "mechanism": "слой State над заливкой, прозрачность 12 %; заливка слоя — токен содержимого варианта, у неотмеченного — Controls/Checked (byVariant)",
         "opacity": 0.12,
         "valueKind": "platform-convention",
-        "android": "ripple цвета содержимого",
+        "android": "ripple цвета слоя: Controls/Accent у отмеченного, Controls/Checked у неотмеченного",
         "maxDurationMs": 200,
         "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200); motion-токенов в Driver нет — не пробел",
         "byVariant": {
@@ -232,7 +232,7 @@
     }
   ],
   "openQuestions": [
-    "Контраст кольца неотмеченного: Strokes/Tertiary на Controls/Accent 1,3:1 днём и 1,9:1 ночью, нужно ≥ 3:1 (нетекстовый элемент, accessibility.md); раньше входил в tokenGaps checkbox-unchecked-pressed-content, слой нажатия его не исправляет",
+    "Контраст кольца неотмеченного: Strokes/Tertiary на Controls/Accent 1,3:1 днём и 1,9:1 ночью, нужно ≥ 3:1 (нетекстовый элемент, accessibility.md); раньше входил в tokenGaps checkbox-unchecked-pressed-content, слой нажатия его не исправляет. Кандидат — Strokes/Primary (≥ 3:1 в обеих темах); Strokes/Secondary днём ниже 3:1 (около 2,7:1). Менять ли привязку и вид кольца — не решено",
     "Блок 8.1 «Варианты рядом» — Принято Standards 30.11: дополнительный блок, не отклонение"
   ]
 }
