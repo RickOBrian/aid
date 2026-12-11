@@ -1,0 +1,168 @@
+{
+  "id": "component-balance",
+  "type": "component",
+  "changeType": "changed",
+  "taskType": "evolve",
+  "artifact": "ActionBarItem",
+  "componentId": "balance",
+  "product": "driver",
+  "task": "designer-26",
+  "taskKey": "AID-LU-32",
+  "issue": 494,
+  "pr": 495,
+  "changeSummary": "Кнопка бара Driver — развитие (designer-26, issue #494, AID-LU-32), платформы реализации — все (Web, iOS, Android; кода пока нет), флоу figma-library-workflow 0.8.0 §3.1. Вход: мастер `balance` 89:2876 (Controls), 4 варианта 104×56, оси Active / Notification; родитель `bar/button` 89:2891 (8 экземпляров); точка — `mini_notification` 89:4216. В боевом макете Order кнопка «Деньги» — отвязанный фрейм 6173:16552. Аудит — секция «Balance · audit · 2026-11-29» 544:1569 на странице Archive 619:3734 (блоки 0–8, день и ночь на 360; перенесена 2026-11-29 по persefona-figma-pages §7.1). Гайд сборки — секция ActionBarItem 632:1153 на странице сборки (figma-library-workflow §3.8, блоки 0–8, 10, 11) и секции Changelog справа. Итог сборки 30.10 (решения куратора arturuxui 27.10 и 30.10, комментарии frank.daniil 28.10, рабочий ответ Standards 30.10): набор под рабочим именем `.ActionBarItem` 542:644 на странице «🚧 ActionBarItem · construction» 541:1568 (префикс «.» — Publish не берёт). Одна ось State: Default / Pressed / Disabled; недоступность — значение State, не переключатель. Свойства Label (TEXT), Notification (BOOLEAN), Icon (INSTANCE_SWAP). Auto layout 104×56, подпись в одну строку с многоточием, точка — экземпляр mini_notification в кольце Bg/Actions в границах кнопки (вместо Strokes/Primary, ночью было светлым). Только токены Driver, хексов нет. Недоступный — токены Texts/Disabled Light Ind и Icons/Inactive Light Ind (белый 16 %, выбраны по назначению «неактивное состояние»; ответ Standards и решение arturuxui 2026-12-07, заменяют пару Texts/Tertiary Light Ind + Icons/Informative Light Ind), прозрачность слоя 100 %, без двойного приглушения. Не поддерживаются: Hovered и Focused — продукт мобильный (states-guide §5, §6.1; решение arturuxui 30.10), отмечено в описании набора; вопрос 9 (кольцо фокуса) снят вместе с Focused. Pressed — слой цвета содержимого варианта (Texts/Primary Light Ind) с прозрачностью 12 % поверх Bg/Actions; вид значения 12 % — platform-convention, как disabled 40 % (ADR-006); «белый 12 % на тёмном баре» — это и есть этот слой. Решение Standards (основной) в RickOBrian/aid#506 п. 2 от 10.11: новых токенов нет, token-change-gate не открывается, вопрос к PD снят. Android — ripple цвета содержимого, iOS и web — слой 12 %; держится 100–200 мс (component-states-guide §6 п. 4). Контраст подписи на нажатой заливке: день 9,5:1, ночь 11,3:1 (≥ 4,5:1). Имя: по naming-conventions §4 — код `ActionBar.Item`, сет Figma `ActionBarItem` (рабочий ответ Standards 30.10). Рабочая копия родителя `.bar/button` 542:945 на новых кнопках, переопределения Inverted у Type=Main сняты (10а). Следующий шаг вне #494: переименовать родитель `bar/button` → `ActionBar`. Миграция экземпляров Figma: ось Active заменяется осью State (Active=False → State=Disabled), Notification становится BOOLEAN, подпись и иконка — свойства, имя сета меняется — переопределения экземпляров слетают, их нужно выставить заново. Мастера 89:2876 и 89:2891 не менялись; перенос правок в мастера (ключи и связи экземпляров сохраняются) — только после согласования с дизайнером и разработчиком и «да» arturuxui, рабочие наборы затем удаляются; публикует arturuxui. Текущей версии нет — initial (release-gate, §3.3).",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "ActionBarItem (кнопка бара): одна ось State (Default, Pressed, Disabled); подпись, иконка и уведомление — свойства; кольцо точки уведомления не светится ночью"
+  },
+  "proposal": {
+    "componentName": "ActionBarItem",
+    "codeName": "ActionBar.Item",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер balance 89:2876; сборка .ActionBarItem 542:644",
+    "tokensRequired": [
+      "Texts/Primary Light Ind",
+      "Texts/Disabled Light Ind",
+      "Icons/Primary Light Ind",
+      "Icons/Inactive Light Ind",
+      "Bg/Actions",
+      "Icons/Warning"
+    ],
+    "unsupportedStates": [
+      "Hovered",
+      "Focused"
+    ],
+    "statesSpec": {
+      "source": "RickOBrian/aid#506 issuecomment-6765041661 (Standards основной, п. 2, 2026-11-10)",
+      "Pressed": {
+        "color": "Texts/Primary Light Ind",
+        "opacity": 0.12,
+        "valueKind": "platform-convention",
+        "android": "ripple цвета содержимого",
+        "contrast": {
+          "day": "9.5:1",
+          "night": "11.3:1"
+        },
+        "maxDurationMs": 200,
+        "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200), component-states-guide §6 п. 4; motion-токенов в Driver нет — не пробел",
+        "layer": "State 542:628: заливка Texts/Primary Light Ind 100 %, прозрачность слоя 12 % (2026-11-30: 12 % перенесены с заливки на слой — привязанная к переменной заливка теряла 12 % в новых экземплярах)"
+      }
+    },
+    "variants": {
+      "State": [
+        "Default",
+        "Pressed",
+        "Disabled"
+      ],
+      "properties": {
+        "Label": "TEXT",
+        "Notification": "BOOLEAN",
+        "Icon": "INSTANCE_SWAP"
+      },
+      "note": "Disabled — значение оси State, не BOOLEAN; Hovered и Focused не поддерживаются (мобильный продукт, states-guide §5, §6.1)"
+    },
+    "modes": [
+      "day",
+      "night"
+    ],
+    "valueKinds": {
+      "pressedFill": "platform-convention",
+      "disabled": "semantic-token",
+      "colors": "semantic-token",
+      "size104x56": "raw-value",
+      "longLabel": "one-line-ellipsis"
+    },
+    "confidence": "high",
+    "namingException": false,
+    "architectureException": false,
+    "reviewAt": "release"
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": null,
+    "componentPage": "194:3098",
+    "components": {
+      "balance": "89:2876",
+      "bar/button": "89:2891",
+      "mini_notification": "89:4216"
+    },
+    "input": {
+      "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
+      "node": "6173:16550"
+    },
+    "auditSection": "544:1569",
+    "constructionPage": "541:1568",
+    "construction": {
+      ".ActionBarItem": "542:644",
+      ".bar/button": "542:945"
+    },
+    "archivePage": "619:3734",
+    "guide": "632:1153",
+    "guideBlocks": {
+      "1": "632:1159",
+      "2": "632:1164",
+      "3": "632:1169",
+      "4": "632:1174",
+      "5": "632:1179",
+      "6": "632:1184",
+      "7": "632:1189",
+      "8": "632:1194",
+      "10": "632:1199",
+      "11": "632:1204",
+      "cover": "632:1154"
+    },
+    "changelogSection": "635:5345",
+    "changelogSections": {
+      "ActionBarItem": "635:5345",
+      "bar/button": "635:5421"
+    },
+    "constructionVariants": {
+      "State=Default": "542:614",
+      "State=Pressed": "542:621",
+      "State=Disabled": "542:637",
+      "State (слой нажатия)": "542:628"
+    }
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "status": "pending",
+  "created": "2026-10-27",
+  "author": "arturuxui",
+  "updated": "2026-12-11",
+  "decisions": [
+    {
+      "date": "2026-10-30",
+      "by": "arturuxui",
+      "quote": "фокус убирай, а дизейблед делай просто state, он тут не нужен в виде тоггла. В мастера пока не переноси — это только после согласования с дизайнером и разработчиком. После правок скорректируй документы по сборке"
+    },
+    {
+      "date": "2026-11-10",
+      "by": "Standards (основной)",
+      "about": "RickOBrian/aid#506 п. 2, issuecomment-6765041661: Pressed — слой цвета содержимого 12 %, новых токенов нет, Hovered и Focused не поддерживаются"
+    },
+    {
+      "date": "2026-11-29",
+      "by": "arturuxui",
+      "quote": "передай Balance — перенести аудит в Archive по §7.1"
+    },
+    {
+      "date": "2026-11-30",
+      "by": "arturuxui",
+      "quote": "Давай полностью придерживаться стандартов PD. … Разошли чатам задание довести сборки до гайда."
+    },
+    {
+      "date": "2026-12-07",
+      "by": "arturuxui",
+      "quote": "Б, как Standards",
+      "about": "Токены State=Disabled: Icons/Inactive Light Ind + Texts/Disabled Light Ind вместо Icons/Informative Light Ind + Texts/Tertiary Light Ind"
+    }
+  ],
+  "openQuestions": [
+    "Перенос правок в библиотечные мастера balance 89:2876 и bar/button 89:2891 — после согласования с дизайнером (frank.daniil) и разработчиком и «да» arturuxui (блок 1)",
+    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)"
+  ]
+}
