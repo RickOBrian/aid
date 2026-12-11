@@ -1,0 +1,36 @@
+{
+  "id": "component-deviation-icon-surface-corn-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "IconSurface",
+  "product": "driver",
+  "standard": "skills/_shared/standards/accessibility.md §3 — контраст иконок не ниже 3:1 (WCAG 1.4.11)",
+  "actual": "Tone=Corn: иконка Icons/Primary Light Ind на Pastels/Corn — день 1,80:1 (#FFFFFF на #E8BB53), ночь 2,43:1 (#FFFFFF на #CCA039). Cobalt и Azure проходят.",
+  "reason": "Дизайнер выбрал белую иконку на всех тонах в обеих темах, зная цифры по Corn (08.12). Не пробел токена: проходящая пара есть.",
+  "recommendation": "Icons/Primary Dark Ind на том же фоне — 7,72/5,73:1.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-icon-surface-corn-contrast.json",
+  "decisions": [
+    {
+      "date": "2026-12-07",
+      "by": "дизайнер, передал arturuxui через Штаб LU",
+      "quote": "Я оставлял коммент для похожего компонента, что иконка должна быть всегд белой в обеих темах. Давай для аватара так же сделаем, кроме случая когда подложка серая, там все окей"
+    },
+    {
+      "date": "2026-12-08",
+      "by": "дизайнер frank.daniil, передал arturuxui через Штаб LU",
+      "quote": "б",
+      "about": "Иконка на Corn: вариант «б» — всё равно белая, тогда отход и вопрос PD"
+    },
+    {
+      "date": "2026-12-11",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Да, снять",
+      "about": "Снять вопрос к PD и с двух отходов по контрасту в Avatar? Контраст в accessibility.md — should; по решению PD 2026-12-01 для should хватает записи и «соответствует» Standards"
+    }
+  ],
+  "decidedBy": "Выбор — дизайнер frank.daniil 2026-12-08; вопрос к PD снял arturuxui 2026-12-11",
+  "created": "2026-12-08",
+  "author": "arturuxui"
+}
