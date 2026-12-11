@@ -9,7 +9,7 @@
   "task": "designer-21",
   "issue": 489,
   "pr": 497,
-  "changeSummary": "Checkbox Driver — развитие (designer-21, issue #489, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `checkbox` 89:3071 (Controls): 5 вариантов 24×24, оси Checked / Active / Loading; вложен в Cards/tariff 89:3384 (42 экз.) и Selection Control 89:2915 (2 экз.); кода нет ни на одной платформе, в Rider нет. Все цвета на переменных Driver, новых токенов не нужно. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 6а 7а 8а 9а 10а»: добавить вариант Checked=True, Loading=True; ось Active убирается, недоступность — значение Disabled оси State: State Default / Pressed / Loading / Disabled × Checked True / False (ответ 2а «ось Disabled True / False» заменён решением arturuxui 30.10 «одинаково для всех компонентов», конвенция #550, component-states-guide §5; Loading есть в мастере 89:3071 — Checked=False, Loading=True); mixed не добавлять, описать в спеке; Pressed — значение оси State (решение arturuxui 30.11 отменяет решение 30.10 «без Pressed»; component-standards §4, §8.3, component-states-guide §6.1): слой State над заливкой в цвете содержимого варианта, прозрачность 12 % (component-states-guide §2.1, platform-convention), в Android — ripple, новый цветовой токен и Checkbox/* Pressed не заводятся; у неотмеченного слой — Controls · Checked (решение arturuxui 11.12): обводка Strokes · Tertiary полупрозрачная, слой её цветом не виден; контраст самой обводки ниже 3:1 (нетекстовый элемент) — открытый вопрос; Focused, Hovered в Figma не делаются — unsupportedStates (component-states-guide §5); фокус — кольцо 2px Strokes · Primary в спеке и коде Web, Hover — только Web; компонент 24×24, зона касания 44×44 / 48dp — в спеке и коде; галочка — отдельный слой check на Controls · Accent вместо выреза; неотмеченный — диск Controls · Accent (в макетах Icons · Primary Inverted, значения день / ночь те же; диск — фон контрола, не иконка) + кольцо 1px Strokes · Tertiary, вид как в боевых макетах Driver (сверка 27.10: 25 из 34 Selection Control), ручные переопределения 25 экземпляров в tariff и Selection Control сбросить; слои box / check / loader, auto layout; радиус круга: в мастере сырой 20 на векторе Unchecked без переменной (lookup 02.11, сет — radius-6, варианты — radius-flat), в сборке — radius-20 (есть в Driver, как у Switch); в этой задаче только Figma, код — отдельная задача Developer. Прозрачность недоступного — 40% вместо 50%, как в accessibility.md и ADR-006 (решение Standards 30.10, #506 п.3): opacity на компоненте, токены Disabled не добавляются. Сборка также: имя сета Checkbox — принято Standards рабочим порядком как нативный контрол, исключение оформляется в standaloneNames через #549 (#506 п.4); описание и ссылки на документацию, клик во всех доступных вариантах. Цвет отмеченного — Controls · Checked, как в библиотеке (вопрос 11, вариант «а», ответ дизайнера frank.daniil 28.10); Buttons · Positive из макетов продукта не берётся. Аудит — пейдж «👀 Checkbox · audit» 454:7720, блоки 0–8, день и ночь на 360; мастер не правился. Выпущенной версии нет (currentVersion null), поэтому по release-gate (First approved release), component-gate §release и figma-library-workflow §3.3 импакт — initial 1.0.0, а не major (решение Standards 30.10, #506 п.5): переименование оси Active ломает свойства экземпляров Figma — это заметка о миграции, major применяется только после первого релиза; версию ставит человек через release-gate. Виды значений (token-integrity): прозрачность недоступного 40% и зона касания 44×44 / 48dp — platform-convention; 24×24 — raw-value, фиксируется в анатомии; цвета и радиус — semantic-token.",
+  "changeSummary": "Checkbox Driver — развитие (designer-21, issue #489, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `checkbox` 89:3071 (Controls): 5 вариантов 24×24, оси Checked / Active / Loading; вложен в Cards/tariff 89:3384 (42 экз.) и Selection Control 89:2915 (2 экз.); кода нет ни на одной платформе, в Rider нет. Все цвета на переменных Driver, новых токенов не нужно. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 6а 7а 8а 9а 10а»: добавить вариант Checked=True, Loading=True; ось Active убирается, недоступность — значение Disabled оси State: State Default / Pressed / Loading / Disabled × Checked True / False (ответ 2а «ось Disabled True / False» заменён решением arturuxui 30.10 «одинаково для всех компонентов», конвенция #550, component-states-guide §5; Loading есть в мастере 89:3071 — Checked=False, Loading=True); mixed не добавлять, описать в спеке; Pressed — значение оси State (решение arturuxui 30.11 отменяет решение 30.10 «без Pressed»; component-standards §4, §8.3, component-states-guide §6.1): слой State над заливкой в цвете содержимого варианта, прозрачность 12 % (component-states-guide §2.1, platform-convention), в Android — ripple, новый цветовой токен и Checkbox/* Pressed не заводятся; у неотмеченного слой — Controls · Checked (решение arturuxui 11.12): обводка полупрозрачная, слой её цветом не виден; контраст обводки Strokes · Secondary — 2.7:1 днём, 3.3:1 ночью, днём ниже 3:1 (нетекстовый элемент) — openQuestions; Focused, Hovered в Figma не делаются — unsupportedStates (component-states-guide §5); фокус — кольцо 2px Strokes · Primary в спеке и коде Web, Hover — только Web; компонент 24×24, зона касания 44×44 / 48dp — в спеке и коде; галочка — отдельный слой check на Controls · Accent вместо выреза; неотмеченный — диск Controls · Accent (в макетах Icons · Primary Inverted, значения день / ночь те же; диск — фон контрола, не иконка) + кольцо 1px Strokes · Secondary (решение arturuxui 11.12; раньше Strokes · Tertiary; диск — как в боевых макетах Driver, сверка 27.10: 25 из 34 Selection Control), ручные переопределения 25 экземпляров в tariff и Selection Control сбросить; слои box / check / loader, auto layout; радиус круга: в мастере сырой 20 на векторе Unchecked без переменной (lookup 02.11, сет — radius-6, варианты — radius-flat), в сборке — radius-20 (есть в Driver, как у Switch); в этой задаче только Figma, код — отдельная задача Developer. Прозрачность недоступного — 40% вместо 50%, как в accessibility.md и ADR-006 (решение Standards 30.10, #506 п.3): opacity на компоненте, токены Disabled не добавляются. Сборка также: имя сета Checkbox — принято Standards рабочим порядком как нативный контрол, исключение оформляется в standaloneNames через #549 (#506 п.4); описание и ссылки на документацию, клик во всех доступных вариантах. Цвет отмеченного — Controls · Checked, как в библиотеке (вопрос 11, вариант «а», ответ дизайнера frank.daniil 28.10); Buttons · Positive из макетов продукта не берётся. Аудит — пейдж «👀 Checkbox · audit» 454:7720, блоки 0–8, день и ночь на 360; мастер не правился. Выпущенной версии нет (currentVersion null), поэтому по release-gate (First approved release), component-gate §release и figma-library-workflow §3.3 импакт — initial 1.0.0, а не major (решение Standards 30.10, #506 п.5): переименование оси Active ломает свойства экземпляров Figma — это заметка о миграции, major применяется только после первого релиза; версию ставит человек через release-gate. Виды значений (token-integrity): прозрачность недоступного 40% и зона касания 44×44 / 48dp — platform-convention; 24×24 — raw-value, фиксируется в анатомии; цвета и радиус — semantic-token.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -24,7 +24,7 @@
     "tokensRequired": [
       "Controls/Checked",
       "Controls/Accent",
-      "Strokes/Tertiary",
+      "Strokes/Secondary",
       "Strokes/Primary",
       "radius-20",
       "Icons/Primary",
@@ -69,15 +69,15 @@
           },
           "Checked=False": {
             "fill": "Controls/Accent",
-            "content": "Strokes/Tertiary",
+            "content": "Strokes/Secondary",
             "layerColor": "Controls/Checked",
             "contrast": {
-              "day": "1.3:1",
-              "night": "1.8:1"
+              "day": "2.6:1",
+              "night": "2.8:1"
             },
             "status": "слой — ok; контраст кольца — openQuestions",
-            "layerReason": "решение arturuxui 2026-12-11: у неотмеченного содержимое — кольцо Strokes/Tertiary, полупрозрачное, слой 12 % им не виден (1,03:1 / 1,08:1); Controls/Checked — те же значения, что предлагались новому токену, скоупы FRAME_FILL, SHAPE_FILL",
-            "contrastPair": "кольцо Strokes/Tertiary на нажатой заливке; в Default 1,3 / 1,9 — см. openQuestions",
+            "layerReason": "решение arturuxui 2026-12-11: у неотмеченного содержимое — кольцо, токен полупрозрачный (при решении — Strokes/Tertiary, слой 12 % давал 1,03:1 / 1,08:1; затем кольцо переведено на Strokes/Secondary); Controls/Checked — те же значения, что предлагались новому токену, скоупы FRAME_FILL, SHAPE_FILL",
+            "contrastPair": "кольцо Strokes/Secondary на нажатой заливке; в Default 2.7:1 / 3.3:1 — см. openQuestions",
             "layerShift": {
               "day": "1.25:1",
               "night": "1.46:1"
@@ -106,7 +106,7 @@
               "night": "13.9:1"
             },
             "spinner": "Size=16, Tone=Primary",
-            "ring": "кольцо 1px Strokes/Tertiary остаётся"
+            "ring": "кольцо 1px Strokes/Secondary остаётся"
           }
         },
         "note": "Checked=False: в мастере loader на Controls/Checked, Icons/Primary — те же значения. У Switch (#484) Checked=False — Icons/Secondary",
@@ -229,10 +229,17 @@
       "quote": "Да, взять",
       "about": "Pressed неотмеченного: слой 12 % — Controls/Checked вместо нового токена checkbox-unchecked-pressed-content; пробел токена закрыт",
       "status": "чат Driver · Checkbox, ответ на вопрос «Взять Controls/Checked вместо нового токена?»; значения и скоупы сверены в Figma Driver Tokens 2026-12-11"
+    },
+    {
+      "date": "2026-12-11",
+      "by": "arturuxui",
+      "quote": "берем Strokes/Secondary",
+      "about": "кольцо неотмеченного 1px: Strokes/Secondary вместо Strokes/Tertiary",
+      "status": "чат Driver · Checkbox; при выборе показаны варианты с контрастом, для Strokes/Secondary указано «нет, днём не хватает» (2,7:1 при норме 3:1)"
     }
   ],
   "openQuestions": [
-    "Контраст кольца неотмеченного: Strokes/Tertiary на Controls/Accent 1,3:1 днём и 1,9:1 ночью, нужно ≥ 3:1 (нетекстовый элемент, accessibility.md); раньше входил в tokenGaps checkbox-unchecked-pressed-content, слой нажатия его не исправляет. Кандидат — Strokes/Primary (≥ 3:1 в обеих темах); Strokes/Secondary днём ниже 3:1 (около 2,7:1). Менять ли привязку и вид кольца — не решено",
+    "Контраст кольца неотмеченного: arturuxui 11.12 выбрал Strokes/Secondary — на Controls/Accent 2.7:1 днём и 3.3:1 ночью, на нажатой заливке 2.6:1 и 2.8:1; днём ниже нормы 3:1 (нетекстовый элемент, accessibility.md). Как оформить отход от нормы — решает Standards",
     "Блок 8.1 «Варианты рядом» — Принято Standards 30.11: дополнительный блок, не отклонение"
   ]
 }
