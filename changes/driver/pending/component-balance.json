@@ -48,7 +48,7 @@
         },
         "maxDurationMs": 200,
         "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200), component-states-guide §6 п. 4; motion-токенов в Driver нет — не пробел",
-        "layer": "PressedOverlay 542:628: заливка Texts/Primary Light Ind 100 %, прозрачность слоя 12 % (2026-11-30: 12 % перенесены с заливки на слой — привязанная к переменной заливка теряла 12 % в новых экземплярах)"
+        "layer": "State 542:628: заливка Texts/Primary Light Ind 100 %, прозрачность слоя 12 % (2026-11-30: 12 % перенесены с заливки на слой — привязанная к переменной заливка теряла 12 % в новых экземплярах)"
       }
     },
     "variants": {
@@ -123,7 +123,7 @@
       "State=Default": "542:614",
       "State=Pressed": "542:621",
       "State=Disabled": "542:637",
-      "PressedOverlay": "542:628"
+      "State (слой нажатия)": "542:628"
     }
   },
   "relatedTokenChanges": [],
@@ -132,7 +132,7 @@
   "status": "pending",
   "created": "2026-10-27",
   "author": "arturuxui",
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "decisions": [
     {
       "date": "2026-10-30",
