@@ -172,7 +172,7 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "author": "arturuxui",
   "decisions": [
     {
@@ -236,6 +236,13 @@
       "quote": "берем Strokes/Secondary",
       "about": "кольцо неотмеченного 1px: Strokes/Secondary вместо Strokes/Tertiary",
       "status": "чат Driver · Checkbox; при выборе показаны варианты с контрастом, для Strokes/Secondary указано «нет, днём не хватает» (2,7:1 при норме 3:1)"
+    },
+    {
+      "date": "2026-12-14",
+      "by": "arturuxui",
+      "quote": "Да, собирай",
+      "about": "приёмка аудита куратором (этап 4) и предсборка (этап 5): пейдж 🚧 Checkbox · construction по образцу Switch (570:102), правка мастера 89:3071",
+      "status": "чат Driver · Checkbox, ответ на вопрос «Принимаешь аудит и даёшь «да» на сборку по этому плану с правкой мастера 89:3071?»; все 12 вопросов блока 8 закрыты (Figma 454:7740, прочитано 2026-12-14)"
     }
   ],
   "openQuestions": [
