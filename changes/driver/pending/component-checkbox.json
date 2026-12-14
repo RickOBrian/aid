@@ -141,7 +141,6 @@
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "454:7720",
     "componentPage": "907:2897",
     "components": {
       "checkbox": "89:3071"
@@ -196,7 +195,13 @@
       "False/Loading": "89:3076",
       "False/Disabled": "89:3081"
     },
-    "auditPageNote": "пейдж 👀 Checkbox · audit 454:7720 пуст после переноса секций в Archive 2026-12-14 (сверка 1203 узла / 365 текстов / 24 ссылки / 56 переходов совпала)"
+    "auditPageDeleted": "пейдж 👀 Checkbox · audit 454:7720 удалён 2026-12-14 после переноса секций в Archive (сверка 1203 узла / 365 текстов / 24 ссылки / 56 переходов совпала)",
+    "checkReport": {
+      "tool": "ds-component-check 0.3.0",
+      "date": "2026-12-14",
+      "table": "914:2467",
+      "verdict": "принять после правок: must 1 (пустой пейдж аудита) исправлен; should 2 (блок 10) и 3 (блок 6, сцена одной строки 914:2363) исправлены; вопрос Standards — кнопка превью анимации в блоке 5; ложные D5, D9, D15"
+    }
   },
   "relatedTokenChanges": [],
   "reviewRoute": null,
