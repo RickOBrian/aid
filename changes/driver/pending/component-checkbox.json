@@ -142,7 +142,7 @@
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
     "auditPage": "454:7720",
-    "componentPage": "194:3098",
+    "componentPage": "907:2897",
     "components": {
       "checkbox": "89:3071"
     },
@@ -165,7 +165,38 @@
     },
     "auditPrototypes": {
       "Themes · day/night (блок 4)": "454:7939"
-    }
+    },
+    "constructionPage": "907:2897",
+    "auditSection": "911:10396",
+    "archivePage": "619:3734",
+    "guideSection": "907:2350",
+    "changelogSection": "907:2879",
+    "changelogTable": "907:2880",
+    "constructionBlocks": {
+      "0": "907:2352",
+      "1": "907:2353",
+      "2": "907:2383",
+      "3": "907:2384",
+      "4": "907:2385",
+      "5": "907:2386",
+      "6": "907:2387",
+      "7": "907:2388",
+      "8": "907:2389",
+      "10": "907:2390",
+      "11": "907:2391",
+      "header": "907:2351"
+    },
+    "variants": {
+      "True/Default": "89:3072",
+      "True/Pressed": "906:1677",
+      "True/Loading": "906:1681",
+      "True/Disabled": "89:3079",
+      "False/Default": "89:3074",
+      "False/Pressed": "906:1679",
+      "False/Loading": "89:3076",
+      "False/Disabled": "89:3081"
+    },
+    "auditPageNote": "пейдж 👀 Checkbox · audit 454:7720 пуст после переноса секций в Archive 2026-12-14 (сверка 1203 узла / 365 текстов / 24 ссылки / 56 переходов совпала)"
   },
   "relatedTokenChanges": [],
   "reviewRoute": null,
