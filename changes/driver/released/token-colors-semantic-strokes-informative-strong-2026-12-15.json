@@ -1,0 +1,36 @@
+{
+  "id": "token-colors-semantic-strokes-informative-strong-2026-12-15",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "changeSummary": "Добавлена Strokes/Informative Strong — обводка контурного бейджа Soft (PR #508): #000000 44 % днём, #FFFFFF 36 % ночью, контраст на Bg/Primary 3,24:1 и 3,31:1. Strokes/Informative и Strokes/Secondary не меняются.",
+  "currentVersion": "1.17.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.18.0",
+  "proposedChangelogEntry": {
+    "type": "minor",
+    "changes": [
+      {
+        "kind": "added",
+        "description": "Добавлена переменная Strokes/Informative Strong — обводка контурного бейджа Soft, контраст с фоном не ниже 3:1.",
+        "details": "Strokes/Informative Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)"
+      }
+    ]
+  },
+  "addedTokens": [
+    "Strokes · Informative Strong"
+  ],
+  "figmaVariables": {
+    "Strokes/Informative Strong": "VariableID:1188:224"
+  },
+  "relatedTokenChanges": [],
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "released",
+  "created": "2026-12-15",
+  "author": "arturuxui",
+  "releasedVersion": "1.18.0",
+  "released": "2026-12-15"
+}

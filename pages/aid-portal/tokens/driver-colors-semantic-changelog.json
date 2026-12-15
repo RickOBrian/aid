@@ -1,11 +1,24 @@
 {
   "artifact": "Colors/Semantic",
-  "currentVersion": "1.17.0",
+  "currentVersion": "1.18.0",
   "figmaTable": {
     "fileKey": "ouP1hUC4YjVRpfgdvzy3FA",
     "nodeId": "45:905"
   },
   "entries": [
+    {
+      "version": "1.18.0",
+      "date": "2026-12-15",
+      "author": "Артур",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлена переменная Strokes/Informative Strong — обводка контурного бейджа Soft, контраст с фоном не ниже 3:1.",
+          "details": "Strokes/Informative Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)"
+        }
+      ]
+    },
     {
       "version": "1.17.0",
       "date": "2026-12-14",

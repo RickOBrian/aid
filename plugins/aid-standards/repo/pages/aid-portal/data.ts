@@ -452,6 +452,12 @@ const strokesRows: SemanticColorRow[] = [
     description: 'Для лёгкого отображения границ элемента',
   },
   {
+    name: 'Informative Strong',
+    day: { hex: '#000000', opacity: 44 },
+    night: { hex: '#FFFFFF', opacity: 36 },
+    description: 'Обводка контурного бейджа Soft, контраст с фоном не ниже 3:1',
+  },
+  {
     name: 'Informative Light Ind',
     day: { hex: '#FFFFFF', opacity: 16 },
     night: { hex: '#FFFFFF', opacity: 16 },
