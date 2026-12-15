@@ -6,7 +6,7 @@ arturuxui 17.11: шрифтовую часть отозвать. В силе о�
 секция «Шрифты вне стилей» на Switch Audit.
 
 Статус (16.11): **черновик v2 (замечания Standards 16.11 внесены), отправлен Штабу как вопрос к PD.**
-Источник: комментарии Валентины Волченковой на Switch Audit (New Rider Drafts `eSitSKeHzy5fOUF1n3zg2B`, 12.11),
+Источник: комментарии Валентины на Switch Audit (New Rider Drafts `eSitSKeHzy5fOUF1n3zg2B`, 12.11),
 lookup Standards 13.11 (designer-review-2026-11-12.md §5.2–5.3), чтение Rider Tokens `yrfG6u9osujKX8e1B14lpT`
 (коллекции typography-core и typography-sem, 16.11).
 
