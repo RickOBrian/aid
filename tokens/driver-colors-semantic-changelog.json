@@ -14,8 +14,8 @@
       "changes": [
         {
           "kind": "added",
-          "description": "Добавлена переменная Strokes/Informative Strong — обводка контурного бейджа Soft, контраст с фоном не ниже 3:1.",
-          "details": "Strokes/Informative Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)"
+          "description": "Добавлены переменные Strokes/Informative Strong и Strokes/Secondary Strong — обводки бейджей Soft и Neutral, контраст с фоном не ниже 3:1.",
+          "details": "Strokes/Informative Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)\n\nStrokes/Secondary Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)"
         }
       ]
     },

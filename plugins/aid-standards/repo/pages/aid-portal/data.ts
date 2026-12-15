@@ -440,6 +440,12 @@ const strokesRows: SemanticColorRow[] = [
     description: 'Для обводок второстепенных элементов',
   },
   {
+    name: 'Secondary Strong',
+    day: { hex: '#000000', opacity: 44 },
+    night: { hex: '#FFFFFF', opacity: 36 },
+    description: 'Обводка второстепенных элементов с контрастом с фоном не ниже 3:1, например бейджа Neutral',
+  },
+  {
     name: 'Tertiary',
     day: { hex: '#000000', opacity: 12 },
     night: { hex: '#FFFFFF', opacity: 20 },
