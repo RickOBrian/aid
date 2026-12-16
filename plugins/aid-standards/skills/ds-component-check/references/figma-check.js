@@ -1,7 +1,7 @@
 // ds-component-check · автопроверка пейджа аудита или сборки — только чтение.
 // Запуск: use_figma, fileKey — файл библиотеки; перед вызовом заменить CONFIG.
 // Скрипт ничего не меняет в файле. Вывод — JSON { meta, findings[], inventory }.
-// Правила — skills/ds-component-check/SKILL.md §3 (коды D1…D16).
+// Правила — skills/ds-component-check/SKILL.md §3 (коды D1…D17).
 
 const CONFIG = {
   FILE_KEY: '__FILE_KEY__',       // для отчёта: figma.root.name в use_figma имени файла не даёт
@@ -25,6 +25,10 @@ const CONFIG = {
     // пометки решений — только в блоке 8; подагент смотрит, в каком блоке строка
     { re: '\\((sergej|PD)[ ,]', why: 'пометка решения вне блока 8? (поздние решения PD)' },
   ],
+  // Иконка красится только группой иконок (правило arturuxui 2026-12-01, component-standards §9):
+  // Driver — Icons/*, Rider — Icon/*. Слой цвета иконки — «🎨 Color» (Driver Icons).
+  ICON_COLOR_PREFIXES: ['Icons/', 'Icon/'],
+  ICON_COLOR_LAYER: '🎨 ?Color',
   CAP: 15,                         // примеров на правило в выводе
 };
 
@@ -382,6 +386,44 @@ for (const mm of masters.filter(m => !inAudit(m) || mode === 'audit').slice(0, 4
   const first = mm.type === 'COMPONENT_SET' ? mm.children[0] : mm;
   for (const t of first.findAllWithCriteria({ types: ['TEXT'] }).slice(0, 6))
     out.inventory.masterTexts.push(`${mm.name} › ${t.name}: autoResize=${t.textAutoResize} trunc=${t.textTruncation} maxLines=${t.maxLines} sizingH=${t.layoutSizingHorizontal}`);
+}
+
+// ── D17 цвет иконки: только переменные иконок ──────────────────────────
+// Смотрим и внутрь экземпляров: цвет иконки в мастере — переопределение слоя «🎨 Color».
+const ICON_LAYER = new RegExp(CONFIG.ICON_COLOR_LAYER);
+const varCache = new Map();
+async function varOf(id) {
+  if (!varCache.has(id)) { let v = null; try { v = await figma.variables.getVariableByIdAsync(id); } catch (e) {} varCache.set(id, v); }
+  return varCache.get(id);
+}
+for (const mm of masters) {
+  if (mode !== 'construction' || inAudit(mm)) continue;
+  const icons = mm.findAll(n => {
+    if (!n.visible) return false;
+    if (ICON_LAYER.test(n.name)) return true;
+    if (n.type !== 'VECTOR' && n.type !== 'BOOLEAN_OPERATION') return false;
+    for (let p = n.parent; p && p !== mm; p = p.parent) if (p.type === 'INSTANCE') return true;
+    return false;
+  });
+  for (const n of icons) {
+    const strict = ICON_LAYER.test(n.name);
+    for (const key of ['fills', 'strokes']) {
+      const arr = n[key];
+      if (!Array.isArray(arr)) continue;
+      for (const p of arr) {
+        const id = p.boundVariables && p.boundVariables.color && p.boundVariables.color.id;
+        if (!id) continue;
+        const v = await varOf(id);
+        if (!v) continue;
+        const isIcon = CONFIG.ICON_COLOR_PREFIXES.some(px => v.name.startsWith(px));
+        const sc = v.scopes || [];
+        const shapeOk = !sc.length || sc.some(x => x === 'ALL_SCOPES' || x === 'ALL_FILLS' || x === 'SHAPE_FILL' || x === 'STROKE_COLOR');
+        if (!isIcon || !shapeOk)
+          add('D17', 'мастер', n, `цвет иконки ${key} = ${v.name}${shapeOk ? '' : ' (scope ' + sc.join(',') + ')'}`,
+            'иконка — только Icons/* в тон соседнему тексту: сверить scope, имя, день и ночь (component-standards §9, arturuxui 2026-12-01)', strict ? 'error' : 'warn');
+      }
+    }
+  }
 }
 
 out.meta.counts = counts;
