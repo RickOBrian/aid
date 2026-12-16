@@ -5,7 +5,7 @@ description: >
 destination: skills/_shared/standards/
 name: versioning-strategy
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   kind: standard
   platforms: [web, ios, android]
   owner: design-system-team
@@ -13,7 +13,7 @@ metadata:
 
 # Versioning Strategy
 
-> Статус: Draft · v1.0.2 · обновлено 2026-10-09
+> Статус: Draft · v1.0.3 · обновлено 2026-12-10
 
 ---
 
@@ -51,6 +51,7 @@ metadata:
 | Radius/Semantic | `Radius/Semantic` | `tokens/driver-radius-sem-changelog.json` |
 | Effects/Shadows | `Effects/Shadows` | `tokens/driver-effects-shadows-changelog.json` |
 | Icons | `Icons/Wilhelm` | `tokens/driver-icons-changelog.json` |
+| Illustrations | `Illustrations/Wilhelm` | `tokens/driver-illustrations-changelog.json` |
 
 Core-уровень (`Colors/Core`, `Spacing/Core` и т.д.) версионируется отдельно, когда Core-гайды или Core JSON существуют в product scope. Semantic ссылается на Core — см. зависимости ниже.
 
@@ -442,6 +443,7 @@ Bump rule: `1.0.0` → `1.1.0` (MINOR: new token).
 
 ## 11. Changelog
 
+- **1.0.3** — 2026-12-10. В таблицу коллекций Driver добавлена `Illustrations/Wilhelm` (`tokens/driver-illustrations-changelog.json`, AID-LU-29, #500).
 - **1.0.2** — 2026-10-09. Убрана ссылка на дамп `src/pages/FigmaStyles/`: артефакт легаси-Storybook, удаляется (ADR-044).
 - **1.0.1** — 2026-09-20. guide-lint: нормализация формы.
 - **1.0.0** — 2026-08-15. Первая версия: SemVer для tokens/components/skills, deprecation policy, release trains, cross-platform versioning, examples.

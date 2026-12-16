@@ -5,9 +5,9 @@ description: >
 destination: skills/_shared/standards/
 name: naming-conventions
 metadata:
-  version: "1.3.3"
+  version: "1.3.4"
   status: alpha
-  lastReviewed: "2026-11-22"
+  lastReviewed: "2026-12-10"
   machineFile: naming-conventions.json
   kind: standard
   platforms: [web, ios, android]
@@ -16,7 +16,7 @@ metadata:
 
 # Правила именования
 
-> Статус: Alpha · v1.3.3 · обновлено 2026-11-22
+> Статус: Alpha · v1.3.4 · обновлено 2026-12-10
 
 ---
 
@@ -84,6 +84,7 @@ collection-group-property-variant  →  bg-accent-main, space-16, color-neutral-
 | Radius/Semantic | `Radius/Semantic` | `tokens/driver-radius-sem-changelog.json` | `radiusData.ts` |
 | Effects/Shadows | `Effects/Shadows` | `tokens/driver-effects-shadows-changelog.json` | `shadowsData.ts` |
 | Icons | `Icons/Wilhelm` | `tokens/driver-icons-changelog.json` | `iconsData.ts` |
+| Illustrations | `Illustrations/Wilhelm` | `tokens/driver-illustrations-changelog.json` | `iconsData.ts` |
 
 Поле `collectionName` в data-файле = имя без суффикса -changelog.json
 (например `spacing-sem`).
@@ -320,6 +321,10 @@ Platform-specific детали — **внутри shared-гайда** (секц�
 
 ## 8. Changelog
 
+- **1.3.4** — 2026-12-10. В таблицу коллекций Driver добавлена
+  `Illustrations/Wilhelm` (`tokens/driver-illustrations-changelog.json`):
+  коллекция заведена в Driver Icons (AID-LU-29, #500), страницы на портале
+  нет — данные идут на страницу иконок.
 - **1.3.3** — 2026-11-22. Машинный слой: в канон слотов добавлен `overline`
   вслед за `ds-component-architecture-guide.md` 1.7.0 §9; из примеров
   Row убран `BottomSheetRow` (не заводится). Текст гайда не менялся:
