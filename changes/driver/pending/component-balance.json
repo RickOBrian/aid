@@ -29,7 +29,8 @@
       "Icons/Primary Light Ind",
       "Icons/Inactive Light Ind",
       "Bg/Actions",
-      "Icons/Warning"
+      "Icons/Warning",
+      "radius-12"
     ],
     "unsupportedStates": [
       "Hovered",
@@ -132,7 +133,7 @@
   "status": "pending",
   "created": "2026-10-27",
   "author": "arturuxui",
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "decisions": [
     {
       "date": "2026-10-30",
@@ -159,10 +160,17 @@
       "by": "arturuxui",
       "quote": "Б, как Standards",
       "about": "Токены State=Disabled: Icons/Inactive Light Ind + Texts/Disabled Light Ind вместо Icons/Informative Light Ind + Texts/Tertiary Light Ind"
+    },
+    {
+      "date": "2026-12-16",
+      "by": "arturuxui",
+      "quote": "Нужно сделать скругления у компонента .ActionBarItem. Поставь пока 12, а если потом дизайнер скажет поправить, то поправим.",
+      "about": "Скругление вариантов .ActionBarItem и слоя нажатия State 542:628 — radius-12 (было radius-flat); значение временное"
     }
   ],
   "openQuestions": [
     "Перенос правок в библиотечные мастера balance 89:2876 и bar/button 89:2891 — после согласования с дизайнером (frank.daniil) и разработчиком и «да» arturuxui (блок 1)",
-    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)"
+    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)",
+    "Скругление radius-12 поставлено временно (arturuxui 2026-12-16) — подтвердить у дизайнера (frank.daniil)"
   ]
 }
