@@ -6,6 +6,7 @@ import { TtmPage } from './TtmPage';
 import { ManagePage } from './ManagePage';
 import { TasksPage } from './TasksPage';
 import { TeamPage } from './TeamPage';
+import { RiderColorsBaselinePage } from './RiderColorsBaselinePage';
 import { RiderColorsPlanPage } from './RiderColorsPlanPage';
 import { TabBarPreviewPage } from './TabBarPreviewPage';
 import { IconsPage } from './IconsPage';
@@ -180,6 +181,15 @@ export function App() {
     return (
       <ProductAccentScope productId="rider">
         <RiderColorsPlanPage />
+      </ProductAccentScope>
+    );
+  }
+
+  // Снимок цветов Rider Ц2 (AID-149, presentbook-15): только по прямой ссылке — со шага Ц2 плана.
+  if (managePath === '/rider/preview/colors-baseline') {
+    return (
+      <ProductAccentScope productId="rider">
+        <RiderColorsBaselinePage />
       </ProductAccentScope>
     );
   }
