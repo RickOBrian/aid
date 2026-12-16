@@ -414,9 +414,10 @@ if (runDocs && base && !stops.some((s) => s.startsWith('head сменился'))
 // ---------- владелец зоны в CODEOWNERS ----------
 
 /* Последняя подходящая строка CODEOWNERS побеждает (так читает GitHub).
-   Упрощённый разбор шаблонов: `/` — от корня, `*` — без `/`, `**` — любые
-   каталоги, строка, кончающаяся на `/`, — каталог. Неразобранный шаблон
-   ведёт себя как «правило не совпало». */
+   Семантика gitignore: шаблон без `/` внутри соответствует имени на любом
+   уровне — `*` покрывает и корень (`CLAUDE.md`), и вложенные файлы; шаблон
+   со `/` считается от корня; `**` — любые каталоги, в том числе ни одного.
+   Шаблон, который не разобрали, ведёт себя как «правило не совпало». */
 const reEsc = (s) => s.replace(/[.+^${}()|[\]\\]/g, '\\$&');
 
 /* Логины владельцев для пути; [] — владельца нет; null — правил нет. */
@@ -435,12 +436,13 @@ function parseCodeowners(text) {
     let p = pattern;
     const dirOnly = p.endsWith('/');
     if (dirOnly) p = p.slice(0, -1);
-    if (p.startsWith('/')) p = p.slice(1);
-    else if (!p.startsWith('**')) p = `**/${p}`;
     let src = '';
+    if (p.startsWith('/')) p = p.slice(1);       // от корня
+    else if (!p.includes('/')) src = '(?:.*/)?'; // без слэша — на любом уровне
     for (let i = 0; i < p.length; i++) {
       const c = p[i];
-      if (c === '*' && p[i + 1] === '*') { src += '.*'; i++; }
+      // `**/` — любые каталоги, но и их отсутствие: корень тоже подходит.
+      if (c === '*' && p[i + 1] === '*') { src += p[i + 2] === '/' ? '(?:.*/)?' : '.*'; i += p[i + 2] === '/' ? 2 : 1; }
       else if (c === '*') src += '[^/]*';
       else if (c === '?') src += '[^/]';
       else src += reEsc(c);
@@ -470,9 +472,12 @@ function permLevel() {
    `--admin` есть только у роли admin (единственный bypass_actors в
    .github/rulesets/main-code-owners.json); у write он даёт ошибку, а не
    обход. */
-function ownerGate(rev, changed) {
+function ownerGate(changed) {
+  /* CODEOWNERS читаем из base (`origin/main`), не из head: GitHub берёт
+     правила ветки, в которую мержат, — иначе PR, меняющий сам CODEOWNERS,
+     оценивался бы по своим же правилам. */
   let text;
-  try { text = git('show', `${rev}:.github/CODEOWNERS`); } catch { return { needAdmin: false, others: [], level: 'unknown' }; }
+  try { text = git('show', 'origin/main:.github/CODEOWNERS'); } catch { return { needAdmin: false, others: [], level: 'unknown' }; }
   let me = '';
   try { me = gh('api', 'user', '--jq', '.login').trim(); } catch { /* не вошли — считаем, что чужих владельцев нет */ }
   const level = permLevel();
@@ -489,12 +494,12 @@ function ownerGate(rev, changed) {
   return { needAdmin: needAdmin && level === 'admin', others: [...others], level, me };
 }
 
-const bypassesOwner = (rev, changed) => ownerGate(rev, changed).needAdmin;
+const bypassesOwner = (changed) => ownerGate(changed).needAdmin;
 
 // ---------- 8. одобрение владельца зоны ----------
 
 if (base && files.length) {
-  const g = ownerGate(sha, files);
+  const g = ownerGate(files);
   if (g.others.length) {
     // Владельца зоны чужой для мержащего — «--admin» не помощь, нужен его «ок».
     const who = g.others.map((l) => `@${l}`).join(', ');
@@ -540,7 +545,7 @@ if (!doMerge) process.exit(0);
 // зелёные проверки» `--admin` не обходит ни при каком флаге.
 // `pr merge` — несколько запросов: после сбоя смотрим фактическое состояние.
 
-const adminArgs = bypassesOwner(sha, files) ? ['--admin'] : [];
+const adminArgs = bypassesOwner(files) ? ['--admin'] : [];
 console.log(`\nмерж: gh pr merge ${pr.number} --repo ${repo} --merge${adminArgs.length ? ' --admin' : ''} --match-head-commit ${sha}`);
 let mergeErr = null;
 try { gh('pr', 'merge', String(pr.number), '--repo', repo, '--merge', ...adminArgs, '--match-head-commit', sha); }
