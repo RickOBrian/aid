@@ -1,0 +1,244 @@
+{
+  "id": "component-spinner",
+  "type": "component",
+  "changeType": "added",
+  "taskType": "create",
+  "artifact": "Spinner",
+  "componentId": "spinner",
+  "product": "driver",
+  "changeSummary": "Spinner Driver — новый компонент индикатора неопределённой загрузки (AID-LU-34), флоу figma-library-workflow §3.1. Вкладывается в состояние Loading других компонентов (Button, Switch, Balance и др.) вместо прямой вставки иконки spinner Driver Icons 1711:8. Образец — Rider Spinner 1033:150 (пейдж 1033:2): служебный набор .Spinner/Arc (кадры анимации: вращение + дуга растягивается и сжимается) и набор Spinner, оси Size 16 / 24 / 32 × Tone. Дуга Driver рисуется по геометрии иконки spinner Driver Icons 1711:8: в рамке 24 осевая ⌀18, толщина 2, длина 270°, концы плоские (решение arturuxui 2026-12-01). Tone — 7 значений на переменных Icons/* (аналоги Rider + Primary Inverted и Warning) (правило arturuxui 2026-12-01: иконки красятся только токенами Icons). Пробелы токенов: размер иконки (в Driver нет коллекции Icon Size), длительности движения (в Driver нет Duration/*). Сборка 2026-12-01: пейдж 🚧 Spinner · construction 709:2 (описание набора — «Spinner · не опубликовано», номер версии — на релизе), мастера Spinner 709:186 (21 вариант, по умолчанию Size=24, Tone=Primary) и .Spinner/Arc 709:77 (24 кадра); гайд — секция 709:3, блоки 1–8, 10, 11; Changelog · Spinner 724:1038. Аудит — в Archive 619:3734, секция «Spinner · audit · 2026-12-01» 717:4458 (секция аудита 690:3, пейдж 690:2 удалён 2026-12-01 после сверки: узлы 840/840, тексты 267/267). readyfordev 2026-12-02: пейдж ✅ Spinner · readyfordev 709:2 в зоне 0 (разделитель 747:7749); шапка — заголовок Spinner, бейдж версии 1.0.0 → Changelog 724:1038 (Badge Kit в слоте шапки: бейджа версии у HeaderPage нет, #552), подзаголовок для дизайнера; блоки 10, 11 и плашка превью перенесены в Archive 717:4458 (747:976, 724:959, 724:975, 747:977); в таблице Changelog «Не опубликовано» → 1.0.0 со ссылкой на гайд 709:3.",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": "1.0.0",
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "Spinner: индикатор неопределённой загрузки для состояния Loading; оси Size 16 / 24 / 32 и Tone на Icons/*; служебный набор кадров .Spinner/Arc"
+  },
+  "proposal": {
+    "componentName": "Spinner",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9; образец — Rider Components 79UryRdexwKAv8vDIV5v4v, набор Spinner 1033:150, .Spinner/Arc 1033:4; геометрия дуги — Driver Icons AwRpEGfyeNjRbZP8KGG1wy, spinner 1711:8",
+    "tokensRequired": [
+      "Icons/Primary",
+      "Icons/Primary Inverted",
+      "Icons/Secondary",
+      "Icons/Accent",
+      "Icons/Warning",
+      "Icons/Primary Light Ind",
+      "Icons/Primary Dark Ind"
+    ],
+    "variants": {
+      "Spinner": {
+        "Size": [
+          "16",
+          "24",
+          "32"
+        ],
+        "Tone": [
+          "Primary",
+          "Primary Inverted",
+          "Secondary",
+          "Accent",
+          "Warning",
+          "Primary Light Ind",
+          "Primary Dark Ind"
+        ]
+      },
+      ".Spinner/Arc": {
+        "Step": "00–23"
+      },
+      "note": "Неинтерактивный компонент: состояний нет (Pressed, Disabled не применимы). Соответствие тонов Rider → Driver: Icon/Primary → Icons/Primary, Icon/Secondary → Icons/Secondary, Icon/Accent → Icons/Accent, Icon/Constant White → Icons/Primary Light Ind, Icon/Constant Black → Icons/Primary Dark Ind. Сверх аналогов Rider — Primary Inverted и Warning (нужны Button: Loading на primary и destructive). Концы дуги плоские, как у иконки Driver (у Rider — круглые)."
+    },
+    "modes": [
+      "day",
+      "night"
+    ],
+    "valueKinds": {
+      "colors": "semantic-token",
+      "size": "token-gap",
+      "motion": "token-gap",
+      "strokeWidth": "token-gap"
+    },
+    "tokenGaps": [
+      "icon-size: размеры 16 / 24 / 32 — в Driver нет коллекции Icon Size (у Rider — Icon Size)",
+      "motion: цикл вращения и цикл дуги — в Driver нет Duration/* (у Rider — Duration/Loop 2000 мс linear, Duration/Loop Pulse 1500 мс); связано с #582 и пробелом loading-spinner-cycle Button",
+      "stroke-width: толщина дуги 2 на всех размерах — литерал, в Driver нет токена толщины обводки"
+    ],
+    "unsupportedStates": [
+      "Pressed",
+      "Disabled",
+      "Hovered",
+      "Focused"
+    ],
+    "namingException": false,
+    "architectureException": true,
+    "confidence": "medium",
+    "reviewAt": "release",
+    "exceptionNote": "Анимация вшита в мастер .Spinner/Arc (After delay → Smart Animate у 24 кадров), как у Rider 1033:4 — против figma-library-workflow §4.1; ждёт decision:pd",
+    "exceptions": [
+      {
+        "id": "component-deviation-spinner-arc-animation",
+        "type": "architecture",
+        "status": "temporary",
+        "reviewAt": "release",
+        "pendingRef": "changes/driver/pending/component-deviation-spinner-arc-animation.json"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Давай сделаем так же, как в Rider: 1. Отдельно анимированная версия .Spinner/Arc. Векторы можешь отрисовать сам, взяв за основу иконку spinner, как пример дуги и ее исходных размеров. 2. Отдельно компонент Spinner с размерами 16, 24 и 32 и цветами. У нас имена переменных отличаются, но попробуй найти соответствующие. Если что, спроси у меня. И да, заводи страницу 👀 Spinner · audit"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Добавь Primary Inverted и Warning, концы плоские"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Да, переходи к сборке"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Сделай 24 по умолчанию."
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "иконки никогда не должны краситься токенами текста или фона или еще чего-либо, кроме как токенами Icons! … Просто надо соотнести цвет текста с цветом иконки в данном случае, но всегда смотри на скоупы, имена и режимы (день/ночь).",
+      "about": "Правило цвета иконок, PR #711 (component-standards 3.3.0)"
+    },
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Оставить, спросить PD",
+      "about": "Анимация в мастере .Spinner/Arc; сказано в чате Standards, передано Standards",
+      "status": "ждёт decision:pd"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "arturuxui",
+      "quote": "Переводи в ✅ · readyfordev и передай в штаб, чтобы завел issue"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "arturuxui",
+      "quote": "1.0.0 (Recommended)",
+      "about": "Номер версии для бейджа шапки и строки Changelog на readyfordev (ответ на вопрос в чате задачи)"
+    }
+  ],
+  "openQuestions": [
+    "Размеры 16 / 32 и длительности — пробелы токенов, одной анкетой PD",
+    "Переход кадров через ±180° (Rotor −180° → +120°): проверить в Present на сборке, что Smart Animate не откатывает дугу назад",
+    "Анимация в мастере .Spinner/Arc — отклонение component-deviation-spinner-arc-animation, ждёт decision:pd (вопрос общий для Rider и Driver, отправляет Standards через Штаб LU)"
+  ],
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "url": "https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/",
+    "auditPage": null,
+    "auditSection": "717:4458",
+    "auditBlocks": {
+      "header": "690:96",
+      "cover": "691:38",
+      "0": "691:48",
+      "1": "691:58",
+      "2": "691:68",
+      "3": "691:78",
+      "4": "691:88",
+      "5": "691:98",
+      "6": "691:108",
+      "7": "691:118",
+      "8": "691:128"
+    },
+    "auditPrototypes": {
+      ".Spinner · audit": "692:99",
+      "prototype": "694:465"
+    },
+    "input": [
+      {
+        "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+        "node": "672:1247"
+      },
+      {
+        "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
+        "node": "1711:8"
+      },
+      {
+        "fileKey": "79UryRdexwKAv8vDIV5v4v",
+        "node": "1033:150"
+      }
+    ],
+    "constructionPage": "709:2",
+    "guideSection": "709:3",
+    "guideBlocks": {
+      "header": "719:44",
+      "1": "709:4",
+      "2": "722:84",
+      "3": "722:181",
+      "4": "722:352",
+      "5": "724:556",
+      "6": "724:634",
+      "7": "724:828",
+      "8": "724:886"
+    },
+    "components": {
+      "Spinner": {
+        "set": "709:186",
+        "key": "c8008bdff209ced781271b4b5a65afc829c3dd10",
+        "variants": 21
+      },
+      ".Spinner/Arc": {
+        "set": "709:77",
+        "key": "35c745500cc6500b933cefb8b8ad43b602f2a681",
+        "variants": 24
+      }
+    },
+    "componentKey": "c8008bdff209ced781271b4b5a65afc829c3dd10",
+    "auditArchive": "717:4458",
+    "changelogSection": "724:1038",
+    "changelogTable": "724:1109",
+    "auditSectionInner": "690:3",
+    "usedIn": {
+      ".ButtonText": "550:520",
+      ".ButtonTextFloating": "564:4159",
+      ".ButtonIconFloating": "551:118",
+      "note": "Button AID-LU-23 перевёл State=Loading на Spinner Size=24, 30 экземпляров (737:2417…737:2533), 2026-12-01"
+    },
+    "readyfordevPage": "709:2",
+    "archivedFromGuide": {
+      "note": "747:976",
+      "10": "724:959",
+      "11": "724:975",
+      "previewBanner": "747:977"
+    },
+    "versionBadge": "I719:44;61:268;719:73"
+  },
+  "task": "Designer · 💠 Driver · Spinner",
+  "taskKey": "AID-LU-34",
+  "pr": 712,
+  "status": "pending",
+  "created": "2026-12-01",
+  "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui",
+  "updated": "2026-12-02",
+  "componentCheck": {
+    "construction": {
+      "date": "2026-12-01",
+      "verdict": "принять после правок (must 1)",
+      "mustFixed": [
+        "description 709:186 — HTML-сущности убраны"
+      ],
+      "table": "735:2315",
+      "open": [
+        "Анимация в мастере .Spinner/Arc — вопрос Standards",
+        "Кнопка «Превью анимации» — ждёт задачу Presentbook",
+        "Переход ±180° — проверить в Present"
+      ]
+    }
+  },
+  "relatedTokenChanges": [],
+  "issue": 723
+}

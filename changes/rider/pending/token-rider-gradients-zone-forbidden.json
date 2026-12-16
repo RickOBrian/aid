@@ -1,0 +1,42 @@
+{
+  "id": "token-rider-gradients-zone-forbidden",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Rider Gradients",
+  "collectionName": "rider-gradients",
+  "product": "rider",
+  "task": "designer-36 · AID-102 · Map Zone (issue #618)",
+  "changeSummary": "Переменные Zone Forbidden/Step 1, Step 2 и стиль Gradients/Zone Forbidden внесены в Figma 2026-11-26, без записи в репо. Запись заведена задним числом по поручению Штаба 2026-11-30.",
+  "status": "pending",
+  "created": "2026-11-30",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "undetermined",
+  "decisions": [
+    {
+      "by": "PD",
+      "date": "2026-11-26",
+      "quote": "Обе да",
+      "about": "Чат Designer · Components, 08:44:11 UTC, ответ на сообщение 08:03:53: «Градиент Zone Forbidden: коллекция `gradients` и стиль `Gradients/Zone Forbidden`, по образцу Driver. Ночь — те же значения #FF4002 → #FF00FF, пока вы не решите иначе»"
+    }
+  ],
+  "decisionsSource": "Сверка Штаба 2026-11-30 по транскрипту; автор записи транскрипт не читал. Тип версии, scope и имена Step 1/Step 2 в сообщении 08:03:53 не названы; minor назван только в отчёте после записи (08:46:39), с оговоркой «тоже после вашего „да“».",
+  "openQuestions": [
+    "Тип версии — вопрос PD на release-gate.",
+    "Scope ALL_SCOPES и имена Step 1/Step 2 отдельного «да» PD не имеют; у остальных 14 переменных коллекции gradients scope тот же, ALL_SCOPES."
+  ],
+  "proposedChanges": [
+    {
+      "kind": "added",
+      "description": "Добавлены переменные и стиль градиента Zone Forbidden",
+      "details": "Переменные: Zone Forbidden/Step 1 — #FF4002, Zone Forbidden/Step 2 — #FF00FF; Day = Night\nСтиль: Gradients/Zone Forbidden"
+    }
+  ],
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableIds": ["VariableID:1908:253", "VariableID:1908:254"],
+    "style": "Gradients/Zone Forbidden (key 744962d4878eb3a04122884b71b83c82b8a0de4b)",
+    "changelogRow": "1908:283",
+    "changelogVersionCell": "1908:284"
+  },
+  "publish": "Чтение Figma 2026-11-30: переменные скрыты от публикации (как вся коллекция gradients) и в статусе UNPUBLISHED; статус стиля API не вернул. Чейнжлог — «Не опубликовано»."
+}
