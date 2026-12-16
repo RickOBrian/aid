@@ -1,5 +1,6 @@
 ---
 name: ds-component-migration
+disable-model-invocation: true
 metadata:
   version: "1.2.2"
   platforms: [web, ios, android]
