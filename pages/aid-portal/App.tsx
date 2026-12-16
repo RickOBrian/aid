@@ -6,6 +6,9 @@ import { TtmPage } from './TtmPage';
 import { ManagePage } from './ManagePage';
 import { TasksPage } from './TasksPage';
 import { TeamPage } from './TeamPage';
+import { RiderColorsBaselinePage } from './RiderColorsBaselinePage';
+import { RiderColorsPlanPage } from './RiderColorsPlanPage';
+import { TabBarPreviewPage } from './TabBarPreviewPage';
 import { IconsPage } from './IconsPage';
 import { RadiusPage } from './RadiusPage';
 import { SpacingPage } from './SpacingPage';
@@ -163,6 +166,32 @@ export function App() {
   }
   if (managePath === '/manage/team') {
     return <TeamPage />;
+  }
+  // Превью TabBar Rider (AID-89, presentbook-10): только по прямой ссылке, без ссылок из меню.
+  if (managePath === '/rider/preview/tab-bar') {
+    return (
+      <ProductAccentScope productId="rider">
+        <TabBarPreviewPage />
+      </ProductAccentScope>
+    );
+  }
+
+  // План переработки цветов Rider (AID-127, presentbook-14): только по прямой ссылке.
+  if (managePath === '/rider/preview/colors-plan') {
+    return (
+      <ProductAccentScope productId="rider">
+        <RiderColorsPlanPage />
+      </ProductAccentScope>
+    );
+  }
+
+  // Снимок цветов Rider Ц2 (AID-149, presentbook-15): только по прямой ссылке — со шага Ц2 плана.
+  if (managePath === '/rider/preview/colors-baseline') {
+    return (
+      <ProductAccentScope productId="rider">
+        <RiderColorsBaselinePage />
+      </ProductAccentScope>
+    );
   }
 
   const { productId, remainder } = resolveProductRoute(currentAppPath());
