@@ -1,0 +1,32 @@
+{
+  "id": "token-rider-icon-secondary-inverted-description",
+  "type": "token",
+  "changeType": "changed",
+  "artifact": "Rider Colors/Semantic",
+  "collectionName": "rider-colors-semantic",
+  "product": "rider",
+  "task": "designer-37 · AID-103 · Rating Bar (issue #620)",
+  "changeSummary": "Изменено описание Icon/Secondary Inverted — без чужой семантики. Внёс в Figma Designer · Components 2026-11-26 08:45 UTC, вошло в 2.3.0. Значения и scope прежние. Запись заведена задним числом по решению Standards 2026-11-30, анкета задним числом не нужна.",
+  "status": "pending",
+  "created": "2026-11-30",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "patch",
+  "decisions": [
+    { "by": "PD", "date": "2026-11-26", "quote": "9а 10а", "about": "Чат Rating Bar, 07:57:27" },
+    { "by": "PD", "date": "2026-11-26", "quote": "Обе да", "about": "Чат Designer · Components, 08:44:11; текст, «Не опубликовано» и patch показаны" }
+  ],
+  "decisionsSource": "Сверка Штаба 2026-11-30 по транскрипту aid-designer 934a5265; Standards и автор записи транскрипт не читали.",
+  "proposedChanges": [
+    {
+      "kind": "changed",
+      "description": "Изменено описание Icon/Secondary Inverted — без чужой семантики",
+      "details": "Icon/Secondary Inverted: описание «Драгер» → «Вторичная иконка на светлом фоне (пустая звезда Rating Bar и др.)»; значения и scope прежние"
+    }
+  ],
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableId": "VariableID:23:30",
+    "changelogRow": "1908:296"
+  },
+  "publish": "Опубликовано PD 2026-11-30 в составе Rider Tokens 2.3.0; запись в tokens/ — через release-gate после PR #589."
+}

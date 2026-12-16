@@ -1,0 +1,135 @@
+{
+  "id": "component-driver-arrow",
+  "type": "component",
+  "changeType": "added",
+  "taskType": "create",
+  "artifact": "Driver Arrow",
+  "componentId": "driver-arrow",
+  "product": "driver",
+  "taskKey": "AID-LU-29",
+  "issue": 491,
+  "task": "designer-23",
+  "pr": 500,
+  "changeSummary": "Компонент Driver Arrow — стрелка положения водителя на иллюстрациях arrow_location из файла иконок (задача AID-LU-29, issue #491). Собран 09.12 на пейдже 🚧 Driver Arrow · construction 863:2283 после публикации иллюстраций arturuxui: набор 863:2300, варианты Size=20 863:2284 и Size=60 863:2292, в каждом экземпляр иконки Arrow, слой outline — Icons/Primary Inverted. Цвет — два свойства INSTANCE_SWAP: Color 20 (в Size=20) и Color 60 (в Size=60), Preferred — шесть иконок своего размера, по умолчанию violet; одно общее свойство невозможно — у свойства набора одно значение по умолчанию, и Size=60 получал иконку 20 (решение arturuxui 09.12). При смене Size цвет сбрасывается на violet. Контейнер дизайнер создаёт сам; рекомендации (72×72 для Size=60, Shadows/Shadow 3, обрезка выключена, вращается только стрелка) — в описании набора и гайде. Гайд — блоки 0–8, 10, 11, секция Changelog · Driver Arrow 866:3407, аудит — секцией Driver Arrow · audit · 2026-12-09 869:4955 на пейдже Archive 619:3734 (протокол 0.10.0 §3.1 п.6). Блок 10 — отчёт ds-component-check 0.3.0 от 09.12 со статусами правок. Driver arrow small 89:5932 уходит в Archive, Route Progress 89:5939 и пин Driver 89:5852 переходят на Driver Arrow (§3.9, таблица — блок 11); поворот вложенной стрелки в экземпляре Figma не переопределяет — задаётся в мастере родителя.",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": "1.0.0",
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "Driver Arrow — стрелка положения водителя: Size 20 и 60, цвет иконкой arrow_location с Preferred-значениями; направление задаёт родитель"
+  },
+  "proposal": {
+    "variants": {
+      "Size": [
+        "20",
+        "60"
+      ]
+    },
+    "properties": {
+      "Color 20": "INSTANCE_SWAP, только в Size=20; Preferred — arrow_location_<violet|violet_3d|green|red|blue|gray>_20; по умолчанию violet",
+      "Color 60": "INSTANCE_SWAP, только в Size=60; Preferred — те же _60; по умолчанию violet",
+      "note": "при смене Size цвет сбрасывается на violet — выставить заново"
+    },
+    "outline": "слой outline у экземпляра иконки — Icons/Primary Inverted (день #FFFFFF, ночь #2D2C2E), имя слоя не менять",
+    "containerNote": "Контейнер с тенью не вращается, вращается стрелка (решение 09.12). Рекомендация для Size=60: контейнер 72×72, тень Shadows/Shadow 3 (0/4, размытие 12, чёрный 16 %), обрезка содержимого выключена; для Size=20 — по месту, в описание и гайд.",
+    "unsupportedStates": [
+      "Pressed",
+      "Hovered",
+      "Focused",
+      "Disabled"
+    ],
+    "unsupportedStatesNote": "декоративный неинтерактивный индикатор; серый цвет — состояние пина Disabled, а не состояние компонента",
+    "a11y": "декоративная: скрыта от экранного диктора, положение озвучивает родитель",
+    "modes": [
+      "day",
+      "night"
+    ],
+    "masterDescriptionBeforeRelease": "Driver Arrow · не опубликовано",
+    "codeNote": "В коде одно свойство color (violet | violet_3d | green | red | blue | gray) и size (20 | 60). Два свойства Color 20 и Color 60 — ограничение Figma, в API не переносятся. Поворот задаёт родитель (Route Progress, пин Driver); плавность поворота — в задаче разработки родителя; при reduced-motion — поворот без анимации.",
+    "findings": [
+      "Блок 8: Route Progress — временная копия (отсоединённый вариант 50 %) до миграции Route Progress (§3.9); после миграции заменить настоящим экземпляром, поворот стрелки — в его мастере (Standards 09.12)"
+    ]
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": null,
+    "componentPage": "194:3106",
+    "components": {
+      "Driver Arrow": "863:2300",
+      "Driver Arrow · Size=20": "863:2284",
+      "Driver Arrow · Size=60": "863:2292",
+      "Driver arrow small (старый)": "89:5932",
+      "Пин Driver": "89:5852",
+      "Route Progress": "89:5939"
+    },
+    "componentKey": "87af1f38540def2a0d4bee64bca06031b4274b0d",
+    "iconsFile": {
+      "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
+      "page": "5653:46",
+      "section": "5654:46"
+    },
+    "constructionPage": "863:2283",
+    "auditSection": "869:4955",
+    "archivePage": "619:3734",
+    "guideSection": "866:2913",
+    "changelogSection": "866:3407",
+    "guideBlocks": {
+      "0": "869:3494",
+      "1": "866:2915",
+      "2": "866:3104",
+      "3": "866:3105",
+      "4": "866:3106",
+      "5": "866:3107",
+      "6": "866:3108",
+      "7": "866:3109",
+      "8": "866:3110",
+      "10": "869:3584",
+      "11": "869:3696"
+    },
+    "masterSection": "863:2300"
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "status": "pending",
+  "deviationRef": "changes/driver/pending/component-deviation-arrow-location-faces.json",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "author": "arturuxui",
+  "openQuestions": [
+    "Product Logic: сценарий цвета стрелки по статусу водителя и решение о повороте — задать до readyfordev, ответ — в decisions (Standards 09.12)"
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "будет две иконки 20×20 и 60×60, с соответствующими вариантами компонента. Вариации цветов тоже делаем внутри файла иконок, и делаем их пропсом в компоненте Driver Arrow с Preferred значениями. Контейнер дизайнер создаёт сам, а рекомендации по его размерам и конкретной тени пишем в описание и гайды компонента Driver Arrow.",
+      "about": "Иконки 20 и 60, цвета — в файле иконок, свойство цвета в компоненте Driver Arrow с Preferred; контейнер и тень — в описании и гайде"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ на вопросы в чате 💠 Driver Arrow)",
+      "quote": "Вверх",
+      "about": "Обе иконки смотрят вверх (как пин); 20×20 повёрнута на 90° против прежней; в Route Progress при замене экземпляра — поворот 90°"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui (ответ в чате 💠 Driver Arrow)",
+      "quote": "Color 20 ／ Color 60",
+      "about": "Цвет — два свойства INSTANCE_SWAP: Color 20 у Size=20 и Color 60 у Size=60, вместо одного Color (одно свойство набора ставило Size=60 иконку 20); вариантом Color не делать"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui",
+      "quote": "Удаляй, только ссылку в сборке сделай на секцию Driver Arrow · audit» на странице архива",
+      "about": "Пустой пейдж 👀 Driver Arrow · audit 460:2122 удалён; ссылка «Аудит — для истории →» на обложке сборки ведёт на секцию 869:4955 в Archive 619:3734"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "Standards (рабочий ответ на запрос приёмки)",
+      "quote": "Плавный поворот — это поведение родителя, не анимация компонента. Демо в блоке 5 не нужно.",
+      "about": "Блок 5 и codeNote: поворот задаёт родитель, плавность — в задаче разработки родителя, при reduced-motion — без анимации. Описание набора и обложка — «не опубликовано» без номера (§3.3); D9 ds-component-check 0.3.0 — ошибка скилла, #709"
+    }
+  ]
+}

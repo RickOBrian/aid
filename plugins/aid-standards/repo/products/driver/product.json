@@ -41,7 +41,8 @@
     "tokens/driver-radius-sem-changelog.json",
     "tokens/driver-effects-shadows-changelog.json",
     "tokens/driver-gradients-changelog.json",
-    "tokens/driver-icons-changelog.json"
+    "tokens/driver-icons-changelog.json",
+    "tokens/driver-illustrations-changelog.json"
   ],
   "releaseRoot": "changes/driver",
   "releasePendingRoot": "changes/driver/pending",
