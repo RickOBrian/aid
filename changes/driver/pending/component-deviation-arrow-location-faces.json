@@ -1,0 +1,18 @@
+{
+  "id": "component-deviation-arrow-location-faces",
+  "type": "component",
+  "exceptionType": "token-integrity",
+  "artifact": "arrow_location_* (12 иконок Illustrations)",
+  "product": "driver",
+  "standard": "skills/_shared/protocols/gates/token-integrity.md §10–11 — цвет не может быть raw-value; хекс — только при явном одобрении конкретных значений",
+  "actual": "Три грани у каждой из 12 иконок arrow_location_<цвет>_<20|60> (файл иконок AwRpEGfyeNjRbZP8KGG1wy, секция 5654:46), по шесть хексов в радиальных градиентах без токенов: violet: #C166F9→#9542FF, #7941C0→#8526FF, #6203DC→#9937FB; violet_3d: #C166F9→#9542FF, #7941C0→#8526FF, #6203DC→#9937FB (положение градиентов — как у пина Navigating 3D); green: #0BB04D→#6CE691, #13814E→#0EA057, #016844→#02A157; red: #D62347→#FB70AA, #D62347→#E82E54, #B11D3B→#E22B50; blue: #0D61FF→#2CC0FF, #0059FF→#2C75FF, #0345BE→#538FFF; gray: #6A6A6A→#959EA2, #585858→#818181, #424242→#818181. Источник — Driver arrow small 89:5932 (89:5936–5938) и пин Driver 89:5852. По теме не переключаются.",
+  "reason": "Стрелка — по сути иллюстрация, переезжает в файл иконок Driver; отдельные токены на градиенты не заводятся. Решение arturuxui 2026-11-09 после обсуждения с Сергеем. Вида «иллюстрация» в стандарте нет; решение по записи — decision:pd, #566. 09.12 грани переводили на токены Gradients/Arrow Location (6 переменных и 3 радиальных стиля в Driver Tokens, решение arturuxui «3б»); по решению arturuxui «Откатить и фиолетовые» (09.12) токены и стили сняты, грани снова на хексах.",
+  "recommendation": "До решения PD в #566 — 12 ассетов с хексами для обеих тем. PD одобрит хексы — status accepted, запись остаётся. PD потребует токены — перевести грани всех цветов на токены и снять запись. Дизайнер подтвердил 08.12: грани по теме не меняются.",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-arrow-location-faces.json",
+  "decidedBy": "arturuxui, 2026-11-09; 2026-12-09 отход расширен на 12 иконок решением arturuxui: «Вариации цветов тоже делаем внутри файла иконок, и делаем их пропсом в компоненте Driver Arrow с Preferred значениями» — хексы green, red, blue, gray и violet_3d опираются на него; ждёт PD, #566",
+  "created": "2026-11-09",
+  "updated": "2026-12-09",
+  "author": "arturuxui"
+}

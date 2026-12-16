@@ -1,0 +1,37 @@
+{
+  "id": "token-colors-semantic-option-secondary-2026-12-09",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "taskKey": "AID-LU-33",
+  "changeSummary": "Добавлены Icons/Option Secondary (иконки) и Strokes/Option Secondary (обводки) для опций заказа, значения как у Pastels/Bronze; Pastels/Bronze, Icons/Option и Strokes/Option не меняются. Нужны бейджу «До двери», PR #508.",
+  "currentVersion": "1.14.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.15.0",
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "minor",
+    "description": "Добавлены переменные Icons/Option Secondary и Strokes/Option Secondary для опций заказа.",
+    "details": "Icons/Option Secondary (scope: Shape)\n#A37B5B (Day)\n#996843 (Night)\n\nStrokes/Option Secondary (scope: Stroke)\n#A37B5B (Day)\n#996843 (Night)"
+  },
+  "addedTokens": [
+    "Icons · Option Secondary",
+    "Strokes · Option Secondary"
+  ],
+  "relatedTokenChanges": [
+    "token-colors-semantic-option-2026-12-08"
+  ],
+  "figmaVariables": {
+    "Icons/Option Secondary": "VariableID:1140:100",
+    "Strokes/Option Secondary": "VariableID:1140:116"
+  },
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "released",
+  "created": "2026-12-09",
+  "author": "arturuxui",
+  "releasedVersion": "1.15.0",
+  "released": "2026-12-09"
+}
