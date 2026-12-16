@@ -1,11 +1,24 @@
 {
   "artifact": "Colors/Semantic",
-  "currentVersion": "1.14.0",
+  "currentVersion": "1.15.0",
   "figmaTable": {
     "fileKey": "ouP1hUC4YjVRpfgdvzy3FA",
     "nodeId": "45:905"
   },
   "entries": [
+    {
+      "version": "1.15.0",
+      "date": "2026-12-09",
+      "author": "Артур",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Icons/Option Secondary и Strokes/Option Secondary для опций заказа.",
+          "details": "Icons/Option Secondary (scope: Shape)\n#A37B5B (Day)\n#996843 (Night)\n\nStrokes/Option Secondary (scope: Stroke)\n#A37B5B (Day)\n#996843 (Night)"
+        }
+      ]
+    },
     {
       "version": "1.14.0",
       "date": "2026-12-08",
