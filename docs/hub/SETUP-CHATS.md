@@ -38,11 +38,11 @@
 ## 2. Подготовка папок
 
 Каждый чат — своя папка, ветка от свежего `origin/main`. Команды ниже —
-для клона репозитория AID; при работе из форка подставить свой клон
-(`<клон aid>`) и обновить его от `upstream`:
+для клона `RickOBrian/aid`; приглашение с правами write нужно принять до
+этого шага (§1 и §6):
 
 ```bash
-cd <клон aid> && git fetch origin
+cd ~/Projects/aid && git fetch origin
 ```
 
 ```bash
@@ -90,6 +90,7 @@ git clone git@github.com:RickOBrian/aid-product-logic.git ~/Projects/aid-product
   "permissions": {
     "allow": [
       "Bash(gh pr merge * --merge --admin --match-head-commit *)",
+      "Bash(gh pr merge * --merge --match-head-commit *)",
       "Bash(node scripts/merge-precheck.mjs *)",
       "mcp__ccd_session_mgmt__clear_session"
     ]
@@ -173,14 +174,17 @@ docs/hub/STANDARDS-WORK.md и products/persefona/rules/. Скажи, на чём
 Это не украшение гайда, а известное ограничение — решается PD, а не
 настройкой:
 
-1. **Merge не может мержить в `main` AID.** У инженера-сотрудника нет
-   прав на `RickOBrian/aid` (работает из форка), поэтому
-   `gh pr merge --admin --match-head-commit` и `merge-precheck.mjs` для
-   чужих PR не сработают. Свой набор правил мержа у инженера — свой PR в
-   своей зоне в своих репозиториях; PR в AID мержит главный Merge. Карточка
-   `docs/hub/agents/merge.md` описывает чат с правом на `main` — при
-   выдаче прав набор не меняется, без прав чат только проверяет условия и
-   отвечает «стоп».
+1. **Merge мержит на правах write, а не admin** (решение PD 2026-12-16).
+   Инженеру выдано приглашение с правами write к `RickOBrian/aid`; он его
+   принимает у себя и работает из клона репозитория, а не из форка — иначе
+   `merge-precheck` не сможет ни проверить, ни смержить. Это значит: PR, у
+   которого все файлы в его зоне по
+   `.github/CODEOWNERS` (иконки и токены Presentbook, чейнчлоги
+   Rider/Driver, `changes/`, `products/persefona/`), он мержит сам; PR с
+   файлами зоны @RickOBrian ждёт одобрения PD — `--admin` этого не
+   заменяет, такой PR получает стоп. Шире права — «Только PD» п.2. Что
+   решил `merge-precheck` — строкой `мерж: --admin | обычный`; подробно —
+   `docs/hub/agents/merge.md`, «Права на main».
 2. **База логики — только через PD.** Запись в `aid-product-logic`
    мержит PD; у инженера — черновик и PR. Логика продукта в публичный
    `RickOBrian/aid` не переносится (`agents/product-logic.md`).
