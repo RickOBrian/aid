@@ -47,6 +47,12 @@ const bgRows: SemanticColorRow[] = [
     description: 'Для состояния ошибок',
   },
   {
+    name: 'Warning Solid',
+    day: { hex: '#D62347', opacity: 100 },
+    night: { hex: '#D62347', opacity: 100 },
+    description: 'Плотная заливка счётчика и точки уведомления',
+  },
+  {
     name: 'Overlay',
     day: { hex: '#000000', opacity: 40 },
     night: { hex: '#000000', opacity: 40 },

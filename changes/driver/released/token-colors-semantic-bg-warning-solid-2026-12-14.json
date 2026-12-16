@@ -1,0 +1,38 @@
+{
+  "id": "token-colors-semantic-bg-warning-solid-2026-12-14",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "changeSummary": "Добавлена Bg/Warning Solid — плотная заливка #D62347 днём и ночью для счётчика (BadgeCount) и точки уведомления (BadgeDot), PR #508. Bg/Warning и остальные Warning-токены не меняются.",
+  "currentVersion": "1.16.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.17.0",
+  "proposedChangelogEntry": {
+    "type": "minor",
+    "changes": [
+      {
+        "kind": "added",
+        "description": "Добавлена переменная Bg/Warning Solid — плотная заливка счётчика и точки уведомления.",
+        "details": "Bg/Warning Solid (scope: Frame, Shape)\n#D62347 (Day)\n#D62347 (Night)"
+      }
+    ]
+  },
+  "addedTokens": [
+    "Bg · Warning Solid"
+  ],
+  "figmaVariables": {
+    "Bg/Warning Solid": "VariableID:1180:112"
+  },
+  "relatedTokenChanges": [
+    "token-colors-semantic-option-pastels-2026-12-09"
+  ],
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "released",
+  "created": "2026-12-14",
+  "author": "arturuxui",
+  "releasedVersion": "1.17.0",
+  "released": "2026-12-14"
+}
