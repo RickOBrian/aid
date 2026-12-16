@@ -1,0 +1,38 @@
+{
+  "id": "token-colors-semantic-strokes-strong-2026-12-15",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "changeSummary": "Добавлены Strokes/Informative Strong и Strokes/Secondary Strong — обводки бейджей Soft и Neutral (PR #508): #000000 44 % днём, #FFFFFF 36 % ночью, контраст на Bg/Primary 3,24:1 и 3,31:1. Значения совпадают, смысл разный. Strokes/Informative и Strokes/Secondary не меняются.",
+  "currentVersion": "1.17.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.18.0",
+  "proposedChangelogEntry": {
+    "type": "minor",
+    "changes": [
+      {
+        "kind": "added",
+        "description": "Добавлены переменные Strokes/Informative Strong и Strokes/Secondary Strong — обводки бейджей Soft и Neutral, контраст с фоном не ниже 3:1.",
+        "details": "Strokes/Informative Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)\n\nStrokes/Secondary Strong (scope: Stroke)\n#000000 44% (Day)\n#FFFFFF 36% (Night)"
+      }
+    ]
+  },
+  "addedTokens": [
+    "Strokes · Informative Strong",
+    "Strokes · Secondary Strong"
+  ],
+  "figmaVariables": {
+    "Strokes/Informative Strong": "VariableID:1188:224",
+    "Strokes/Secondary Strong": "VariableID:1190:122"
+  },
+  "relatedTokenChanges": [],
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "released",
+  "created": "2026-12-15",
+  "author": "arturuxui",
+  "releasedVersion": "1.18.0",
+  "released": "2026-12-15"
+}

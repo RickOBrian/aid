@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, type ReactNode } from 'react';
 import { DsPageHeader } from './DsPageHeader';
 import { DS_PORTAL_LAYOUT_TOKENS, DS_TOKEN_TABLE_STYLE } from './dsChangelogTable';
 import { DS_PRODUCT_ACCENT_STYLE } from './dsProductAccent';
+import { withBase } from './base';
 import {
   PLAN,
   STATUS_META,
@@ -9,6 +10,7 @@ import {
   countByStatus,
   figmaUrl,
   formatDate,
+  isInternalUrl,
   planProgress,
   validatePlan,
   type PlanStep,
@@ -71,7 +73,13 @@ function StepRow({ step }: { step: PlanStep }) {
           <ul className="rcp-link-list">
             {links.map((l) => (
               <li key={l.url}>
-                <ExternalLink link={{ url: l.url }}>{l.label}</ExternalLink>
+                {isInternalUrl(l.url) ? (
+                  <a className="ds-accent-link" href={withBase(l.url)}>
+                    {l.label}
+                  </a>
+                ) : (
+                  <ExternalLink link={{ url: l.url }}>{l.label}</ExternalLink>
+                )}
               </li>
             ))}
           </ul>
