@@ -47,6 +47,12 @@ const bgRows: SemanticColorRow[] = [
     description: 'Для состояния ошибок',
   },
   {
+    name: 'Warning Solid',
+    day: { hex: '#D62347', opacity: 100 },
+    night: { hex: '#D62347', opacity: 100 },
+    description: 'Плотная заливка счётчика и точки уведомления',
+  },
+  {
     name: 'Overlay',
     day: { hex: '#000000', opacity: 40 },
     night: { hex: '#000000', opacity: 40 },
@@ -382,6 +388,36 @@ const iconsRows: SemanticColorRow[] = [
     night: { hex: '#0099E5', opacity: 100 },
     description: '',
   },
+  {
+    name: 'Option',
+    day: { hex: '#CC5A87', opacity: 100 },
+    night: { hex: '#BD4B78', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, «Детское кресло».',
+  },
+  {
+    name: 'Option Secondary',
+    day: { hex: '#A37B5B', opacity: 100 },
+    night: { hex: '#996843', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, «До двери».',
+  },
+  {
+    name: 'Option Tertiary',
+    day: { hex: '#6386A3', opacity: 100 },
+    night: { hex: '#437299', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, банковская карта и самолёт.',
+  },
+  {
+    name: 'Option Special',
+    day: { hex: '#6997CC', opacity: 100 },
+    night: { hex: '#5C86B8', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, автобусная полоса.',
+  },
+  {
+    name: 'Option Neutral',
+    day: { hex: '#4D4D5C', opacity: 100 },
+    night: { hex: '#818199', opacity: 100 },
+    description: 'Специфическое применение: только иконки опций заказа. Например, «Не курить».',
+  },
 ];
 
 const strokesRows: SemanticColorRow[] = [
@@ -404,6 +440,12 @@ const strokesRows: SemanticColorRow[] = [
     description: 'Для обводок второстепенных элементов',
   },
   {
+    name: 'Secondary Strong',
+    day: { hex: '#000000', opacity: 44 },
+    night: { hex: '#FFFFFF', opacity: 36 },
+    description: 'Обводка второстепенных элементов с контрастом с фоном не ниже 3:1, например бейджа Neutral',
+  },
+  {
     name: 'Tertiary',
     day: { hex: '#000000', opacity: 12 },
     night: { hex: '#FFFFFF', opacity: 20 },
@@ -414,6 +456,12 @@ const strokesRows: SemanticColorRow[] = [
     day: { hex: '#EBEDF0', opacity: 100 },
     night: { hex: '#FFFFFF', opacity: 16 },
     description: 'Для лёгкого отображения границ элемента',
+  },
+  {
+    name: 'Informative Strong',
+    day: { hex: '#000000', opacity: 44 },
+    night: { hex: '#FFFFFF', opacity: 36 },
+    description: 'Обводка контурного бейджа Soft, контраст с фоном не ниже 3:1',
   },
   {
     name: 'Informative Light Ind',
@@ -444,6 +492,36 @@ const strokesRows: SemanticColorRow[] = [
     day: { hex: '#23AD58', opacity: 100 },
     night: { hex: '#23AD58', opacity: 100 },
     description: '',
+  },
+  {
+    name: 'Option',
+    day: { hex: '#CC5A87', opacity: 100 },
+    night: { hex: '#BD4B78', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. Например, «Детское кресло».',
+  },
+  {
+    name: 'Option Secondary',
+    day: { hex: '#A37B5B', opacity: 100 },
+    night: { hex: '#996843', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. Например, «До двери».',
+  },
+  {
+    name: 'Option Tertiary',
+    day: { hex: '#6386A3', opacity: 100 },
+    night: { hex: '#437299', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. В паре с Icons/Option Tertiary.',
+  },
+  {
+    name: 'Option Special',
+    day: { hex: '#6997CC', opacity: 100 },
+    night: { hex: '#5C86B8', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. В паре с Icons/Option Special.',
+  },
+  {
+    name: 'Option Neutral',
+    day: { hex: '#4D4D5C', opacity: 100 },
+    night: { hex: '#818199', opacity: 100 },
+    description: 'Специфическое применение: только обводки бейджей опций заказа. В паре с Icons/Option Neutral.',
   },
 ];
 

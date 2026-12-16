@@ -1,0 +1,33 @@
+{
+  "id": "component-deviation-spinner-arc-animation",
+  "type": "component",
+  "product": "driver",
+  "componentId": "spinner",
+  "exceptionType": "architecture",
+  "standard": "figma-library-workflow §4.1: в мастер анимация не вшивается; анимация компонента — превью в Presentbook (persefona-figma-pages §6.9)",
+  "actual": "Служебный набор .Spinner/Arc 709:77 (AID Driver Components o0IUYIS7vadbmXPXd81ql9): у всех 24 кадров Step=00–23 реакция After delay (0,001 с) → Smart Animate linear на следующий кадр по кругу; шаг кадра 0,0625 с, цикл около 1,5 с — литералом до motion-токена (пробел, #582)",
+  "reason": "Как у Rider .Spinner/Arc 1033:4 (79UryRdexwKAv8vDIV5v4v, реакции у 24 из 24 кадров): спиннер крутится в макетах и прототипах, где он вложен в Loading других компонентов; без реакций в мастере он в прототипах стоит",
+  "recommendation": "Решение PD одним вопросом для Rider и Driver (отправляет Standards через Штаб LU): оставить реакции в служебном наборе кадров как исключение для индикаторов загрузки или снять и показывать движение только превью в Presentbook",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-spinner.json",
+  "decidedBy": "ждёт decision:pd",
+  "decisions": [
+    {
+      "date": "2026-12-01",
+      "by": "arturuxui",
+      "quote": "Оставить, спросить PD",
+      "about": "сказано в чате Standards, передано Standards"
+    }
+  ],
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "node": "709:77",
+    "guideNote": "740:6206"
+  },
+  "taskKey": "AID-LU-34",
+  "pr": 712,
+  "created": "2026-12-01",
+  "author": "ai-designer (Designer · 💠 Driver · Spinner · AID-LU-34), куратор arturuxui",
+  "issue": 723
+}

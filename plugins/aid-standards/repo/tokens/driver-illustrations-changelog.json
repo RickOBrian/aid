@@ -1,0 +1,23 @@
+{
+  "artifact": "Illustrations/Wilhelm",
+  "currentVersion": "1.0.0",
+  "figmaTable": {
+    "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
+    "nodeId": "5655:156"
+  },
+  "entries": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "author": "arturuxui",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены иллюстрации arrow_location — стрелка положения водителя: пять цветов и фиолетовая 3D, размеры 20×20 и 60×60",
+          "details": "arrow_location_violet_20 / _60\narrow_location_violet_3d_20 / _60\narrow_location_green_20 / _60\narrow_location_red_20 / _60\narrow_location_blue_20 / _60\narrow_location_gray_20 / _60"
+        }
+      ]
+    }
+  ]
+}
