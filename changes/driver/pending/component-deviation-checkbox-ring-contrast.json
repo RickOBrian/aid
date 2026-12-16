@@ -1,0 +1,30 @@
+{
+  "id": "component-deviation-checkbox-ring-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "Checkbox",
+  "product": "driver",
+  "standard": "skills/_shared/standards/accessibility.md §3 — контролы и графика не ниже 3:1 (should)",
+  "actual": "Checked=False: кольцо 1px Strokes/Secondary на диске Controls/Accent — Default: день 2,68:1 (ниже нормы), ночь 3,35:1 (проходит); Pressed, на диске со слоем 12 % Controls/Checked: день 2,60:1, ночь 2,83:1 (оба ниже нормы). Значения Driver Tokens прочитаны в Figma 2026-12-11.",
+  "reason": "Выбор arturuxui из четырёх вариантов, где у Strokes/Secondary был указан контраст 2,7:1 днём и 3,3:1 ночью и «нет, днём не хватает»; контраст в Pressed назван ему после выбора. Причину выбора arturuxui не указал. Не пробел токена: проходящий токен есть.",
+  "recommendation": "Strokes/Primary — 13,90:1 днём и 8,51:1 ночью в Default.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-checkbox-ring-contrast.json",
+  "decisions": [
+    {
+      "date": "2026-12-11",
+      "by": "arturuxui",
+      "quote": "берем Strokes/Secondary",
+      "about": "кольцо неотмеченного Checkbox, чат Driver · Checkbox"
+    },
+    {
+      "date": "2026-12-11",
+      "by": "Standards (чат arturuxui)",
+      "about": "отход уровня should — хватает записи и «соответствует» Standards, вопрос PD не нужен (docs/hub/BOARD.md, «Отклонения уровня should», решение PD 2026-12-01)"
+    }
+  ],
+  "decidedBy": "arturuxui, 2026-12-11",
+  "created": "2026-12-11",
+  "author": "arturuxui"
+}

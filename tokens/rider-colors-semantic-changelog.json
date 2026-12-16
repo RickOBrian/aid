@@ -1,11 +1,124 @@
 {
   "artifact": "Rider Colors/Semantic",
-  "currentVersion": "1.10.0",
+  "currentVersion": "2.2.0",
   "figmaTable": {
     "fileKey": "yrfG6u9osujKX8e1B14lpT",
     "nodeId": "31:66"
   },
   "entries": [
+    {
+      "version": "2.2.0",
+      "date": "2026-11-23",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Background/Handle и Background/Handle On Overlay — полоска Dragger шторки (BottomSheet); scope пустой, в панелях не видны",
+          "details": "Background/Handle: Day #000039 87%, Night #4A4A59 — поверх шторки\nBackground/Handle On Overlay: Day #FFFFFF, Night #6A6A80 — над шторкой, на затемнении\nscopes — нет (только .Dragger в BottomSheet)"
+        },
+        {
+          "kind": "added",
+          "description": "Добавлена переменная Background/Attention Tint — тонированная подложка тона внимания для иконки в круге (IconSurface Tone=Attention)",
+          "details": "Background/Attention Tint: Day #FF7200 10%, Night #FF7200 10% (значения как у Background/Zone Attention)\nscopes FRAME_FILL, SHAPE_FILL"
+        }
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-11-12",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Pastel/Tony, Text/Constant Black Loading, Text/Primary Loading, Text/Constant White Loading; служебные Map/Dark и Mode Switch — только Figma, в код не выгружаются",
+          "details": "Pastel/Tony: Day #FFEFEB, Night #3A1B19\nText/Constant Black Loading: Day #0F0F1F 20%, Night #0F0F1F 20% — постоянный тёмный цвет текста на белых кнопках в сторисах\nText/Primary Loading: Day #0F0F1F 20%, Night #F8FAFF 20% — основной текст в состоянии загрузки\nText/Constant White Loading: Day #FFFFFF 20%, Night #F8FAFF 20% — постоянный белый текст в состоянии загрузки (Button, State=Pending)\nscopes TEXT_FILL; Pastel/Tony — FRAME_FILL, SHAPE_FILL\nMap/Dark (только Figma): Day false, Night true — видимость тёмной картинки в Map\nMode Switch (только Figma): Day \"Day\", Night \"Night\" — переключение элементов в инстансах по теме"
+        },
+        {
+          "kind": "changed",
+          "description": "Изменены значения Background/Overlay — фон под модалками",
+          "details": "Background/Overlay: Day #000000 30% → #242429 40%, Night #000000 30% → #000000 64%"
+        }
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-11-10",
+      "author": "arturuxui",
+      "type": "major",
+      "changes": [
+        {
+          "kind": "changed",
+          "description": "Переименовано 4 переменные",
+          "details": "Tint/Warning → Background/Warning Tint\nTint/Special → Background/Special Tint\nTint/Success → Background/Success Tint\nTint/Accent → Background/Accent Tint\nКак мигрировать: в коде заменить Tint/X на Background/X Tint; в Figma ключи переменных прежние, привязки в макетах не ломаются"
+        }
+      ]
+    },
+    {
+      "version": "1.13.0",
+      "date": "2026-11-09",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Tint/* — тонированные подложки для иконки в круге (компонент IconSurface)",
+          "details": "Tint/Accent: Day #F9EDFF, Night #3C235B\nTint/Success: Day #EAFCF0, Night #0F3821\nTint/Special: Day #E9F5FB, Night #203450\nTint/Warning: Day #FFEFEB, Night #482725\nscopes FRAME_FILL, SHAPE_FILL"
+        },
+        {
+          "kind": "changed",
+          "description": "Изменены значения Icon/Success, Icon/Special и Icon/Warning — новое решение по цветам иконок во всём Rider",
+          "details": "Icon/Success: Day #23AD58 → #10A236, Night #D2FF73 → #05B047\nIcon/Special: Night #005AFF → #4F89FF\nIcon/Warning: Night #E53828 → #FF4730"
+        }
+      ]
+    },
+    {
+      "version": "1.12.0",
+      "date": "2026-10-30",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлена переменная Stroke/Separator Secondary — второй, более плотный вид разделителя (для серых поверхностей Background/Secondary)",
+          "details": "Stroke/Separator Secondary: Day #777788 32%, Night #777788 45%; scopes STROKE_COLOR, FRAME_FILL, SHAPE_FILL"
+        },
+        {
+          "kind": "changed",
+          "description": "У Stroke/Separator расширена область применения: кроме обводок — заливка фреймов и фигур (линия Divider — прямоугольник с заливкой)",
+          "details": "Stroke/Separator: scopes STROKE_COLOR → STROKE_COLOR, FRAME_FILL, SHAPE_FILL"
+        },
+        {
+          "kind": "added",
+          "description": "Добавлены переменные pressed для статусных фонов: Background/Warning Pressed, Background/Attention Pressed, Background/Accent Pressed (компонент Banner Status)",
+          "details": "Background/Warning Pressed: Day #CA2314, Night #C02617\nBackground/Attention Pressed: Day #E0AF00, Night #E0AF00\nBackground/Accent Pressed: Day #7521E0, Night #753FE0\nзатемнение 12 %; scopes FRAME_FILL, SHAPE_FILL"
+        },
+        {
+          "kind": "changed",
+          "description": "Ночные значения Background/Warning и Background/Accent затемнены: белый текст Text/Constant White на них проходит контраст 4,5:1",
+          "details": "Background/Warning: Night #E53828 → #DA2B1A (4,08 → 4,63:1)\nBackground/Accent: Night #884DFF → #8548FF (4,42 → 4,60:1)"
+        },
+        {
+          "kind": "added",
+          "description": "Добавлена служебная переменная Theme/Is Dark (boolean, только Figma) — видимость слоёв по теме, где режим наложения не переключается темой",
+          "details": "Theme/Is Dark: Day false, Night true; в код не экспортируется"
+        }
+      ]
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-10-22",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлена переменная Background/Tab Selected — фон выбранного таба в TabBar",
+          "details": "Background/Tab Selected: Day #D9D9D9 50% (Plus darker), Night #FFFFFF 20%"
+        }
+      ]
+    },
     {
       "version": "1.10.0",
       "date": "2026-10-15",
