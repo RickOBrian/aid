@@ -46,8 +46,9 @@ Review (отправитель — сессия Review), не автор; Merge 
    сверены руками.
 
 Команда — только
-`gh pr merge N --repo RickOBrian/aid --merge --admin --match-head-commit SHA`;
-GitHub часто даёт TLS-таймаут — повторить.
+`gh pr merge N --repo RickOBrian/aid --merge [--admin] --match-head-commit SHA`;
+`--admin` ставит `merge-precheck` сам (см. «Права на main» ниже), руками флаг
+не выбирать. GitHub часто даёт TLS-таймаут — повторить.
 
 Перед мержем — `node scripts/merge-precheck.mjs N` (AID-113): одной
 командой head SHA, состояние PR, CI, уровень, «ок» Review или строки
@@ -82,15 +83,34 @@ PD», сверенный по записи или «да» PD, — `--ack PD<n>`
 PD. Только чтение: `Bash(gh pr view *)`, `Bash(gh pr diff *)`,
 `Bash(gh pr checks *)`, `Bash(git fetch *)`, `Bash(git diff *)`,
 `Bash(git log *)`, `Bash(git checkout --detach origin/main)`. Мерж:
-`Bash(gh pr merge * --repo RickOBrian/aid --merge --admin --match-head-commit *)`.
+`Bash(gh pr merge * --repo RickOBrian/aid --merge --admin --match-head-commit *)`
+и то же без `--admin` — `Bash(gh pr merge * --repo RickOBrian/aid --merge --match-head-commit *)`
+(какой вариант, решает `merge-precheck`, см. «Права на main»).
 Скрипт проверки: `Bash(node scripts/merge-precheck.mjs *)` — внутри он
-вызывает `gh pr view`, `git fetch` и в режиме `--merge` ту же команду
-мержа; код из PR не исполняет.
-`gh api` и `Bash(gh *)` не давать. Режим разрешений чата — по умолчанию
+вызывает `gh pr view`, `gh api user`, `git fetch` и в режиме `--merge` ту
+же команду мержа; код из PR не исполняет.
+`gh api` и `Bash(gh *)` не давать; исключение — `gh api user` и чтение
+`.permissions` репозитория внутри `merge-precheck` (нужны, чтобы выбрать
+`--admin` и сверить владельца зоны). Режим разрешений чата — по умолчанию
 (не авто): команда мержа выполняется по правилу, прочие действия
 спрашивают PD.
 
-`--admin` обходит ruleset «одобрение владельца зоны» (CODEOWNERS =
-@RickOBrian, под этой учёткой работают все чаты): GitHub-гейт «одобрение
-PD» здесь закрывает агент по условиям мержа. Ruleset «только PR и зелёные
-проверки» `--admin` не обходит.
+## Права на main
+
+Решение PD 2026-12-16 (дано в этом чате): Merge · LU мержит под учёткой
+`arturuxui` с правами **write** — не admin. Из этого следует:
+
+- `--admin` обходит ruleset «одобрение владельца зоны» (CODEOWNERS), и
+  доступен он только роли admin — единственный `bypass_actors` в
+  `.github/rulesets/main-code-owners.json`. Ruleset «только PR и зелёные
+  проверки» `--admin` не обходит никогда.
+- Правило владельца зоны требует «ок» владельца на последнем коммите, а
+  свой PR одобрить нельзя. Поэтому по файлам PR три случая: владельца
+  нет — обычный мерж; владелец — сам мержащий — `--admin`; владелец
+  другой — нужно его «ок», `--admin` этого не заменяет. Что из этого
+  вышло, `merge-precheck` пишет строкой `мерж: --admin | обычный` и
+  стопом «правило владельца зоны: @… должен одобрить».
+- Под учёткой PD владелец зоны всегда он сам (`* @RickOBrian`), поэтому
+  там `--admin` и остаётся нормой. PR, задевший файлы зоны @RickOBrian,
+  под учёткой с правами write без его «ок» не пройдёт — это правило и
+  оставлено. Шире права — «Только PD» п.2.

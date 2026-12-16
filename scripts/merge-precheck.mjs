@@ -22,7 +22,11 @@
  *   - совпадения diff с пунктами «Только PD» (эвристика по добавленным строкам
  *     и путям) и правка разделов-предохранителей;
  *   - два контура в одном PR;
- *   - check-docs на дереве head (версия скрипта — из main).
+ *   - check-docs на дереве head (версия скрипта — из main);
+ *   - `--merge`: файлы, у которых в .github/CODEOWNERS нет владельца или
+ *     владелец — тот, кто мержит (сверка с `gh api user`): такие PR мержатся
+ *     `--admin`; иначе — обычным мержем без `--admin`, чтобы правила защиты
+ *     `main` оставались в силе (решение PD 2026-12-16, права Merge · LU).
  *
  * Не проверяет и не может: что изменения прочитаны и совпадают с описанием
  * (условие 3), кто автор комментария «ок» (все чаты — одна учётка GitHub),
@@ -407,6 +411,102 @@ if (runDocs && base && !stops.some((s) => s.startsWith('head сменился'))
   }
 } else if (!runDocs) warns.push('check-docs пропущен (--no-docs)');
 
+// ---------- владелец зоны в CODEOWNERS ----------
+
+/* Последняя подходящая строка CODEOWNERS побеждает (так читает GitHub).
+   Упрощённый разбор шаблонов: `/` — от корня, `*` — без `/`, `**` — любые
+   каталоги, строка, кончающаяся на `/`, — каталог. Неразобранный шаблон
+   ведёт себя как «правило не совпало». */
+const reEsc = (s) => s.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+
+/* Логины владельцев для пути; [] — владельца нет; null — правил нет. */
+function ownersOf(path, rules) {
+  let last = null;
+  for (const { re, owners } of rules) if (re.test(path)) last = owners;
+  return last;
+}
+
+function parseCodeowners(text) {
+  const rules = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/#.*/, '').trim();
+    if (!line) continue;
+    const [pattern, ...owners] = line.split(/\s+/);
+    let p = pattern;
+    const dirOnly = p.endsWith('/');
+    if (dirOnly) p = p.slice(0, -1);
+    if (p.startsWith('/')) p = p.slice(1);
+    else if (!p.startsWith('**')) p = `**/${p}`;
+    let src = '';
+    for (let i = 0; i < p.length; i++) {
+      const c = p[i];
+      if (c === '*' && p[i + 1] === '*') { src += '.*'; i++; }
+      else if (c === '*') src += '[^/]*';
+      else if (c === '?') src += '[^/]';
+      else src += reEsc(c);
+    }
+    rules.push({ re: new RegExp(`^${src}${dirOnly ? '(/|$)' : '$'}`), owners });
+  }
+  return rules;
+}
+
+/* Права текущей учётки в репозитории — из GitHub. Сеть или доступ не
+   ответили — 'unknown': тогда `--admin` не ставим, правило защиты остаётся
+   в силе. */
+function permLevel() {
+  try {
+    const p = gh('api', `repos/${repo}`, '--jq', '.permissions');
+    return JSON.parse(p).admin ? 'admin' : JSON.parse(p).push ? 'write' : 'read';
+  } catch { return 'unknown'; }
+}
+
+/* Что мешает обычному мержу (правило «одобрение владельца зоны»).
+
+   GitHub требует одобрения владельца зоны на последнем коммите, а свой PR
+   одобрить нельзя. Отсюда ровно три случая по файлам PR:
+     - владельца нет — одобрение не нужно, обычный мерж;
+     - владелец — тот, кто мержит, — нужен обход, `--admin`;
+     - владелец — кто-то другой — нужен его «ок», `--admin` не помощь.
+   `--admin` есть только у роли admin (единственный bypass_actors в
+   .github/rulesets/main-code-owners.json); у write он даёт ошибку, а не
+   обход. */
+function ownerGate(rev, changed) {
+  let text;
+  try { text = git('show', `${rev}:.github/CODEOWNERS`); } catch { return { needAdmin: false, others: [], level: 'unknown' }; }
+  let me = '';
+  try { me = gh('api', 'user', '--jq', '.login').trim(); } catch { /* не вошли — считаем, что чужих владельцев нет */ }
+  const level = permLevel();
+  const rules = parseCodeowners(text);
+  let needAdmin = false;
+  const others = new Set();
+  for (const f of changed) {
+    for (const o of (ownersOf(f.path, rules) ?? [])) {
+      const login = o.replace(/^@/, '');
+      if (login === me) needAdmin = true;
+      else others.add(login);
+    }
+  }
+  return { needAdmin: needAdmin && level === 'admin', others: [...others], level, me };
+}
+
+const bypassesOwner = (rev, changed) => ownerGate(rev, changed).needAdmin;
+
+// ---------- 8. одобрение владельца зоны ----------
+
+if (base && files.length) {
+  const g = ownerGate(sha, files);
+  if (g.others.length) {
+    // Владельца зоны чужой для мержащего — «--admin» не помощь, нужен его «ок».
+    const who = g.others.map((l) => `@${l}`).join(', ');
+    if (g.level !== 'admin') {
+      stops.push(`правило владельца зоны: ${who} должен одобрить последний коммит (учётка мержащего — ${g.me || '?'}, права ${g.level}); --admin не поможет`);
+    } else {
+      warns.push(`владелец зоны ${who} — не мержащий; у учётки права admin, PR мержится --admin без его «ок» — это и есть гейт merge.md`);
+    }
+  }
+  info.push(`мерж: ${g.needAdmin ? '--admin (владелец зоны — сам мержащий)' : 'обычный'}`);
+}
+
 // ---------- отчёт ----------
 
 const out = [];
@@ -434,12 +534,16 @@ if (stops.length) process.exit(1);
 if (!doMerge) process.exit(0);
 
 // ---------- --merge ----------
-// Команда — ровно из merge.md: --merge --admin --match-head-commit SHA.
+// Флаг `--admin` выбирает ownerGate: он нужен только роли admin и только
+// когда владелец зоны — сам мержащий. Чужих владельцев `--admin` не
+// заменяет их «ок», такой PR остановлен ещё выше. Ruleset «только PR и
+// зелёные проверки» `--admin` не обходит ни при каком флаге.
 // `pr merge` — несколько запросов: после сбоя смотрим фактическое состояние.
 
-console.log(`\nмерж: gh pr merge ${pr.number} --repo ${repo} --merge --admin --match-head-commit ${sha}`);
+const adminArgs = bypassesOwner(sha, files) ? ['--admin'] : [];
+console.log(`\nмерж: gh pr merge ${pr.number} --repo ${repo} --merge${adminArgs.length ? ' --admin' : ''} --match-head-commit ${sha}`);
 let mergeErr = null;
-try { gh('pr', 'merge', String(pr.number), '--repo', repo, '--merge', '--admin', '--match-head-commit', sha); }
+try { gh('pr', 'merge', String(pr.number), '--repo', repo, '--merge', ...adminArgs, '--match-head-commit', sha); }
 catch (e) { mergeErr = e.message; }
 let after;
 try { after = JSON.parse(gh('pr', 'view', String(pr.number), '--repo', repo, '--json', 'state,mergeCommit')); } catch { after = null; }
