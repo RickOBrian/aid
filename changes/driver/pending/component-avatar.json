@@ -60,12 +60,17 @@
       "by": "arturuxui, в чате 💠 Driver · Row Avatar",
       "quote": "Да, всё ✓",
       "about": "Предсборка: 1а — фиксированный квадрат 44 / 48 / 56 (size raw-value), содержимое по центру; 2а — фон Initials Pastels/Azure; 3а — старый avatar 89:4931 остаётся в Rows до замены в макетах (§3.9), потом Archive; 4а — блок 8: Rows/line 89:5009 и Rows/ActiveOrderClientView 89:4949; 5а — иконка IconSurface по умолчанию cash"
+    },
+    {
+      "date": "2026-12-18",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Да, так",
+      "about": "Правило выбора Type у Avatar, блок 5 (1017:2822): есть фото — Photo, нет фото — Initials, нет и имени — Placeholder"
     }
   ],
   "openQuestions": [
     "Подложка под Avatar Photo, пока фото грузится (сейчас круг пустой) — хозяин дизайнер, блок 1, узел 1018:1484 (варианты 1018:1484, 1018:1486, 1018:1488)",
     "preferredValues у свойства Icon набора IconSurface (сейчас 0) — хозяин designer-19, блок 1, узел 1018:1533; до readyfordev",
-    "Правило выбора Type у Avatar (есть фото — Photo, нет фото — Initials, нет и имени — Placeholder) не подтверждено — хозяин arturuxui, блок 5, узел 1017:2822",
     "Вопрос Product Logic (запасной вид вместо фото, человек и объект, интерактивность аватара) не задан — хозяин designer-19, блок 5, узел 1017:2822"
   ],
   "proposal": {
@@ -296,6 +301,6 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "author": "arturuxui"
 }
