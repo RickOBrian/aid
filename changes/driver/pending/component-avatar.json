@@ -1,5 +1,9 @@
 {
   "id": "component-avatar",
+  "taskKey": "AID-LU-25",
+  "issue": 487,
+  "pr": 803,
+  "task": "designer-19",
   "type": "component",
   "changeType": "changed",
   "taskType": "evolve",
@@ -58,7 +62,12 @@
       "about": "Предсборка: 1а — фиксированный квадрат 44 / 48 / 56 (size raw-value), содержимое по центру; 2а — фон Initials Pastels/Azure; 3а — старый avatar 89:4931 остаётся в Rows до замены в макетах (§3.9), потом Archive; 4а — блок 8: Rows/line 89:5009 и Rows/ActiveOrderClientView 89:4949; 5а — иконка IconSurface по умолчанию cash"
     }
   ],
-  "openQuestions": [],
+  "openQuestions": [
+    "Подложка под Avatar Photo, пока фото грузится (сейчас круг пустой) — хозяин дизайнер, блок 1, узел 1018:1484 (варианты 1018:1484, 1018:1486, 1018:1488)",
+    "preferredValues у свойства Icon набора IconSurface (сейчас 0) — хозяин designer-19, блок 1, узел 1018:1533; до readyfordev",
+    "Правило выбора Type у Avatar (есть фото — Photo, нет фото — Initials, нет и имени — Placeholder) не подтверждено — хозяин arturuxui, блок 5, узел 1017:2822",
+    "Вопрос Product Logic (запасной вид вместо фото, человек и объект, интерактивность аватара) не задан — хозяин designer-19, блок 5, узел 1017:2822"
+  ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
     "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер avatar 89:4931; аудит 460:889, блок 8.1 «Варианты рядом» 507:15697",
