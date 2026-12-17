@@ -6,7 +6,7 @@
   "artifact": "Avatar, IconSurface",
   "componentId": "avatar",
   "product": "driver",
-  "changeSummary": "Avatar Driver — развитие (designer-19, issue #487, задача AID-LU-25), флоу figma-library-workflow 0.8.0 §3.1. Мастер `avatar` 89:4931 (Rows): одна ось Type = Photo / No photo / Letters / Icon, все 44×44, без auto layout, без свойств; Web-компонента нет. 20 из 22 экземпляров — Type=Icon как «иконка в цветном круге» (Controls/bar/slider 89:2930 — 16, Rows/line 89:5009 — 4), Photo — 2 (Rows/ActiveOrderClientView 89:4949 растянут до 48, Widgets/instruction/rounded 89:3249 — до 56). Токены мастера на переменных Driver и совпадают с каноном data.ts. По ответам куратора arturuxui 27.10 «1а, 2а, 3а, 4 — оба, 5а, 6а, 7а, 8а»: разделить на Avatar (Photo / Initials / Placeholder) и IconSurface (иконка в круге), bar/slider и line перевести на IconSurface; ось Size 44 / 48 / 56 с таблицей размеров иконки и букв (ряд — за дизайнером); свойства Text initials, Instance swap icon, фото — заливкой слоя image; фон круга IconSurface — фон-токен, не Icons/*; имена Avatar / IconSurface вне группы Rows/; online-бейдж — идеей, не в этой задаче. Вопрос 4 (иконка на пастели ночью: Icons/Primary Light Ind или Icons/Secondary Inverted) — ответ дизайнера получен 07.12: белая в обеих темах (proposal.toneBindings); на пейдже оба варианта в обеих темах с контрастом — днём на Corn 1.8:1 в любом варианте, ночью белая лучше на Cobalt и Azure, Secondary Inverted — на Corn. Сборка также: auto layout, круг рамкой с радиусом на токене вместо VECTOR, описание сета вместо «label». Аудит — пейдж «👀 Avatar · audit» 460:889, блоки 0–8, день и ночь на 360; мастер не правился. Ответы Standards 30.10 (#506): п.4 — имена Avatar и IconSurface приняты (naming-conventions §4); п.5 — initial 1.0.0: выпущенной версии нет (currentVersion null, release-gate, component-gate); п.8 — lookup фон-токена IconSurface. Lookup 02.11 (data.ts Driver, контраст иконки WCAG 1.4.11, порог 3:1; полупрозрачные иконки — поверх пастели): фон-токены Bg/Tertiary и Bg/Primary Light Ind не проходят (день 1.0–1.32:1); пары «пастель × иконка» — таблица proposal.contrast. Одной иконки на все три пастели в обеих темах нет, но для каждой пастели пара есть: Corn — Icons/Primary Dark Ind 7.72/5.73:1 (Icons/Secondary Dark Ind 3.91/3.52:1); Cobalt — Icons/Primary 4.57/3.78:1, Icons/Primary Light Ind 3.04/3.78:1; Azure — Icons/Primary 3.62/5.12:1, Icons/Primary Light Ind 3.84/5.12:1. Фон остаётся Pastels/*, новый токен не нужен: у IconSurface ось Tone (Corn / Cobalt / Azure) × Size, в каждом тоне фон и иконка привязаны в мастере (proposal.toneBindings) — Corn, Cobalt и Azure → Icons/Primary Light Ind, день и ночь (ответ дизайнера 07.12, вопрос 4); серая подложка Pastels/Concrete — без изменений, Icons/Secondary. На Corn белая иконка 1.80/2.43:1, ниже 3:1: дизайнер 08.12 оставил белую — отход component-deviation-icon-surface-corn-contrast, принят. Буквы Avatar Initials днём 3.84:1 при норме 4.5:1, дизайнер 08.12 оставил — отход component-deviation-avatar-initials-contrast, принят. Текущей версии нет. Заметка о миграции: разделение сета и переименование ломают свойства экземпляров Figma — новые мастеры Avatar и IconSurface, старый avatar 89:4931 — в Archive, замена в bar/slider, line, ActiveOrderClientView, instruction/rounded (§3.9); выпущенной версии нет, поэтому impact initial.",
+  "changeSummary": "Avatar Driver — развитие (designer-19, issue #487, задача AID-LU-25), флоу figma-library-workflow 0.8.0 §3.1. Мастер `avatar` 89:4931 (Rows): одна ось Type = Photo / No photo / Letters / Icon, все 44×44, без auto layout, без свойств; Web-компонента нет. 20 из 22 экземпляров — Type=Icon как «иконка в цветном круге» (Controls/bar/slider 89:2930 — 16, Rows/line 89:5009 — 4), Photo — 2 (Rows/ActiveOrderClientView 89:4949 растянут до 48, Widgets/instruction/rounded 89:3249 — до 56). Токены мастера на переменных Driver и совпадают с каноном data.ts. По ответам куратора arturuxui 27.10 «1а, 2а, 3а, 4 — оба, 5а, 6а, 7а, 8а»: разделить на Avatar (Photo / Initials / Placeholder) и IconSurface (иконка в круге), bar/slider и line перевести на IconSurface; ось Size 44 / 48 / 56 с таблицей размеров иконки и букв (ряд — за дизайнером); свойства Text initials, Instance swap icon, фото — заливкой слоя image; фон круга IconSurface — фон-токен, не Icons/*; имена Avatar / IconSurface вне группы Rows/; online-бейдж — идеей, не в этой задаче. Вопрос 4 (иконка на пастели ночью: Icons/Primary Light Ind или Icons/Secondary Inverted) — ответ дизайнера получен 07.12: белая в обеих темах (proposal.toneBindings); на пейдже оба варианта в обеих темах с контрастом — днём на Corn 1.8:1 в любом варианте, ночью белая лучше на Cobalt и Azure, Secondary Inverted — на Corn. Сборка также: auto layout, круг рамкой с радиусом на токене вместо VECTOR, описание сета вместо «label». Аудит — пейдж «👀 Avatar · audit» 460:889, блоки 0–8, день и ночь на 360; мастер не правился. Ответы Standards 30.10 (#506): п.4 — имена Avatar и IconSurface приняты (naming-conventions §4); п.5 — initial 1.0.0: выпущенной версии нет (currentVersion null, release-gate, component-gate); п.8 — lookup фон-токена IconSurface. Lookup 02.11 (data.ts Driver, контраст иконки WCAG 1.4.11, порог 3:1; полупрозрачные иконки — поверх пастели): фон-токены Bg/Tertiary и Bg/Primary Light Ind не проходят (день 1.0–1.32:1); пары «пастель × иконка» — таблица proposal.contrast. Одной иконки на все три пастели в обеих темах нет, но для каждой пастели пара есть: Corn — Icons/Primary Dark Ind 7.72/5.73:1 (Icons/Secondary Dark Ind 3.91/3.52:1); Cobalt — Icons/Primary 4.57/3.78:1, Icons/Primary Light Ind 3.04/3.78:1; Azure — Icons/Primary 3.62/5.12:1, Icons/Primary Light Ind 3.84/5.12:1. Фон остаётся Pastels/*, новый токен не нужен: у IconSurface ось Tone (Corn / Cobalt / Azure) × Size, в каждом тоне фон и иконка привязаны в мастере (proposal.toneBindings) — Corn, Cobalt и Azure → Icons/Primary Light Ind, день и ночь (ответ дизайнера 07.12, вопрос 4); серая подложка Pastels/Concrete — без изменений, Icons/Secondary. На Corn белая иконка 1.80/2.43:1, ниже 3:1: дизайнер 08.12 оставил белую — отход component-deviation-icon-surface-corn-contrast, принят. Буквы Avatar Initials днём 3.84:1 при норме 4.5:1, дизайнер 08.12 оставил — отход component-deviation-avatar-initials-contrast, принят. Текущей версии нет. Заметка о миграции: разделение сета и переименование ломают свойства экземпляров Figma — новые мастеры Avatar и IconSurface, старый avatar 89:4931 — в Archive, замена в bar/slider, line, ActiveOrderClientView, instruction/rounded (§3.9); выпущенной версии нет, поэтому impact initial. 17.12 arturuxui: ряд размеров — как нарисовано в 8.1 (иконка 24, буквы Subtitle 1 на 44 / 48 / 56), вопрос 2 закрыт; форма — круг radius-pill вместо сквиркла, прецедент Rider IconSurface 1.1.0 (AID-81).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -38,11 +38,21 @@
       "by": "arturuxui, в чате Standards",
       "quote": "Да, снять",
       "about": "Снять вопрос к PD и с двух отходов по контрасту в Avatar? Контраст в accessibility.md — should; по решению PD 2026-12-01 для should хватает записи и «соответствует» Standards"
+    },
+    {
+      "date": "2026-12-17",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "Да, получается, делай все, как там нарисовано, в плане размеров для иконок и для текста.",
+      "about": "Вопрос 2 аудита, вариант «а»: ось Size 44 / 48 / 56; иконка 24 и буквы Subtitles/Subtitle 1 (18) на всех трёх размерах — как в блоке 8.1 (507:15697)"
+    },
+    {
+      "date": "2026-12-17",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "По поводу сквирклов, да, мы об этом договорились голосом, но если я не ошибаюсь, мы еще так уже делали icon surface view компонент […] мы там избавлялись от сквиркла и делали простой круг. […] На это уже можно ссылаться, да.",
+      "about": "Форма Avatar и IconSurface — круг: рамка с радиусом radius-pill и сглаживанием углов 0 вместо VECTOR-сквиркла мастера 89:4931. Прецедент — Rider IconSurface 1.1.0 (AID-81, ✅ readyfordev 1637:9690): круг на radius-pill, сглаживание 0"
     }
   ],
-  "openQuestions": [
-    "Дизайнер: ряд размеров иконки и букв по Size 44 / 48 / 56"
-  ],
+  "openQuestions": [],
   "proposal": {
     "componentName": "Avatar, IconSurface",
     "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер avatar 89:4931; аудит 460:889, блок 8.1 «Варианты рядом» 507:15697",
@@ -55,7 +65,7 @@
       "Icons/Primary Light Ind",
       "Texts/Primary Light Ind",
       "Subtitles/Subtitle 1",
-      "radius-flat"
+      "radius-pill"
     ],
     "variants": {
       "Avatar": {
@@ -82,7 +92,7 @@
           "56"
         ]
       },
-      "note": "Свойства: Text initials, Instance swap icon, фото — заливкой слоя image; размеры иконки и букв по Size — ряд за дизайнером; IconSurface — ось Tone × Size, в каждом тоне фон и иконка привязаны в мастере (toneBindings), без переопределений экземпляров"
+      "note": "Свойства: Text initials, Instance swap icon, фото — заливкой слоя image; размеры по Size 44 / 48 / 56 — иконка 24 и буквы Subtitles/Subtitle 1 на всех размерах (arturuxui 17.12, вопрос 2а); форма — круг radius-pill, сглаживание 0; IconSurface — ось Tone × Size, в каждом тоне фон и иконка привязаны в мастере (toneBindings), без переопределений экземпляров"
     },
     "unsupportedStates": [
       "Pressed",
@@ -107,7 +117,7 @@
     "unsupportedStatesNote": "Avatar и IconSurface — не интерактивны, состояние несёт родитель (ряд, слайдер); Disabled у bar/slider — токеном иконки родителя (Icons/Inactive Light Ind)",
     "findings": [
       "20 из 22 экземпляров avatar — Type=Icon как иконка в круге; фон bar/slider — Icons/* вместо фон-токена",
-      "Круг — VECTOR, без auto layout; описание сета «label»",
+      "Круг — VECTOR-сквиркл (суперэллипс 44×44, сглаживание вариантов 0,6 при radius-flat), без auto layout; описание сета «label». Сборка — рамка radius-pill, сглаживание 0 (arturuxui 17.12)",
       "bar/slider (другой компонент, в #502 не правится): фон на Icons/* — Icons/Positive → Bg/Positive (то же значение); для Icons/Special, Icons/Warning, Icons/Inactive Light Ind фон-аналога нет",
       "Avatar Initials: Texts/Primary Light Ind на Pastels/Azure, 18 px Medium — день 3,84:1 при норме 4,5:1 (accessibility.md §3), ночь 5,12:1; так в мастере 89:4937"
     ],
@@ -225,6 +235,6 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "author": "arturuxui"
 }
