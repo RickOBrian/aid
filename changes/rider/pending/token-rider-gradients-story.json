@@ -1,0 +1,59 @@
+{
+  "id": "token-rider-gradients-story",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Rider Gradients",
+  "collectionName": "rider-gradients",
+  "product": "rider",
+  "task": "Style Migration · New Rider Drafts — пробел токена Story-градиента (тред Figma 2015084152)",
+  "changeSummary": "Переменные Story/Step 1–4 и стиль Gradients/Story внесены в Rider Tokens 2026-12-18; карточка на витрине Gradients, пункт в строке «Не опубликовано» чейнжлога Figma. Библиотеку опубликовал arturuxui 2026-12-18; стиль привязан к 310 обводкам колец Story в New Rider Drafts (Profile 298, History 6, Backlog UI 6), контроль — сырых 5-стоповых 0.",
+  "status": "pending",
+  "created": "2026-12-18",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "minor",
+  "decisions": [
+    {
+      "by": "arturuxui",
+      "date": "2026-12-18",
+      "quote": "Да, только 5-стоповый",
+      "about": "Чат Style Migration, ответ на вопрос «Заводить в библиотеку Rider стиль 5-стопового градиента Story?». Условие 09.12 в треде Ники (2039922742): без ответа до 12.12 в библиотеку заводим только 5-стоповый (149 колец), 2-стоповый (25 колец) не трогаем; ответа не было."
+    },
+    {
+      "by": "arturuxui",
+      "date": "2026-12-18",
+      "quote": "Да, привязать",
+      "about": "Чат Style Migration, ответ на вопрос «Привязать Gradients/Story к 149 кольцам Story в New Rider Drafts?»; к прогону колец стало 310."
+    }
+  ],
+  "openQuestions": [
+    "Night = Day, как у Zone Forbidden; ночные значения — по решению arturuxui.",
+    "Step 3 (#FF7200) на макетах был привязан к color-sem/Stroke/Attention Deep; в стиле — своя переменная gradients/Story/Step 3, как у остальных градиентов коллекции (сырые значения, не алиасы).",
+    "Scope ALL_SCOPES и скрытие от публикации — как у всей коллекции gradients."
+  ],
+  "proposedChanges": [
+    {
+      "kind": "added",
+      "description": "Добавлены переменные и стиль градиента Story — обводка кольца непросмотренной истории",
+      "details": "Переменные: Story/Step 1 (#FB28D9), Story/Step 2 (#FF5C7C), Story/Step 3 (#FF7200), Story/Step 4 (#A63BFD); Day и Night одинаковые\nСтиль: Gradients/Story (линейный; Step 1 — на позициях 0 и 74,5 %, Step 2 — 25 %, Step 3 — 49 %, Step 4 — 97,6 %)"
+    }
+  ],
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableIds": [
+      "VariableID:2049:277",
+      "VariableID:2049:278",
+      "VariableID:2049:279",
+      "VariableID:2049:280"
+    ],
+    "style": "Gradients/Story (key 730781791a7b77ab96019ca5650486b340efd669)",
+    "showcaseCard": "2049:289",
+    "changelogRow": "1908:283",
+    "changelogEntryNodes": [
+      "2049:282",
+      "2049:283",
+      "2049:286",
+      "2049:287"
+    ]
+  },
+  "publish": "Библиотеку Rider Tokens опубликовал arturuxui 2026-12-18 (стиль импортируется в New Rider Drafts). Номер версии не поставлен: строка чейнжлога 1908:283 — «Не опубликовано», общая с Zone Forbidden; версию ставит человек через release-gate."
+}
