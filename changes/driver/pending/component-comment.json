@@ -6,7 +6,7 @@
   "artifact": "Comment",
   "componentId": "comment",
   "product": "driver",
-  "changeSummary": "Comment Driver (Widgets / comment) — развитие (designer-20, issue #488, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `comment` 89:3277 (Widgets): 4 варианта, оси Type (Address / General Order) и Long (True / False); Web-реализации нет. Токены совпадают с каноном Driver (Messages/Default, Pastels/Parchment, Texts, Icons), новых не нужно. По ответам куратора arturuxui 27.10 «1а 2б 3а 4а 5а 7а 8а 9а 10а»: «общий комментарий» на Pastels/Parchment с Texts/Primary и Icons/Primary вместо Dark Ind — ночью контраст ≈ 1,9:1 → ≈ 10,5:1 (подтверждает Standards); вариант General Order уходит из сета, подпись «Общий комментарий» и пузырь собираются в Rows/adresses/order 89:5109 (заявка его чату); ось Long → Collapsed (True / False); свёрнутый — затухание на auto layout с местом под шеврон, без наезда; ширина FILL по родителю, внешние поля — у родителя; тон — ось Tone = Default / Parchment; текст — TEXT-свойство Text; короткий текст продукт показывает Collapsed=False; тексты-примеры исправить. Имя сета comment → Comment: по ответу Standards в #506 п.4 (naming-conventions §4, Role + Entity + Qualifier) одно слово допустимо, если роль очевидна; у Comment роль — пузырь текста комментария, очевидна из слова, сет «Comment», код Comment; общий список standaloneNames — #549. Аудит — пейдж «👀 Comment · audit» 455:102, блоки 0–8, день и ночь на 360; рабочий компонент .Comment · рабочий 455:8419 не публикуется; мастер не правился. Текущей версии нет (currentVersion null), поэтому по ответу Standards в #506 п.5 (release-gate First approved release, component-gate §release, figma-library-workflow §3.3) импакт — initial 1.0.0, а не major. Заметка о миграции экземпляров Figma: вариант Type=General Order уходит из сета (подпись и пузырь — в Rows/adresses/order 89:5109), ось Long переименована в Collapsed (True / False), добавлены ось Tone и TEXT-свойство Text. Версию 1.0.0 ставит человек через release-gate.",
+  "changeSummary": "Comment Driver (Widgets / comment) — развитие (designer-20, issue #488, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `comment` 89:3277 (Widgets): 4 варианта, оси Type (Address / General Order) и Long (True / False); Web-реализации нет. Токены совпадают с каноном Driver (Messages/Default, Pastels/Parchment, Texts, Icons), новых не нужно. По ответам куратора arturuxui 27.10 «1а 2б 3а 4а 5а 7а 8а 9а 10а»: «общий комментарий» на Pastels/Parchment с Texts/Primary и Icons/Primary вместо Dark Ind — ночью контраст ≈ 1,9:1 → ≈ 10,5:1 (подтверждает Standards); вариант General Order уходит из сета, подпись «Общий комментарий» и пузырь собираются в Rows/adresses/order 89:5109 (заявка его чату); ось Long → Collapsed (True / False); свёрнутый — затухание на auto layout с местом под шеврон, без наезда; ширина FILL по родителю, внешние поля — у родителя; тон — ось Tone = Default / Parchment; текст — TEXT-свойство Text; короткий текст продукт показывает Collapsed=False; тексты-примеры исправить. Имя сета comment → Comment: по ответу Standards в #506 п.4 (naming-conventions §4, Role + Entity + Qualifier) одно слово допустимо, если роль очевидна; у Comment роль — пузырь текста комментария, очевидна из слова, сет «Comment», код Comment; общий список standaloneNames — #549. Аудит — пейдж «👀 Comment · audit» 455:102, блоки 0–8, день и ночь на 360; рабочий компонент .Comment · рабочий 455:8419 не публикуется; мастер не правился. Текущей версии нет (currentVersion null), поэтому по ответу Standards в #506 п.5 (release-gate First approved release, component-gate §release, figma-library-workflow §3.3) импакт — initial 1.0.0, а не major. Заметка о миграции экземпляров Figma: вариант Type=General Order уходит из сета (подпись и пузырь — в Rows/adresses/order 89:5109), ось Long переименована в Collapsed (True / False), добавлены ось Tone и TEXT-свойство Text. Версию 1.0.0 ставит человек через release-gate. Сборка 16–17.12 (figma-library-workflow 0.10.0 §3.8, предсборка — arturuxui 16.12 «1а–7а»): мастер 89:3277 перестроен на месте — id и ключи набора и вариантов прежние, экземпляры не рвутся; набор comment → Comment, оси Type → Tone (Address → Default, General Order → Parchment), Long → Collapsed; TEXT-свойство Text; нажатие — CHANGE_TO без перехода (анимация 200 мс ease-out только в коде, §4.1). Подпись «Общий комментарий» и поля 16 у General Order перешли к родителю Rows/adresses/order 89:5109 (правка Designer · Rework 16.12). Пейдж «🚧 Comment · construction» 986:4970; аудит — в Archive секцией «Comment · audit · 2026-12-16» 994:12164, пейдж аудита удалён.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -17,7 +17,7 @@
   },
   "proposal": {
     "componentName": "Comment",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер comment 89:3277; рабочий набор .Comment · рабочий 455:8419",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, набор Comment 89:3277 в блоке 1 пейджа «🚧 Comment · construction» 986:4970",
     "tokensRequired": [
       "Messages/Default",
       "Pastels/Parchment",
@@ -48,7 +48,7 @@
         "Focused",
         "Disabled"
       ],
-      "note": "Пузырь только показывает текст; Collapsed=True разворачивается тапом (прототип CHANGE_TO, Smart Animate 200 мс), отдельного состояния нажатия нет; Hovered и Focused не поддерживаются (мобильный продукт, states-guide §5, §6.1); недоступного состояния у пузыря нет. Короткий текст продукт показывает Collapsed=False. Вариант Type=General Order уходит из сета: подпись «Общий комментарий» и пузырь Tone=Parchment собираются в Rows/adresses/order 89:5109"
+      "note": "Пузырь только показывает текст; Collapsed=True раскрывается нажатием (в мастере CHANGE_TO без перехода, анимация раскрытия 200 мс ease-out — только в коде, при reduced-motion сразу), отдельного состояния нажатия нет; Hovered и Focused не поддерживаются (мобильный продукт, states-guide §5, §6.1); недоступного состояния у пузыря нет. Короткий текст продукт показывает Collapsed=False. Прежний Type=General Order — теперь Tone=Parchment без подписи: подпись «Общий комментарий» и поля — у Rows/adresses/order 89:5109"
     },
     "modes": [
       "day",
@@ -66,14 +66,58 @@
     "confidence": "high",
     "namingException": false,
     "architectureException": false,
-    "reviewAt": "release"
+    "reviewAt": "release",
+    "tokenGaps": [
+      {
+        "id": "comment-expand-duration",
+        "role": "длительность раскрытия и сворачивания Comment",
+        "kind": "motion / duration",
+        "value": null,
+        "specValue": "200 мс, ease-out — текстом в блоке 5 гайда",
+        "decision": "motion-токены — #582; до них значение только в спецификации, в мастер не вшивается",
+        "source": "предсборка arturuxui 16.12, 5а"
+      }
+    ],
+    "usedIn": {
+      "Rows/address": "89:5059",
+      "Rows/adresses/order": "89:5109",
+      "Widgets/instruction/rounded": "89:3249",
+      "address/True/True": "89:2722"
+    }
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "455:102",
-    "componentPage": "194:3105",
+    "auditPage": null,
+    "auditSection": "994:12164",
+    "constructionPage": "986:4970",
+    "componentPage": "986:4970",
+    "guideSection": "986:4971",
+    "guideBlocks": {
+      "cover": "986:4973",
+      "1": "986:4974",
+      "2": "987:4838",
+      "3": "987:4989",
+      "4": "987:5312",
+      "5": "987:5469",
+      "6": "987:5587",
+      "7": "987:5692",
+      "8": "987:5758",
+      "10": "987:5893",
+      "11": "987:6148"
+    },
+    "changelogSection": "986:5650",
     "components": {
-      "comment": "89:3277"
+      "Comment": "89:3277",
+      "Collapsed=True, Tone=Default": "89:3278",
+      "Collapsed=False, Tone=Default": "89:3283",
+      "Collapsed=True, Tone=Parchment": "89:3285",
+      "Collapsed=False, Tone=Parchment": "89:3288"
+    },
+    "textProperty": "Text#986:0",
+    "parentFix": {
+      "Rows/adresses/order": "89:5109",
+      "general_comment": "987:6313",
+      "title": "987:6314"
     }
   },
   "relatedTokenChanges": [],
@@ -81,5 +125,8 @@
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "author": "arturuxui"
+  "author": "arturuxui",
+  "updated": "2026-12-17",
+  "task": "AID-LU-26",
+  "issue": 488
 }
