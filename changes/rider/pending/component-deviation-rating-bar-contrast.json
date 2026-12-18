@@ -1,0 +1,18 @@
+{
+  "id": "component-deviation-rating-bar-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "rating-bar",
+  "product": "rider",
+  "standard": "skills/_shared/standards/accessibility.md — контраст нетекстовых элементов, по которым читается состояние, не ниже 3:1 (WCAG 1.4.11); component-states-guide §2.1 — Pressed слоем состояния (should); component-standards §13 и чеклист п.6 (should) — ни одно состояние не передаётся только цветом",
+  "actual": "Rating Bar Rider: заполненная звезда Icon/Attention Deep к белому фону днём ≈2,7:1 (ночью ≈5,5:1 при фактическом #FF661A); пустая звезда Icon/Secondary Inverted днём ≈1,2:1, ночью ≈1,4:1. Заполненная к пустой: днём ≈2,3:1, ночью ≈3,9:1. Звезда 48 (с 30.11). Pressed: варианта нет, нажатие — системный отклик платформы. Заполненная и пустая звёзды различаются только цветом, 2,28:1 днём.",
+  "reason": "Решение Standards 2026-12-01: соответствует, отклонения уровня should приняты с записью («Только PD» п.4, решение PD 2026-12-01, #713). Основание — подпись оценки скринридеру (имя «N из 5» и состояние) и слово пользователя чата AID-103 25.11 на анкету предаудита, п.6 (цвет пустой звезды), дословно: «6. В». Pressed — ответ 25.11 на п.4 анкеты «Ок» (только Default, нажатие — системный отклик).",
+  "recommendation": "Условие снятия: заполненная звезда (сейчас Icon/Attention Deep) и пустая (сейчас Icon/Secondary Inverted) — на токенах с контрастом ≥ 3:1 к фону Background/Primary днём и ночью (WCAG 1.4.11), по решению PD или при приведении Rider Tokens. До того — запись в реестре отличий Rider после standards-11 (#329).",
+  "guard": "Мастер Rating Bar 2510:5625 (описание) и блок 3 гайда 2510:4385 — Banner «Исключение в записи»; аудит: блок 3 2473:2567, прототип 2473:7638.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/rider/pending/component-deviation-rating-bar-contrast.json",
+  "decidedBy": "Standards, 2026-12-01 (should, «Только PD» п.4)",
+  "created": "2026-11-26",
+  "author": "sergej"
+}
