@@ -37,7 +37,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readdirSync, lstatSync, realpathSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,11 +73,21 @@ function usage(code) {
 
 // ---------- обёртки ----------
 
+/* Windows не запускает shell-скрипты напрямую, `sh` в PATH может не быть, а
+   `bash` там — часто WSL из System32. Берём оболочку из установки Git:
+   --exec-path = <Git>/mingw64/libexec/git-core → <Git>/bin/<name>.exe. */
+function shell(name) {
+  if (process.platform !== 'win32') return name;
+  const execPath = execFileSync('git', ['--exec-path'], { encoding: 'utf8' }).trim();
+  return resolve(execPath, '..', '..', '..', 'bin', `${name}.exe`);
+}
+
 function gh(...a) {
-  const r = spawnSync(GH_RETRY, a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const [cmd, argv] = process.platform === 'win32' ? [shell('bash'), [GH_RETRY, ...a]] : [GH_RETRY, a];
+  const r = spawnSync(cmd, argv, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) {
     const err = (r.stderr || '').trim().split('\n').slice(-3).join(' / ');
-    throw new Error(`gh ${a[0]} ${a[1] ?? ''}: ${err || 'код ' + r.status}`);
+    throw new Error(`gh ${a[0]} ${a[1] ?? ''}: ${err || r.error?.message || 'код ' + r.status}`);
   }
   return r.stdout;
 }
@@ -376,7 +386,7 @@ function pruneOutwardLinks(root) {
     left = left.filter((p) => {
       let target = null;
       try { target = realpathSync.native(p); } catch { /* битая */ }
-      if (target && (target === real || target.startsWith(real + '/'))) return true;
+      if (target && (target === real || target.startsWith(real + sep))) return true;
       unlinkSync(p);
       removed = true;
       return false;
@@ -388,7 +398,7 @@ if (runDocs && base && !stops.some((s) => s.startsWith('head сменился'))
   const dir = mkdtempSync(join(tmpdir(), 'merge-precheck-'));
   try {
     // read-tree + checkout-index, не archive: export-ignore из .gitattributes PR не прячет файлы.
-    execFileSync('sh', ['-c', 'GIT_INDEX_FILE="$3/.idx" git -C "$1" read-tree "$2" && GIT_INDEX_FILE="$3/.idx" git -C "$1" checkout-index -a -f --prefix="$3/t/" && rm -f "$3/.idx"', 'sh', repoRoot, sha, dir]);
+    execFileSync(shell('sh'), ['-c', 'GIT_INDEX_FILE="$3/.idx" git -C "$1" read-tree "$2" && GIT_INDEX_FILE="$3/.idx" git -C "$1" checkout-index -a -f --prefix="$3/t/" && rm -f "$3/.idx"', 'sh', repoRoot, sha, dir]);
     pruneOutwardLinks(join(dir, 't'));
     // Код из PR не исполняем: check-docs — из main (сейчас импортирует только node:*;
     // если начнёт импортировать соседние скрипты — копировать из main весь scripts/).
