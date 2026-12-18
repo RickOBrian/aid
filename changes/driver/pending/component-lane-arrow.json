@@ -6,7 +6,7 @@
   "artifact": "ArrowLane",
   "componentId": "lane-arrow",
   "product": "driver",
-  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, задача AID-LU-30), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Lane_arrow` 89:5487 (Pins): 7 вариантов, одна ось Size, но её значения задают не размер, а направление (Lane 18 — прямо, Lane 22 — чуть правее, Lane 28 — прямо и направо, Lane 30 — прямо и направо с разворотом); в одном сете стрелки полос (lane_*, высота 32) и иконки манёвров (ic_maneuver_*, 36×36); в Maneuver 22 — иконка полосы lane_slightly_left_1. Кода нет ни на одной платформе. Токены — канон Driver (Icons/Primary, Icons/Primary Inverted). По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6а 7а»: разделить на два сета — ArrowLane (полосы) и IconManeuver (манёвр); направление — свойство замены иконки с предпочтительными иконками семьи (покрывает все lane_* и ic_maneuver_*), а не вариант на направление; Maneuver 22 — ошибка, заменить на ic_maneuver_*; у ArrowLane ось Recommended True / False (рекомендуемая полоса / нет; в ответе куратора 4а — Active, переименовано по сверке Standards 02.11: Active в словаре — бывшая ось недоступности); цвет по умолчанию — Icons/Primary Inverted (единственный контекст — тёмная плашка Buttons/Primary); высота манёвра 36, боевой макет поправить. Ответы Standards 30.10 (#506): п.4 — имена сетов ArrowLane и IconManeuver (Role + Entity, без пробелов, naming-conventions §4), слой icon; п.9 — токена для неактивной полосы нет: Icons/Secondary Inverted днём #FFFFFF, как Primary Inverted, Icons/Tertiary тёмный, Icons/Secondary Light Ind не читается на ночной плашке — пробел токена, в pending и сборке без хардкода, новый токен — token-change-gate через PD; до решения PD значение Recommended=False в сборке не заполняется (хекс-допущение блока 8.1 «#FFFFFF · 54 %» — только иллюстрация варианта, не значение); п.5 — initial: выпущенной версии нет. Сборка также: убрать бессмысленные привязки space-10 и radius-flat у обёртки с одной иконкой (space-0), единые constraints, описание и ссылки на документацию. Потребители: pin_lane_directions 89:5502 (14 экз.), Next maneuver 89:5958 (2 экз.). Аудит — пейдж «👀 Lane Arrow · audit» 472:102, блоки 0–8 и 8.1 «Варианты рядом» 509:1113, день и ночь на 360; мастер не правился. Текущей версии нет. Заметка о миграции: разделение сета и замена оси Size ломают свойства экземпляров Figma — новые мастера ArrowLane и IconManeuver, старый Lane_arrow — в Archive, замена в pin_lane_directions и Next maneuver (§3.9); выпущенной версии нет, поэтому impact initial. Сборка (2026-12-17): неактивная полоса — Icons/Primary Inverted с opacity слоя icon 54 % (решение arturuxui 2026-12-17 «Да, 54 %»): токен не меняется, пробел #506 п.9 закрыт; контраст к плашке Buttons/Primary день 5,19:1, ночь 3,15:1 (50 % ночью 2,85 — не проходит).",
+  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, задача AID-LU-30), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Lane_arrow` 89:5487 (Pins): 7 вариантов, одна ось Size, но её значения задают не размер, а направление (Lane 18 — прямо, Lane 22 — чуть правее, Lane 28 — прямо и направо, Lane 30 — прямо и направо с разворотом); в одном сете стрелки полос (lane_*, высота 32) и иконки манёвров (ic_maneuver_*, 36×36); в Maneuver 22 — иконка полосы lane_slightly_left_1. Кода нет ни на одной платформе. Токены — канон Driver (Icons/Primary, Icons/Primary Inverted). По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6а 7а»: разделить на два сета — ArrowLane (полосы) и IconManeuver (манёвр); направление — свойство замены иконки с предпочтительными иконками семьи (покрывает все lane_* и ic_maneuver_*), а не вариант на направление; Maneuver 22 — ошибка, заменить на ic_maneuver_*; у ArrowLane ось Recommended True / False (рекомендуемая полоса / нет; в ответе куратора 4а — Active, переименовано по сверке Standards 02.11: Active в словаре — бывшая ось недоступности); цвет по умолчанию — Icons/Primary Inverted (единственный контекст — тёмная плашка Buttons/Primary); высота манёвра 36, боевой макет поправить. Ответы Standards 30.10 (#506): п.4 — имена сетов ArrowLane и IconManeuver (Role + Entity, без пробелов, naming-conventions §4), слой icon; п.9 — токена для неактивной полосы нет: Icons/Secondary Inverted днём #FFFFFF, как Primary Inverted, Icons/Tertiary тёмный, Icons/Secondary Light Ind не читается на ночной плашке — пробел токена, в pending и сборке без хардкода, новый токен — token-change-gate через PD; до решения PD значение Recommended=False в сборке не заполняется (хекс-допущение блока 8.1 «#FFFFFF · 54 %» — только иллюстрация варианта, не значение); п.5 — initial: выпущенной версии нет. Сборка также: убрать бессмысленные привязки space-10 и radius-flat у обёртки с одной иконкой (space-0), единые constraints, описание и ссылки на документацию. Потребители: pin_lane_directions 89:5502 (14 экз.), Next maneuver 89:5958 (2 экз.). Аудит — пейдж «👀 Lane Arrow · audit» 472:102, блоки 0–8 и 8.1 «Варианты рядом» 509:1113, день и ночь на 360; мастер не правился. Текущей версии нет. Заметка о миграции: разделение сета и замена оси Size ломают свойства экземпляров Figma — новые мастера ArrowLane и IconManeuver, старый Lane_arrow — в Archive, замена в pin_lane_directions и Next maneuver (§3.9); выпущенной версии нет, поэтому impact initial. Сборка (2026-12-17): неактивная полоса — Icons/Primary Inverted с opacity слоя icon 54 % (решение arturuxui 2026-12-17 «Да, 54 %»): токен не меняется, пробел #506 п.9 закрыт; контраст к плашке Buttons/Primary день 5,19:1, ночь 3,15:1 (50 % ночью 2,85 — не проходит). Сборка (2026-12-18, решение arturuxui 18.12 «а» и «да» через Штаб LU): замена Icon не меняет размер экземпляра (ограничение Figma) — ширина стала осью Width: ArrowLane Width 18/22/28/30 × Recommended (8 вариантов), IconManeuver — набор Width 18/22/36 (3 варианта); у каждой ширины своё свойство Icon N с предпочтительными иконками только этой ширины (106 = 5 + 6 + 70 + 25; 30 = 2 + 2 + 26) — одно свойство в Figma держит одну иконку по умолчанию для всех вариантов. Неактивная стрелка внутри иконки («🎨 Color 2») — тот же Icons/Primary Inverted, прозрачность слоя 54 % (решение arturuxui 18.12); в мастере оверрайд слоям Color 1/2/3 иконки по умолчанию, при замене переносится по имени слоя; 54 % — на слое, а не на краске: прозрачность краски при замене не переносится. Проверка скриптом по всем 136 иконкам (242 замены с обоими Recommended): ширина и векторы не искажены, токен и прозрачность верны, кроме 3 иконок lane_*_0 ширины 22 (у Width=22 нет иконки по умолчанию с обоими слоями) и повторного выбора иконки по умолчанию (Figma сбрасывает оверрайды — вернуть Reset property).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -20,15 +20,24 @@
     "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Lane_arrow 89:5487; аудит 472:102, варианты рядом 509:1113",
     "components": {
       "ArrowLane": {
-        "anatomy": "icon — экземпляр lane_* (высота 32, ширина по иконке); Recommended=False — тот же токен Icons/Primary Inverted, opacity слоя icon 54 %",
+        "anatomy": "icon — экземпляр lane_* (высота 32, ширина = Width); слои иконки «🎨 Color 1» — Icons/Primary Inverted 100 %, «🎨 Color 2» (неактивная стрелка) — тот же токен, прозрачность слоя 54 %, «🎨 Color 3» (точки lane_dots_*) — 30 %; Recommended=False — opacity слоя icon 54 %",
         "variants": {
+          "Width": [
+            "28",
+            "18",
+            "22",
+            "30"
+          ],
           "Recommended": [
             "True",
             "False"
           ]
         },
         "properties": {
-          "Icon": "instance swap, предпочтительные — семья lane_*"
+          "Icon 18": "instance swap, lane_* шириной 18 (5)",
+          "Icon 22": "instance swap, lane_* шириной 22 (6)",
+          "Icon 28": "instance swap, lane_* шириной 28 (70)",
+          "Icon 30": "instance swap, lane_* шириной 30 (25)"
         },
         "tokensRequired": [
           "Icons/Primary Inverted",
@@ -37,10 +46,18 @@
         "tokenGaps": []
       },
       "IconManeuver": {
-        "anatomy": "icon — экземпляр ic_maneuver_* (36×36)",
-        "variants": {},
+        "anatomy": "icon — экземпляр ic_maneuver_* (высота 36, ширина = Width); «🎨 Color 1» — Icons/Primary Inverted 100 %, «🎨 Color 2» — тот же токен, прозрачность слоя 54 %",
+        "variants": {
+          "Width": [
+            "36",
+            "18",
+            "22"
+          ]
+        },
         "properties": {
-          "Icon": "instance swap, предпочтительные — семья ic_maneuver_*"
+          "Icon 18": "instance swap, ic_maneuver_* шириной 18 (2)",
+          "Icon 22": "instance swap, ic_maneuver_* шириной 22 (2)",
+          "Icon 36": "instance swap, ic_maneuver_* шириной 36 (26)"
         },
         "tokensRequired": [
           "Icons/Primary Inverted",
@@ -67,7 +84,11 @@
       "laneHeight32": "raw-value",
       "maneuverSize36": "raw-value",
       "inactiveLaneColor": "semantic-token",
-      "inactiveLaneOpacity54": "raw-value"
+      "inactiveLaneOpacity54": "raw-value",
+      "laneWidth18_22_28_30": "raw-value",
+      "maneuverWidth18_22_36": "raw-value",
+      "inactiveArrowColor2Opacity54": "raw-value",
+      "dotsColor3Opacity30": "raw-value"
     },
     "confidence": "high",
     "confidenceNote": "high — токен неактивной полосы решён: Icons/Primary Inverted + opacity слоя 54 % (arturuxui 2026-12-17; контраст к Buttons/Primary день 5,19:1, ночь 3,15:1)",
@@ -77,7 +98,10 @@
     "findings": [
       "Ось Size мастера 89:5487 задаёт направление, а не размер",
       "Maneuver 22 содержит иконку полосы lane_slightly_left_1 — ошибка",
-      "Icons/Secondary Inverted днём совпадает с Icons/Primary Inverted (#FFFFFF) — для неактивной полосы не берём; правка токена — отдельно, Token Libraries"
+      "Icons/Secondary Inverted днём совпадает с Icons/Primary Inverted (#FFFFFF) — для неактивной полосы не берём; правка токена — отдельно, Token Libraries",
+      "Замена INSTANCE_SWAP не меняет размер вложенного экземпляра — ширина задана осью Width",
+      "У ширины 22 нет иконки lane_* с обоими слоями Color 1 и Color 2 — у lane_slightly_left_0, lane_slightly_right_0, lane_sharply_right_0 слой Color 2 после замены — цвета библиотеки",
+      "Повторный выбор иконки по умолчанию в Icon сбрасывает оверрайды цвета (Figma)"
     ]
   },
   "figma": {
@@ -87,7 +111,7 @@
     "components": {
       "Lane_arrow": "89:5487",
       "ArrowLane": "1005:1498",
-      "IconManeuver": "1005:1499"
+      "IconManeuver": "1037:2600"
     },
     "auditBlocks": {
       "8.1 Варианты рядом": "509:1113"
@@ -117,12 +141,21 @@
       "header": "1004:2609"
     },
     "variants": {
-      "ArrowLane/Recommended=True": "1005:1492",
-      "ArrowLane/Recommended=False": "1005:1495"
+      "ArrowLane/Width=28, Recommended=True": "1037:2299",
+      "ArrowLane/Width=18, Recommended=True": "1005:1492",
+      "ArrowLane/Width=22, Recommended=True": "1037:2315",
+      "ArrowLane/Width=30, Recommended=True": "1037:2327",
+      "ArrowLane/Width=28, Recommended=False": "1037:2304",
+      "ArrowLane/Width=18, Recommended=False": "1005:1495",
+      "ArrowLane/Width=22, Recommended=False": "1037:2321",
+      "ArrowLane/Width=30, Recommended=False": "1037:2334",
+      "IconManeuver/Width=36": "1005:1499",
+      "IconManeuver/Width=18": "1037:2596",
+      "IconManeuver/Width=22": "1037:2598"
     },
     "masterKeys": {
       "ArrowLane": "171c70e44d0ba678fa6888ceafc23f3b6a895a5f",
-      "IconManeuver": "301f2097b8560530e301b141c40d776905889189"
+      "IconManeuver": "d4034b9e98dd5cbf3e451a9d1e233042eb7e314e"
     }
   },
   "relatedTokenChanges": [],
