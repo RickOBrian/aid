@@ -10,14 +10,14 @@
   "artifact": "TagMotivation",
   "componentId": "motivation",
   "product": "driver",
-  "changeSummary": "Motivation Driver — развитие (designer-18, issue #486), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Motivation` 89:5998 (Buttons): одиночный COMPONENT без свойств — текст «–12» (Subtitles/Subtitle 1) и иконка motivation_round из Icons, gap space-4; 48 экземпляров, все внутри кнопок wide / big / floating. Web-реализации нет. Токены — пары color-sem, новых не нужно: Inverted (Texts / Icons · Primary Inverted), Primary, Warning, Disabled (Texts · Disabled + Icons · Inactive). По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6б»: Motivation — отдельный компонент вне группы Buttons; цвет — вариант-ось Tone = Inverted / Primary / Warning × State = Default / Disabled на существующих парах токенов (Disabled вынесен из Tone в State по ответу Standards 02.11 и #550) вместо ручной заливки в 30 экземплярах; знак — минус U+2212 везде (сейчас U+2013 в мастере и 13 экземплярах, U+2212 в двух); значение — TEXT-свойство Value; слои value / icon; фирменный тон «+3 Ⓜ» не трогаем — другой компонент, к аудиту reward. Сборка также: убрать лишнюю привязку radius-flat, описание и ссылки. Имя (RickOBrian/aid#506 п.4): одно слово Motivation не проходит naming-conventions §4 — предложено `TagMotivation` (Role Tag — статичная метка, Entity Motivation; не Badge — это не статус, не Button — без действия); имя принято Standards 02.11 (ds-component-architecture-guide §9). Сверка с `Tag` из RickOBrian/aid#508 (tag 89:4205): анатомия другая — у tag оболочка с заливкой Pastels/Nebula и отступами, 28 по высоте, иконка 20 перед текстом; у Motivation оболочки и фона нет, 24 по высоте, текст, затем иконка 24 — отдельный сет, не вариант Tag. Недоступное (#506 п.3): тон Disabled — только токены продукта Texts/Disabled + Icons/Inactive, прозрачность слоя 100 %, без opacity 40 % поверх и без двойного приглушения от кнопки-родителя. Чтение в коде — в proposal.a11y (Standards 02.11). Открыто: ось Icon у кнопок-родителей (на деле — показ Motivation) — аудит Button, designer-17. Аудит (сейчас в Archive, секция 1049:3738) — блоки 0–8, день и ночь на 360; мастер не правился. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5–6 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: ручные переопределения цвета заменяются значением Tone, число — свойством Value, знак U+2013 → U+2212; при выносе из Buttons с новым именем ссылки экземпляров нужно перепроверить. Сборка 2026-12-21: набор TagMotivation 1048:18989 (Tone × State, 8 вариантов, Value; четвёртый тон Primary Light Ind для primary-destructive — arturuxui 21.12) на пейдже «🚧 Motivation · construction» 1048:17850; мастер Motivation 89:5998 остаётся в Buttons до замены в кнопках отдельной задачей; аудит — в Archive, секция 1049:3738.",
+  "changeSummary": "Motivation Driver — развитие (designer-18, issue #486), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Motivation` 89:5998 (Buttons): одиночный COMPONENT без свойств — текст «–12» (Subtitles/Subtitle 1) и иконка motivation_round из Icons, gap space-4; 48 экземпляров, все внутри кнопок wide / big / floating. Web-реализации нет. Токены — пары color-sem, новых не нужно: Primary Inverted (Texts / Icons · Primary Inverted), Primary, Warning, Disabled (Texts · Disabled + Icons · Inactive). По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6б»: Motivation — отдельный компонент вне группы Buttons; цвет — вариант-ось Tone = Primary Inverted / Primary / Warning × State = Default / Disabled на существующих парах токенов (Disabled вынесен из Tone в State по ответу Standards 02.11 и #550) вместо ручной заливки в 30 экземплярах; знак — минус U+2212 везде (сейчас U+2013 в мастере и 13 экземплярах, U+2212 в двух); значение — TEXT-свойство Value; слои value / icon; фирменный тон «+3 Ⓜ» не трогаем — другой компонент, к аудиту reward. Сборка также: убрать лишнюю привязку radius-flat, описание и ссылки. Имя (RickOBrian/aid#506 п.4): одно слово Motivation не проходит naming-conventions §4 — предложено `TagMotivation` (Role Tag — статичная метка, Entity Motivation; не Badge — это не статус, не Button — без действия); имя принято Standards 02.11 (ds-component-architecture-guide §9). Сверка с `Tag` из RickOBrian/aid#508 (tag 89:4205): анатомия другая — у tag оболочка с заливкой Pastels/Nebula и отступами, 28 по высоте, иконка 20 перед текстом; у Motivation оболочки и фона нет, 24 по высоте, текст, затем иконка 24 — отдельный сет, не вариант Tag. Недоступное (#506 п.3): тон Disabled — только токены продукта Texts/Disabled + Icons/Inactive, прозрачность слоя 100 %, без opacity 40 % поверх и без двойного приглушения от кнопки-родителя. Чтение в коде — в proposal.a11y (Standards 02.11). Открыто: ось Icon у кнопок-родителей (на деле — показ Motivation) — аудит Button, designer-17. Аудит (сейчас в Archive, секция 1049:3738) — блоки 0–8, день и ночь на 360; мастер не правился. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5–6 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: ручные переопределения цвета заменяются значением Tone, число — свойством Value, знак U+2013 → U+2212; при выносе из Buttons с новым именем ссылки экземпляров нужно перепроверить. Сборка 2026-12-21: набор TagMotivation 1048:18989 (Tone × State, 8 вариантов, Value; четвёртый тон Primary Light Ind для primary-destructive — arturuxui 21.12) на пейдже «🚧 Motivation · construction» 1048:17850; мастер Motivation 89:5998 остаётся в Buttons до замены в кнопках отдельной задачей; аудит — в Archive, секция 1049:3738. Тон Inverted переименован в Primary Inverted 21.12 — как токены и Tone у Spinner. Контраст Warning на Secondary и Primary Light Ind на primary-destructive ночью ниже 4,5:1 — причина в токенах кнопки, запись changes/driver/pending/audit-2026-11-11-destructive-default-contrast.json.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
-    "description": "TagMotivation (значение мотивации): тон — свойство Tone (Inverted, Primary, Warning, Primary Light Ind), недоступность — State=Disabled, число — свойство Value, один знак минуса U+2212 во всех экземплярах"
+    "description": "TagMotivation (значение мотивации): тон — свойство Tone (Primary Inverted, Primary, Warning, Primary Light Ind), недоступность — State=Disabled, число — свойство Value, один знак минуса U+2212 во всех экземплярах"
   },
   "relatedTokenChanges": [],
   "reviewRoute": "/components/motivation",
@@ -48,7 +48,7 @@
     "tokenGaps": {},
     "variants": {
       "Tone": [
-        "Inverted",
+        "Primary Inverted",
         "Primary",
         "Warning",
         "Primary Light Ind"
@@ -148,14 +148,26 @@
   "openQuestions": [
     "Product Logic, RickOBrian/aid#810: показывать ли значение в недоступной кнопке; цвет штрафа — по виду кнопки или всегда красный; озвучивание и «+». На экране D3.1_Order offer (6976:99952) у floating «Отказаться −12» подпись обычная, значение красное, по аудиту floating — Tone Primary. До readyfordev",
     "Ось Icon у старых кнопок wide, big, floating включает Motivation, а не иконку — аудит Button",
-    "Значение 0: показать или скрыть — не решено"
+    "Product Logic, RickOBrian/aid#810 п.4: при значении 0 показать «0» или кнопку без значения. До readyfordev"
   ],
   "decisions": [
+    {
+      "date": "2026-10-27",
+      "by": "arturuxui",
+      "quote": "1а, 2а, 3а, 4а, 5а, 6б",
+      "about": "Вопросы 1–6 блока 8 аудита: отдельный Item; ось Tone; минус U+2212; свойство Value; слои value / icon; тон «+3 Ⓜ» не трогать"
+    },
     {
       "date": "2026-12-21",
       "by": "arturuxui, в чате Button Motivation",
       "quote": "Добавить тон",
       "about": "Четвёртый Tone для primary-destructive на паре Texts/Primary Light Ind + Icons/Primary Light Ind"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui, в чатах Standards и Button Motivation",
+      "quote": "Да, переименовать",
+      "about": "Tone Inverted → Primary Inverted"
     }
   ]
 }
