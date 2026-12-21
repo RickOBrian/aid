@@ -1,11 +1,24 @@
 {
   "artifact": "Icons/Wilhelm",
-  "currentVersion": "1.1.0",
+  "currentVersion": "1.1.1",
   "figmaTable": {
     "fileKey": "AwRpEGfyeNjRbZP8KGG1wy",
     "nodeId": "5503:18"
   },
   "entries": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-21",
+      "author": "Артур",
+      "type": "patch",
+      "changes": [
+        {
+          "kind": "fixed",
+          "description": "Исправлены 36 иконок lane_*: экземпляры больше не выходят зеркальными, направление стрелки соответствует имени. У lane_right_sharply_right_0_0 и lane_slightly_left_right_1_1 исправлена яркость",
+          "details": "lane_left_0\nlane_left_1\nlane_left_forward_0_0\nlane_left_forward_0_1\nlane_left_forward_1_1\nlane_left_forward_right_1_0_0\nlane_right_sharply_right_0_0\nlane_right_sharply_right_0_1\nlane_right_sharply_right_1_0\nlane_right_sharply_right_1_1\nlane_right_with_left_turn_0\nlane_right_with_left_turn_1\nlane_sharply_left_0\nlane_sharply_left_1\nlane_sharply_left_forward_0_0\nlane_sharply_left_forward_0_1\nlane_sharply_left_forward_1_0\nlane_sharply_left_forward_1_1\nlane_slightly_left_right_0_0\nlane_slightly_left_right_0_1\nlane_slightly_left_right_1_0\nlane_slightly_left_right_1_1\nlane_slightly_left_sharply_right_0_0\nlane_slightly_left_sharply_right_0_1\nlane_slightly_left_sharply_right_1_0\nlane_slightly_left_slightly_right_0_0\nlane_slightly_left_slightly_right_0_1\nlane_slightly_left_slightly_right_1_1\nlane_slightly_right_right_0_0\nlane_slightly_right_right_0_1\nlane_slightly_right_right_1_0\nlane_slightly_right_right_1_1\nlane_slightly_right_sharply_right_0_0\nlane_slightly_right_sharply_right_0_1\nlane_slightly_right_sharply_right_1_0\nlane_slightly_right_sharply_right_1_1"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-09-18",
