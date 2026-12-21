@@ -1,5 +1,9 @@
 {
   "id": "component-motivation",
+  "taskKey": "AID-LU-24",
+  "issue": 486,
+  "pr": 811,
+  "task": "designer-18",
   "type": "component",
   "changeType": "changed",
   "taskType": "evolve",
