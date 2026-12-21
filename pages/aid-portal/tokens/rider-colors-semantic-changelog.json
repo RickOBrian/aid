@@ -1,11 +1,29 @@
 {
   "artifact": "Rider Colors/Semantic",
-  "currentVersion": "2.1.0",
+  "currentVersion": "2.2.0",
   "figmaTable": {
     "fileKey": "yrfG6u9osujKX8e1B14lpT",
     "nodeId": "31:66"
   },
   "entries": [
+    {
+      "version": "2.2.0",
+      "date": "2026-11-23",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлены переменные Background/Handle и Background/Handle On Overlay — полоска Dragger шторки (BottomSheet); scope пустой, в панелях не видны",
+          "details": "Background/Handle: Day #000039 87%, Night #4A4A59 — поверх шторки\nBackground/Handle On Overlay: Day #FFFFFF, Night #6A6A80 — над шторкой, на затемнении\nscopes — нет (только .Dragger в BottomSheet)"
+        },
+        {
+          "kind": "added",
+          "description": "Добавлена переменная Background/Attention Tint — тонированная подложка тона внимания для иконки в круге (IconSurface Tone=Attention)",
+          "details": "Background/Attention Tint: Day #FF7200 10%, Night #FF7200 10% (значения как у Background/Zone Attention)\nscopes FRAME_FILL, SHAPE_FILL"
+        }
+      ]
+    },
     {
       "version": "2.1.0",
       "date": "2026-11-12",

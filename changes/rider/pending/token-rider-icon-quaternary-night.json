@@ -1,0 +1,54 @@
+{
+  "id": "token-rider-icon-quaternary-night",
+  "type": "token",
+  "changeType": "changed",
+  "artifact": "Rider Colors/Semantic",
+  "collectionName": "rider-colors-semantic",
+  "product": "rider",
+  "task": "rider-19 · AID-152 (issue #761)",
+  "changeSummary": "Ночное значение Icon/Quaternary: #0F0F1F 54 % → #FFFFFF 26 %. Шеврон стал виден на тёмном фоне (контраст 1,1:1 → 2,36:1 на Background/Primary). День без изменений. Исключение из заморозки Ц2 (эпик rider-2) по слову PD.",
+  "status": "pending",
+  "created": "2026-12-02",
+  "author": "Sergey AI",
+  "proposedSemVerImpact": "patch",
+  "questionnaire": {
+    "artifact": "Rider Colors/Semantic (color-sem)",
+    "semverType": "patch (fixed) — подтверждено в чате 🎨 2026-12-02: «версия 2.4.1»",
+    "proposedVersion": "2.4.0 → 2.4.1 (в репо tokens/ — догоняет: 2.3.0–2.4.0 ещё не записаны)",
+    "changelog": true,
+    "dependencies": "Core не меняется; привязанные к Icon/Quaternary узлы (шевроны MenuRow, OptionRow и др.) получат значение после публикации библиотеки и принятия обновления в Rider Components"
+  },
+  "decisions": [
+    {
+      "by": "PD",
+      "date": "2026-12-02",
+      "quote": "Нужно срочно токен Icon Quaternary изменить на значение FFFFFF 26% в темной теме райдера, в файле токенов, прокинуть в компоненты и обязательно учесть в задаче по преобразованию системы цветов",
+      "about": "Передано Штабом (local_10c62b6a…) дословно"
+    },
+    {
+      "by": "пользователь в чате 🎨 Rider · Токены и стили",
+      "date": "2026-12-02",
+      "quote": "Да, меняй на #FFFFFF 26 %, версия 2.4.1"
+    }
+  ],
+  "proposedChanges": [
+    {
+      "kind": "fixed",
+      "description": "Изменено ночное значение Icon/Quaternary — шеврон виден на тёмном фоне",
+      "details": "Icon/Quaternary: Night #0F0F1F 54% → #FFFFFF 26%; Day без изменений (#0F0F1F 26%)\nИсправление: тёмный шеврон на тёмном фоне был почти не виден. Решение PD 2026-12-02, rider-19 (AID-152)"
+    }
+  ],
+  "contrast": {
+    "note": "Ночь, сплошной шеврон поверх фона",
+    "primary": "#202024: было 1,10:1, стало 2,36:1",
+    "secondary": "#2A2A31: было 1,20:1, стало 2,32:1",
+    "record": "token-deviation-icon-quaternary-contrast — ночные цифры пересчитать (Standards)"
+  },
+  "figma": {
+    "fileKey": "yrfG6u9osujKX8e1B14lpT",
+    "variableId": "VariableID:1925:219",
+    "variableKey": "9c84bda906dffacea0b9f3618c6452a99b4dd4d4",
+    "changelogRow": "2028:231"
+  },
+  "publish": "Не опубликовано. Публикует человек в Figma; затем принять обновление библиотеки в Rider Components."
+}
