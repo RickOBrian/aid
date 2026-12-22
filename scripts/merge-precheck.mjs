@@ -23,6 +23,9 @@
  *     и путям) и правка разделов-предохранителей;
  *   - два контура в одном PR;
  *   - check-docs на дереве head (версия скрипта — из main);
+ *   - владелец зоны по .github/CODEOWNERS, если он не мержащий: его
+ *     последний review APPROVED на head (REST reviews, commit_id) — не стоп;
+ *     нет одобрения, оно на старом коммите или запрос не прошёл — стоп;
  *   - `--merge`: файлы, у которых в .github/CODEOWNERS нет владельца или
  *     владелец — тот, кто мержит (сверка с `gh api user`): такие PR мержатся
  *     `--admin`; иначе — обычным мержем без `--admin`, чтобы правила защиты
@@ -498,15 +501,50 @@ const bypassesOwner = (changed) => ownerGate(changed).needAdmin;
 
 // ---------- 8. одобрение владельца зоны ----------
 
+/* Одобрения чужих владельцев на head — из REST, по всем страницам (в
+   `pr view --json reviews` нет гарантии полного списка). Решает последний
+   review владельца со state APPROVED / CHANGES_REQUESTED / DISMISSED —
+   как считает сам GitHub: COMMENTED и PENDING одобрения не снимают и не
+   дают. Одобрен head — если этот последний review APPROVED и его commit_id
+   равен head. Команда (`@org/team`) одобрением логина не подтверждается.
+   Fail-closed: ошибка запроса — throw, вызывающий ставит стоп. */
+function ownerApprovals(owners) {
+  const raw = gh('api', '--paginate', `repos/${repo}/pulls/${pr.number}/reviews`,
+    '--jq', '.[] | [.user.login // "", .state // "", .commit_id // ""] | @tsv');
+  const last = new Map();
+  for (const line of raw.split('\n')) {
+    const [login, state, commit] = line.trim().split('\t');
+    if (!login || !['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(state)) continue;
+    last.set(login.toLowerCase(), { state, commit });
+  }
+  const approved = [];
+  const missing = [];
+  for (const o of owners) {
+    const r = o.includes('/') ? null : last.get(o.toLowerCase());
+    if (r && r.state === 'APPROVED' && r.commit === sha) approved.push(o);
+    else missing.push({ login: o, why: !r ? (o.includes('/') ? 'команда — одобрение не сверяется' : 'одобрения нет')
+      : r.state !== 'APPROVED' ? `последний review — ${r.state}` : `одобрен старый коммит ${String(r.commit).slice(0, 7)}` });
+  }
+  return { approved, missing };
+}
+
 if (base && files.length) {
   const g = ownerGate(files);
   if (g.others.length) {
-    // Владельца зоны чужой для мержащего — «--admin» не помощь, нужен его «ок».
-    const who = g.others.map((l) => `@${l}`).join(', ');
-    if (g.level !== 'admin') {
-      stops.push(`правило владельца зоны: ${who} должен одобрить последний коммит (учётка мержащего — ${g.me || '?'}, права ${g.level}); --admin не поможет`);
-    } else {
-      warns.push(`владелец зоны ${who} — не мержащий; у учётки права admin, PR мержится --admin без его «ок» — это и есть гейт merge.md`);
+    // Владелец зоны чужой для мержащего — «--admin» не помощь, нужен его «ок»
+    // на последнем коммите.
+    let ap = null;
+    let apErr = null;
+    try { ap = ownerApprovals(g.others); } catch (e) { apErr = String(e.message).split('\n')[0]; }
+    for (const l of ap?.approved ?? []) info.push(`владелец зоны @${l} одобрил head ${sha.slice(0, 7)}`);
+    const missing = apErr ? g.others.map((l) => ({ login: l, why: `reviews не получены: ${apErr}` })) : ap.missing;
+    if (missing.length) {
+      const who = missing.map((m) => `@${m.login} (${m.why})`).join(', ');
+      if (g.level !== 'admin') {
+        stops.push(`правило владельца зоны: должен одобрить последний коммит ${sha.slice(0, 7)} — ${who} (учётка мержащего — ${g.me || '?'}, права ${g.level}); --admin не поможет`);
+      } else {
+        warns.push(`владелец зоны ${who} — не мержащий; у учётки права admin, PR мержится --admin без его «ок» — это и есть гейт merge.md`);
+      }
     }
   }
   info.push(`мерж: ${g.needAdmin ? '--admin (владелец зоны — сам мержащий)' : 'обычный'}`);
