@@ -29,7 +29,7 @@
       "Icons/Primary Light Ind",
       "Icons/Secondary Light Ind",
       "Bg/Actions",
-      "Icons/Warning",
+      "Bg/Warning Solid",
       "radius-12",
       "Shadows/Shadow 3"
     ],
@@ -223,12 +223,16 @@
       "by": "arturuxui",
       "quote": "Добавить четвертую кнопку и повесить на нее toggle пропс; Тень → Shadow 3",
       "about": ".bar/button: свойство Button 4, эффект Shadows/Shadow 3"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "Standards",
+      "quote": "Pressed показан в гайде, а не вариантом — механизм §2.1 сохранён, это не отход, записи component-deviation не нужно"
     }
   ],
   "openQuestions": [
     "Перенос правок в библиотечные мастера balance 89:2876 и bar/button 89:2891 — после согласования с дизайнером (frank.daniil) и разработчиком и «да» arturuxui (блок 1)",
     "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)",
-    "Скругление radius-12 поставлено временно (arturuxui 2026-12-16) — подтвердить у дизайнера (frank.daniil)",
-    "Pressed не вариант набора — отход от component-states-guide §2.1 («в наборе вариантов слой State», should): нужна ли запись component-deviation-*, решает Standards и arturuxui"
+    "Скругление radius-12 поставлено временно (arturuxui 2026-12-16) — подтвердить у дизайнера (frank.daniil)"
   ]
 }
