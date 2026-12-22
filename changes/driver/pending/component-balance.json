@@ -30,7 +30,7 @@
       "Icons/Secondary Light Ind",
       "Bg/Actions",
       "Bg/Warning Solid",
-      "radius-12",
+      "radius-flat",
       "Shadows/Shadow 3"
     ],
     "unsupportedStates": [
@@ -53,7 +53,7 @@
         "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200), component-states-guide §6 п. 4; motion-токенов в Driver нет — не пробел",
         "layer": "State: заливка Texts/Primary Light Ind 100 %, прозрачность слоя 12 % (2026-11-30: 12 % перенесены с заливки на слой — привязанная к переменной заливка теряла 12 % в новых экземплярах); с 2026-12-22 — только в примере гайда, в наборе слоя нет",
         "inVariants": false,
-        "guideExample": "Экземпляр Selected=True со слоем State (Texts/Primary Light Ind, 12 %, radius-12) — «Pressed · вид для разработки» в блоках 2–5; вариант 542:621 удалён 2026-12-22"
+        "guideExample": "Экземпляр Selected=True со слоем State (Texts/Primary Light Ind, 12 %) — «Pressed · вид для разработки» в блоках 2–5; вариант 542:621 удалён 2026-12-22"
       },
       "Selected": {
         "True": {
@@ -108,7 +108,8 @@
       "effectStyle": "Shadows/Shadow 3",
       "properties": {
         "Button 4": "BOOLEAN, по умолчанию false; четвёртая кнопка Selected=False в Buttons=3 buttons"
-      }
+      },
+      "selection": "В баре выбран ровно один пункт: Selected=True у первого, остальные Selected=False (arturuxui 2026-12-22)"
     }
   },
   "figma": {
@@ -228,11 +229,28 @@
       "date": "2026-12-22",
       "by": "Standards",
       "quote": "Pressed показан в гайде, а не вариантом — механизм §2.1 сохранён, это не отход, записи component-deviation не нужно"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "arturuxui",
+      "quote": "radius-12 не нужен",
+      "about": "Варианты .ActionBarItem и слой State — radius-flat"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "arturuxui",
+      "quote": "в меню за раз может быть Selected только один пункт, поправь, пожалуйста",
+      "about": ".bar/button: Selected=True только у первого пункта"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "arturuxui",
+      "quote": "переносить можно, если все ок",
+      "about": "Перенос в мастера 89:2876 и 89:2891"
     }
   ],
   "openQuestions": [
-    "Перенос правок в библиотечные мастера balance 89:2876 и bar/button 89:2891 — после согласования с дизайнером (frank.daniil) и разработчиком и «да» arturuxui (блок 1)",
-    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)",
-    "Скругление radius-12 поставлено временно (arturuxui 2026-12-16) — подтвердить у дизайнера (frank.daniil)"
+    "Перенос правок в библиотечные мастера balance 89:2876 и bar/button 89:2891 — разрешён arturuxui 2026-12-22 («переносить можно, если все ок»): после мержа PR и ответа Product Logic (блок 1)",
+    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)"
   ]
 }
