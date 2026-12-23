@@ -1,0 +1,95 @@
+{
+  "id": "icons-lane-mirror-fix",
+  "type": "icon",
+  "changeType": "fixed",
+  "artifact": "Icons/Wilhelm",
+  "collectionName": "icons",
+  "product": "driver",
+  "changeSummary": "В файле иконок Driver AwRpEGfyeNjRbZP8KGG1wy (страница Icons 0:88, фрейм navigator 2641:4) 36 мастеров lane_* были отражены по горизонтали на холсте: в библиотеке рисунок верный, а экземпляр отражения не получал и выходил зеркальным. Отражение снято с мастеров; у 44 слоёв убрано встречное отражение, у 7 слоёв перевёрнут сам контур. Вид в библиотеке, имена и ключи компонентов, размеры, заливка #000 не изменились. Исправлена яркость двух иконок: lane_right_sharply_right_0_0 — 100 → 50 %, слой «🎨 Color 1» → «🎨 Color 2»; lane_slightly_left_right_1_1 — 50 → 100 %, слой «🎨 Color 2» → «🎨 Color 1». Проверка 2026-12-21: отражённых мастеров нет; экземпляры всех 106 lane_* соответствуют именам; попиксельное сравнение фрейма navigator до и после отличается только этими двумя иконками. Версия файла до правки — 2435380584938740910. Версия 1.1.1 внесена в таблицу Figma 5503:18 (строка 5685:46) и в tokens/driver-icons-changelog.json; библиотека опубликована 2026-12-21. Дополнение той же версии: рисунки ic_maneuver_roundabout_lefthand_left_45_light (2912:346) и ic_maneuver_roundabout_lefthand_left_135_light (2912:384) стояли наоборот и поменяны местами (45 — влево вверх, 135 — влево вниз, как у остальных кольцевых); имена, ключи, размеры, имена и прозрачность слоёв прежние. Версия файла до замены — 2435385056501030185. Замена опубликована, все 315 мастеров в статусе CURRENT.",
+  "currentVersion": "1.1.0",
+  "proposedSemVerImpact": "patch",
+  "proposedVersion": "1.1.1",
+  "proposedChangelogEntry": {
+    "kind": "fixed",
+    "impact": "patch",
+    "description": "Исправлены 36 иконок lane_*: экземпляры больше не выходят зеркальными, направление стрелки соответствует имени. У lane_right_sharply_right_0_0 и lane_slightly_left_right_1_1 исправлена яркость. Исправлены рисунки ic_maneuver_roundabout_lefthand_left_45_light и ic_maneuver_roundabout_lefthand_left_135_light: направление стрелки соответствует углу в имени"
+  },
+  "icons": [
+    "lane_left_0",
+    "lane_left_1",
+    "lane_left_forward_0_0",
+    "lane_left_forward_0_1",
+    "lane_left_forward_1_1",
+    "lane_left_forward_right_1_0_0",
+    "lane_right_sharply_right_0_0",
+    "lane_right_sharply_right_0_1",
+    "lane_right_sharply_right_1_0",
+    "lane_right_sharply_right_1_1",
+    "lane_right_with_left_turn_0",
+    "lane_right_with_left_turn_1",
+    "lane_sharply_left_0",
+    "lane_sharply_left_1",
+    "lane_sharply_left_forward_0_0",
+    "lane_sharply_left_forward_0_1",
+    "lane_sharply_left_forward_1_0",
+    "lane_sharply_left_forward_1_1",
+    "lane_slightly_left_right_0_0",
+    "lane_slightly_left_right_0_1",
+    "lane_slightly_left_right_1_0",
+    "lane_slightly_left_right_1_1",
+    "lane_slightly_left_sharply_right_0_0",
+    "lane_slightly_left_sharply_right_0_1",
+    "lane_slightly_left_sharply_right_1_0",
+    "lane_slightly_left_slightly_right_0_0",
+    "lane_slightly_left_slightly_right_0_1",
+    "lane_slightly_left_slightly_right_1_1",
+    "lane_slightly_right_right_0_0",
+    "lane_slightly_right_right_0_1",
+    "lane_slightly_right_right_1_0",
+    "lane_slightly_right_right_1_1",
+    "lane_slightly_right_sharply_right_0_0",
+    "lane_slightly_right_sharply_right_0_1",
+    "lane_slightly_right_sharply_right_1_0",
+    "lane_slightly_right_sharply_right_1_1",
+    "ic_maneuver_roundabout_lefthand_left_45_light",
+    "ic_maneuver_roundabout_lefthand_left_135_light"
+  ],
+  "relatedTokenChanges": [],
+  "reviewRoute": "/icons",
+  "sourcePath": "pages/aid-portal/public/icons/navigator/",
+  "decisions": [
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui",
+      "quote": "Да, исправить",
+      "about": "Правка 36 иконок lane_* в библиотеке Driver Icons по плану, включая яркость и имена слоёв двух иконок"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui",
+      "quote": "Да, 1.1.1",
+      "about": "Версия исправления — patch по semver-guide §3"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui",
+      "quote": "Да, поменять",
+      "about": "Поменять местами рисунки двух иконок левостороннего кольца"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui",
+      "quote": "дополни запись 1.1.1, потому что это должно было идти там же",
+      "about": "Замена двух рисунков входит в 1.1.1, отдельной 1.1.2 нет"
+    }
+  ],
+  "openQuestions": [
+    "Presentbook: обновить SVG lane_right_sharply_right_0_0 и lane_slightly_left_right_1_1 (яркость), ic_maneuver_roundabout_lefthand_left_45_light и ic_maneuver_roundabout_lefthand_left_135_light (рисунки).",
+    "Спросить разработчиков, как приложение выбирает две иконки левостороннего кольца: если перестановка учтена в коде, её нужно убрать вместе с обновлением иконок."
+  ],
+  "status": "released",
+  "created": "2026-12-21",
+  "author": "arturuxui",
+  "releasedVersion": "1.1.1",
+  "released": "2026-12-21"
+}

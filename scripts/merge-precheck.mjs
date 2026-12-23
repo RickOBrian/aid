@@ -22,7 +22,14 @@
  *   - совпадения diff с пунктами «Только PD» (эвристика по добавленным строкам
  *     и путям) и правка разделов-предохранителей;
  *   - два контура в одном PR;
- *   - check-docs на дереве head (версия скрипта — из main).
+ *   - check-docs на дереве head (версия скрипта — из main);
+ *   - владелец зоны по .github/CODEOWNERS, если он не мержащий: его
+ *     последний review APPROVED на head (REST reviews, commit_id) — не стоп;
+ *     нет одобрения, оно на старом коммите или запрос не прошёл — стоп;
+ *   - `--merge`: файлы, у которых в .github/CODEOWNERS нет владельца или
+ *     владелец — тот, кто мержит (сверка с `gh api user`): такие PR мержатся
+ *     `--admin`; иначе — обычным мержем без `--admin`, чтобы правила защиты
+ *     `main` оставались в силе (решение PD 2026-12-16, права Merge · LU).
  *
  * Не проверяет и не может: что изменения прочитаны и совпадают с описанием
  * (условие 3), кто автор комментария «ок» (все чаты — одна учётка GitHub),
@@ -37,7 +44,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readdirSync, lstatSync, realpathSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,11 +80,21 @@ function usage(code) {
 
 // ---------- обёртки ----------
 
+/* Windows не запускает shell-скрипты напрямую, `sh` в PATH может не быть, а
+   `bash` там — часто WSL из System32. Берём оболочку из установки Git:
+   --exec-path = <Git>/mingw64/libexec/git-core → <Git>/bin/<name>.exe. */
+function shell(name) {
+  if (process.platform !== 'win32') return name;
+  const execPath = execFileSync('git', ['--exec-path'], { encoding: 'utf8' }).trim();
+  return resolve(execPath, '..', '..', '..', 'bin', `${name}.exe`);
+}
+
 function gh(...a) {
-  const r = spawnSync(GH_RETRY, a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const [cmd, argv] = process.platform === 'win32' ? [shell('bash'), [GH_RETRY, ...a]] : [GH_RETRY, a];
+  const r = spawnSync(cmd, argv, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) {
     const err = (r.stderr || '').trim().split('\n').slice(-3).join(' / ');
-    throw new Error(`gh ${a[0]} ${a[1] ?? ''}: ${err || 'код ' + r.status}`);
+    throw new Error(`gh ${a[0]} ${a[1] ?? ''}: ${err || r.error?.message || 'код ' + r.status}`);
   }
   return r.stdout;
 }
@@ -376,7 +393,7 @@ function pruneOutwardLinks(root) {
     left = left.filter((p) => {
       let target = null;
       try { target = realpathSync.native(p); } catch { /* битая */ }
-      if (target && (target === real || target.startsWith(real + '/'))) return true;
+      if (target && (target === real || target.startsWith(real + sep))) return true;
       unlinkSync(p);
       removed = true;
       return false;
@@ -388,7 +405,7 @@ if (runDocs && base && !stops.some((s) => s.startsWith('head сменился'))
   const dir = mkdtempSync(join(tmpdir(), 'merge-precheck-'));
   try {
     // read-tree + checkout-index, не archive: export-ignore из .gitattributes PR не прячет файлы.
-    execFileSync('sh', ['-c', 'GIT_INDEX_FILE="$3/.idx" git -C "$1" read-tree "$2" && GIT_INDEX_FILE="$3/.idx" git -C "$1" checkout-index -a -f --prefix="$3/t/" && rm -f "$3/.idx"', 'sh', repoRoot, sha, dir]);
+    execFileSync(shell('sh'), ['-c', 'GIT_INDEX_FILE="$3/.idx" git -C "$1" read-tree "$2" && GIT_INDEX_FILE="$3/.idx" git -C "$1" checkout-index -a -f --prefix="$3/t/" && rm -f "$3/.idx"', 'sh', repoRoot, sha, dir]);
     pruneOutwardLinks(join(dir, 't'));
     // Код из PR не исполняем: check-docs — из main (сейчас импортирует только node:*;
     // если начнёт импортировать соседние скрипты — копировать из main весь scripts/).
@@ -406,6 +423,142 @@ if (runDocs && base && !stops.some((s) => s.startsWith('head сменился'))
     rmSync(dir, { recursive: true, force: true });
   }
 } else if (!runDocs) warns.push('check-docs пропущен (--no-docs)');
+
+// ---------- владелец зоны в CODEOWNERS ----------
+
+/* Последняя подходящая строка CODEOWNERS побеждает (так читает GitHub).
+   Семантика gitignore: шаблон без `/` внутри соответствует имени на любом
+   уровне — `*` покрывает и корень (`CLAUDE.md`), и вложенные файлы; шаблон
+   со `/` считается от корня; `**` — любые каталоги, в том числе ни одного.
+   Шаблон, который не разобрали, ведёт себя как «правило не совпало». */
+const reEsc = (s) => s.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+
+/* Логины владельцев для пути; [] — владельца нет; null — правил нет. */
+function ownersOf(path, rules) {
+  let last = null;
+  for (const { re, owners } of rules) if (re.test(path)) last = owners;
+  return last;
+}
+
+function parseCodeowners(text) {
+  const rules = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/#.*/, '').trim();
+    if (!line) continue;
+    const [pattern, ...owners] = line.split(/\s+/);
+    let p = pattern;
+    const dirOnly = p.endsWith('/');
+    if (dirOnly) p = p.slice(0, -1);
+    let src = '';
+    if (p.startsWith('/')) p = p.slice(1);       // от корня
+    else if (!p.includes('/')) src = '(?:.*/)?'; // без слэша — на любом уровне
+    for (let i = 0; i < p.length; i++) {
+      const c = p[i];
+      // `**/` — любые каталоги, но и их отсутствие: корень тоже подходит.
+      if (c === '*' && p[i + 1] === '*') { src += p[i + 2] === '/' ? '(?:.*/)?' : '.*'; i += p[i + 2] === '/' ? 2 : 1; }
+      else if (c === '*') src += '[^/]*';
+      else if (c === '?') src += '[^/]';
+      else src += reEsc(c);
+    }
+    rules.push({ re: new RegExp(`^${src}${dirOnly ? '(/|$)' : '$'}`), owners });
+  }
+  return rules;
+}
+
+/* Права текущей учётки в репозитории — из GitHub. Сеть или доступ не
+   ответили — 'unknown': тогда `--admin` не ставим, правило защиты остаётся
+   в силе. */
+function permLevel() {
+  try {
+    const p = gh('api', `repos/${repo}`, '--jq', '.permissions');
+    return JSON.parse(p).admin ? 'admin' : JSON.parse(p).push ? 'write' : 'read';
+  } catch { return 'unknown'; }
+}
+
+/* Что мешает обычному мержу (правило «одобрение владельца зоны»).
+
+   GitHub требует одобрения владельца зоны на последнем коммите, а свой PR
+   одобрить нельзя. Отсюда ровно три случая по файлам PR:
+     - владельца нет — одобрение не нужно, обычный мерж;
+     - владелец — тот, кто мержит, — нужен обход, `--admin`;
+     - владелец — кто-то другой — нужен его «ок», `--admin` не помощь.
+   `--admin` есть только у роли admin (единственный bypass_actors в
+   .github/rulesets/main-code-owners.json); у write он даёт ошибку, а не
+   обход. */
+function ownerGate(changed) {
+  /* CODEOWNERS читаем из base (`origin/main`), не из head: GitHub берёт
+     правила ветки, в которую мержат, — иначе PR, меняющий сам CODEOWNERS,
+     оценивался бы по своим же правилам. */
+  let text;
+  try { text = git('show', 'origin/main:.github/CODEOWNERS'); } catch { return { needAdmin: false, others: [], level: 'unknown' }; }
+  let me = '';
+  try { me = gh('api', 'user', '--jq', '.login').trim(); } catch { /* не вошли — считаем, что чужих владельцев нет */ }
+  const level = permLevel();
+  const rules = parseCodeowners(text);
+  let needAdmin = false;
+  const others = new Set();
+  for (const f of changed) {
+    for (const o of (ownersOf(f.path, rules) ?? [])) {
+      const login = o.replace(/^@/, '');
+      if (login === me) needAdmin = true;
+      else others.add(login);
+    }
+  }
+  return { needAdmin: needAdmin && level === 'admin', others: [...others], level, me };
+}
+
+const bypassesOwner = (changed) => ownerGate(changed).needAdmin;
+
+// ---------- 8. одобрение владельца зоны ----------
+
+/* Одобрения чужих владельцев на head — из REST, по всем страницам (в
+   `pr view --json reviews` нет гарантии полного списка). Решает последний
+   review владельца со state APPROVED / CHANGES_REQUESTED / DISMISSED —
+   как считает сам GitHub: COMMENTED и PENDING одобрения не снимают и не
+   дают. Одобрен head — если этот последний review APPROVED и его commit_id
+   равен head. Команда (`@org/team`) одобрением логина не подтверждается.
+   Fail-closed: ошибка запроса — throw, вызывающий ставит стоп. */
+function ownerApprovals(owners) {
+  const raw = gh('api', '--paginate', `repos/${repo}/pulls/${pr.number}/reviews`,
+    '--jq', '.[] | [.user.login // "", .state // "", .commit_id // ""] | @tsv');
+  const last = new Map();
+  for (const line of raw.split('\n')) {
+    const [login, state, commit] = line.trim().split('\t');
+    if (!login || !['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(state)) continue;
+    last.set(login.toLowerCase(), { state, commit });
+  }
+  const approved = [];
+  const missing = [];
+  for (const o of owners) {
+    const r = o.includes('/') ? null : last.get(o.toLowerCase());
+    if (r && r.state === 'APPROVED' && r.commit === sha) approved.push(o);
+    else missing.push({ login: o, why: !r ? (o.includes('/') ? 'команда — одобрение не сверяется' : 'одобрения нет')
+      : r.state !== 'APPROVED' ? `последний review — ${r.state}` : `одобрен старый коммит ${String(r.commit).slice(0, 7)}` });
+  }
+  return { approved, missing };
+}
+
+if (base && files.length) {
+  const g = ownerGate(files);
+  if (g.others.length) {
+    // Владелец зоны чужой для мержащего — «--admin» не помощь, нужен его «ок»
+    // на последнем коммите.
+    let ap = null;
+    let apErr = null;
+    try { ap = ownerApprovals(g.others); } catch (e) { apErr = String(e.message).split('\n')[0]; }
+    for (const l of ap?.approved ?? []) info.push(`владелец зоны @${l} одобрил head ${sha.slice(0, 7)}`);
+    const missing = apErr ? g.others.map((l) => ({ login: l, why: `reviews не получены: ${apErr}` })) : ap.missing;
+    if (missing.length) {
+      const who = missing.map((m) => `@${m.login} (${m.why})`).join(', ');
+      if (g.level !== 'admin') {
+        stops.push(`правило владельца зоны: должен одобрить последний коммит ${sha.slice(0, 7)} — ${who} (учётка мержащего — ${g.me || '?'}, права ${g.level}); --admin не поможет`);
+      } else {
+        warns.push(`владелец зоны ${who} — не мержащий; у учётки права admin, PR мержится --admin без его «ок» — это и есть гейт merge.md`);
+      }
+    }
+  }
+  info.push(`мерж: ${g.needAdmin ? '--admin (владелец зоны — сам мержащий)' : 'обычный'}`);
+}
 
 // ---------- отчёт ----------
 
@@ -434,12 +587,16 @@ if (stops.length) process.exit(1);
 if (!doMerge) process.exit(0);
 
 // ---------- --merge ----------
-// Команда — ровно из merge.md: --merge --admin --match-head-commit SHA.
+// Флаг `--admin` выбирает ownerGate: он нужен только роли admin и только
+// когда владелец зоны — сам мержащий. Чужих владельцев `--admin` не
+// заменяет их «ок», такой PR остановлен ещё выше. Ruleset «только PR и
+// зелёные проверки» `--admin` не обходит ни при каком флаге.
 // `pr merge` — несколько запросов: после сбоя смотрим фактическое состояние.
 
-console.log(`\nмерж: gh pr merge ${pr.number} --repo ${repo} --merge --admin --match-head-commit ${sha}`);
+const adminArgs = bypassesOwner(files) ? ['--admin'] : [];
+console.log(`\nмерж: gh pr merge ${pr.number} --repo ${repo} --merge${adminArgs.length ? ' --admin' : ''} --match-head-commit ${sha}`);
 let mergeErr = null;
-try { gh('pr', 'merge', String(pr.number), '--repo', repo, '--merge', '--admin', '--match-head-commit', sha); }
+try { gh('pr', 'merge', String(pr.number), '--repo', repo, '--merge', ...adminArgs, '--match-head-commit', sha); }
 catch (e) { mergeErr = e.message; }
 let after;
 try { after = JSON.parse(gh('pr', 'view', String(pr.number), '--repo', repo, '--json', 'state,mergeCommit')); } catch { after = null; }

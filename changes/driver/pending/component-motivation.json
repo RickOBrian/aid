@@ -1,0 +1,173 @@
+{
+  "id": "component-motivation",
+  "taskKey": "AID-LU-24",
+  "issue": 486,
+  "pr": 811,
+  "task": "designer-18",
+  "type": "component",
+  "changeType": "changed",
+  "taskType": "evolve",
+  "artifact": "TagMotivation",
+  "componentId": "motivation",
+  "product": "driver",
+  "changeSummary": "Motivation Driver — развитие (designer-18, issue #486), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Motivation` 89:5998 (Buttons): одиночный COMPONENT без свойств — текст «–12» (Subtitles/Subtitle 1) и иконка motivation_round из Icons, gap space-4; 48 экземпляров, все внутри кнопок wide / big / floating. Web-реализации нет. Токены — пары color-sem, новых не нужно: Primary Inverted (Texts / Icons · Primary Inverted), Primary, Warning, Disabled (Texts · Disabled + Icons · Inactive). По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а 6б»: Motivation — отдельный компонент вне группы Buttons; цвет — вариант-ось Tone = Primary Inverted / Primary / Warning × State = Default / Disabled на существующих парах токенов (Disabled вынесен из Tone в State по ответу Standards 02.11 и #550) вместо ручной заливки в 30 экземплярах; знак — минус U+2212 везде (сейчас U+2013 в мастере и 13 экземплярах, U+2212 в двух); значение — TEXT-свойство Value; слои value / icon; фирменный тон «+3 Ⓜ» не трогаем — другой компонент, к аудиту reward. Сборка также: убрать лишнюю привязку radius-flat, описание и ссылки. Имя (RickOBrian/aid#506 п.4): одно слово Motivation не проходит naming-conventions §4 — предложено `TagMotivation` (Role Tag — статичная метка, Entity Motivation; не Badge — это не статус, не Button — без действия); имя принято Standards 02.11 (ds-component-architecture-guide §9). Сверка с `Tag` из RickOBrian/aid#508 (tag 89:4205): анатомия другая — у tag оболочка с заливкой Pastels/Nebula и отступами, 28 по высоте, иконка 20 перед текстом; у Motivation оболочки и фона нет, 24 по высоте, текст, затем иконка 24 — отдельный сет, не вариант Tag. Недоступное (#506 п.3): тон Disabled — только токены продукта Texts/Disabled + Icons/Inactive, прозрачность слоя 100 %, без opacity 40 % поверх и без двойного приглушения от кнопки-родителя. Чтение в коде — в proposal.a11y (Standards 02.11). Открыто: ось Icon у кнопок-родителей (на деле — показ Motivation) — аудит Button, designer-17. Аудит (сейчас в Archive, секция 1049:3738) — блоки 0–8, день и ночь на 360; мастер не правился. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5–6 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: ручные переопределения цвета заменяются значением Tone, число — свойством Value, знак U+2013 → U+2212; при выносе из Buttons с новым именем ссылки экземпляров нужно перепроверить. Сборка 2026-12-21: набор TagMotivation 1048:18989 (Tone × State, 8 вариантов, Value; четвёртый тон Primary Light Ind для primary-destructive — arturuxui 21.12) на пейдже «🚧 Motivation · construction» 1048:17850; мастер Motivation 89:5998 остаётся в Buttons до замены в кнопках отдельной задачей; аудит — в Archive, секция 1049:3738. Тон Inverted переименован в Primary Inverted 21.12 — как токены и Tone у Spinner. Контраст Warning на Secondary и Primary Light Ind на primary-destructive ночью ниже 4,5:1 — причина в токенах кнопки, запись changes/driver/pending/audit-2026-11-11-destructive-default-contrast.json.",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "TagMotivation (значение мотивации): тон — свойство Tone (Primary Inverted, Primary, Warning, Primary Light Ind), недоступность — State=Disabled, число — свойство Value, один знак минуса U+2212 во всех экземплярах"
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": "/components/motivation",
+  "sourcePath": null,
+  "status": "pending",
+  "created": "2026-10-27",
+  "author": "arturuxui",
+  "proposal": {
+    "componentName": "TagMotivation",
+    "codeName": "TagMotivation",
+    "nameStatus": "принято Standards 02.11",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Motivation 89:5998; аудит — Archive 1049:3738; сборка 1048:18989",
+    "tokensRequired": [
+      "Texts/Primary Inverted",
+      "Icons/Primary Inverted",
+      "Texts/Primary",
+      "Icons/Primary",
+      "Texts/Warning",
+      "Icons/Warning",
+      "Texts/Disabled",
+      "Icons/Inactive",
+      "Subtitles/Subtitle 1",
+      "space-4",
+      "space-0",
+      "Texts/Primary Light Ind",
+      "Icons/Primary Light Ind"
+    ],
+    "tokenGaps": {},
+    "variants": {
+      "Tone": [
+        "Primary Inverted",
+        "Primary",
+        "Warning",
+        "Primary Light Ind"
+      ],
+      "State": [
+        "Default",
+        "Disabled"
+      ],
+      "properties": {
+        "Value": "TEXT"
+      },
+      "unsupportedStates": [
+        "Pressed",
+        "Focused",
+        "Hovered"
+      ],
+      "note": "State=Disabled выставляет родитель (ButtonText, слот Badge), сам компонент неинтерактивен; в State=Disabled все тона ведут к Texts/Disabled + Icons/Inactive, opacity слоя 100 % (#506 п.3, #550); матрица Tone × State — 8 вариантов; имя Primary Light Ind — как Tone у Spinner в той же кнопке"
+    },
+    "modes": [
+      "day",
+      "night"
+    ],
+    "a11y": {
+      "icon": "декоративная: aria-hidden / accessibilityHidden / contentDescription=null",
+      "label": "значение словами, не символом U+2212: «минус 12 баллов мотивации»",
+      "inParent": "внутри кнопки входит в доступное имя родителя: «<подпись кнопки>, минус 12 баллов мотивации»; отдельным элементом фокуса не становится",
+      "status": "рабочее решение Standards 02.11"
+    },
+    "valueKinds": {
+      "colors": "semantic-token",
+      "disabled": "semantic-token",
+      "typography": "semantic-token",
+      "spacing": "semantic-token",
+      "size24": "raw-value"
+    },
+    "confidence": "high",
+    "namingException": false,
+    "architectureException": false,
+    "reviewAt": "release"
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": null,
+    "componentPage": "0:1",
+    "components": {
+      "motivation": "89:5998",
+      "TagMotivation": "1048:18989"
+    },
+    "input": {
+      "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
+      "node": "6976:99952"
+    },
+    "auditPageDeleted": "пейдж 👀 Motivation · audit 455:7078 удалён 2026-12-21 после переноса его 11 секций (id сохранены) в Archive, секция 1049:3738",
+    "archivePage": "619:3734",
+    "auditSection": "1049:3738",
+    "auditBlocks": {
+      "0": "455:7088",
+      "1": "455:7136",
+      "2": "455:7166",
+      "3": "455:7213",
+      "4": "455:7285",
+      "5": "455:7341",
+      "6": "455:7392",
+      "7": "455:7429",
+      "8": "455:7467",
+      "cover": "455:7079",
+      "8.1": "507:18709"
+    },
+    "constructionPage": "1048:17850",
+    "guideSection": "1048:17851",
+    "changelogSection": "1048:18922",
+    "constructionBlocks": {
+      "0": "1048:17853",
+      "1": "1048:17854",
+      "2": "1048:17900",
+      "3": "1048:17901",
+      "4": "1048:17902",
+      "5": "1048:17903",
+      "6": "1048:17904",
+      "7": "1048:17905",
+      "8": "1048:17906",
+      "10": "1048:17907",
+      "11": "1048:17908",
+      "header": "1048:17852"
+    },
+    "masterKeys": {
+      "TagMotivation": "f623c0d3d8d28ab4e7bed0b1ff61e5fe79ecf000"
+    },
+    "checkReport": {
+      "tool": "ds-component-check 0.4.0",
+      "date": "2026-12-21",
+      "table": "1048:17907",
+      "verdict": "принято (повторный прогон 2026-12-21): must нет; must первого прогона (тон на primary-destructive, отступы без переменных) исправлены; контраст в блоке 3 дописан; ложное D15; открыто should — значение 0"
+    }
+  },
+  "updated": "2026-12-21",
+  "openQuestions": [
+    "Product Logic, RickOBrian/aid#810: показывать ли значение в недоступной кнопке; цвет штрафа — по виду кнопки или всегда красный; озвучивание и «+». На экране D3.1_Order offer (6976:99952) у floating «Отказаться −12» подпись обычная, значение красное, по аудиту floating — Tone Primary. До readyfordev",
+    "Ось Icon у старых кнопок wide, big, floating включает Motivation, а не иконку — аудит Button",
+    "Product Logic, RickOBrian/aid#810 п.4: при значении 0 показать «0» или кнопку без значения. До readyfordev"
+  ],
+  "decisions": [
+    {
+      "date": "2026-10-27",
+      "by": "arturuxui",
+      "quote": "1а, 2а, 3а, 4а, 5а, 6б",
+      "about": "Вопросы 1–6 блока 8 аудита: отдельный Item; ось Tone; минус U+2212; свойство Value; слои value / icon; тон «+3 Ⓜ» не трогать"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui, в чате Button Motivation",
+      "quote": "Добавить тон",
+      "about": "Четвёртый Tone для primary-destructive на паре Texts/Primary Light Ind + Icons/Primary Light Ind"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui, в чатах Standards и Button Motivation",
+      "quote": "Да, переименовать",
+      "about": "Tone Inverted → Primary Inverted"
+    }
+  ]
+}

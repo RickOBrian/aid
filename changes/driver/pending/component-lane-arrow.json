@@ -1,0 +1,208 @@
+{
+  "id": "component-lane-arrow",
+  "type": "component",
+  "changeType": "changed",
+  "taskType": "evolve",
+  "taskKey": "AID-LU-30",
+  "task": "designer-24",
+  "issue": 492,
+  "pr": 813,
+  "artifact": "ArrowLane",
+  "componentId": "lane-arrow",
+  "product": "driver",
+  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, AID-LU-30). Прежний набор Lane_arrow 89:5487: 7 вариантов с осью Size, значения которой задавали направление, а не размер; стрелки полос и иконки манёвров — в одном наборе. Сборка: набор разделён на ArrowLane (стрелка полосы, lane_*, высота 32) и IconManeuver (следующий манёвр, ic_maneuver_*, высота 36). У обоих одна ось Width — по ширине иконки (18/22/28/30 и 18/22/36): замена Icon в Figma не меняет размер экземпляра. У каждой ширины своё свойство Icon N с предпочтительными иконками только этой ширины. Активность полосы — выбором иконки (…_1 активна, …_0 приглушена): в Driver Icons приглушённая пара есть у всех 31 направления, кроме lane_dots_left, lane_dots_right и lane_non_information. Цвет — Icons/Primary Inverted на слое color, иконка служит альфа-маской без оверрайдов; прозрачность слоёв внутри иконки — из Driver Icons. Маска — приём Figma, в код не переносится. Проверено скриптом: 275 замен подряд по всем 136 иконкам. Замена в пинах (2026-12-21, arturuxui: «заменяй иконки (библиотеку иконок опубликовал)»): в pin_lane_directions 89:5502 — 14 экземпляров ArrowLane Width=18, в Next maneuver 89:5958 — 2 экземпляра IconManeuver Width=18; id экземпляров, размеры пинов и иконки прежние. Миграция: старые свойства не переносятся (таблица — блок 11). Lane_arrow в файле компонентов больше не используется и остаётся до задачи замены в макетах продукта, затем Archive. Выпущенной версии нет, поэтому импакт initial. История решений — в decisions.",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "ArrowLane и IconManeuver: стрелки полос и иконки манёвра Driver — отдельные сеты с осью Width, направление и активность полосы выбираются заменой иконки, цвет по умолчанию — для тёмной плашки"
+  },
+  "proposal": {
+    "componentName": "ArrowLane, IconManeuver",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Lane_arrow 89:5487; аудит — Archive, секция 1010:15234",
+    "components": {
+      "ArrowLane": {
+        "anatomy": "mask — фрейм-маска Alpha с экземпляром icon (lane_*, высота 32, ширина = Width, без оверрайдов); color — прямоугольник поверх, Icons/Primary Inverted; прозрачность слоёв иконки — из библиотеки Driver Icons; активность полосы — выбор иконки (…_1 / …_0)",
+        "variants": {
+          "Width": [
+            "28",
+            "18",
+            "22",
+            "30"
+          ]
+        },
+        "properties": {
+          "Icon 18": "instance swap, lane_* шириной 18 (5)",
+          "Icon 22": "instance swap, lane_* шириной 22 (6)",
+          "Icon 28": "instance swap, lane_* шириной 28 (70)",
+          "Icon 30": "instance swap, lane_* шириной 30 (25)"
+        },
+        "tokensRequired": [
+          "Icons/Primary Inverted",
+          "space-0"
+        ],
+        "tokenGaps": []
+      },
+      "IconManeuver": {
+        "anatomy": "mask — фрейм-маска Alpha с экземпляром icon (ic_maneuver_*, высота 36, ширина = Width, без оверрайдов); color — прямоугольник поверх, Icons/Primary Inverted; прозрачность слоёв иконки — из библиотеки Driver Icons",
+        "variants": {
+          "Width": [
+            "36",
+            "18",
+            "22"
+          ]
+        },
+        "properties": {
+          "Icon 18": "instance swap, ic_maneuver_* шириной 18 (2)",
+          "Icon 22": "instance swap, ic_maneuver_* шириной 22 (2)",
+          "Icon 36": "instance swap, ic_maneuver_* шириной 36 (26)"
+        },
+        "tokensRequired": [
+          "Icons/Primary Inverted",
+          "space-0"
+        ],
+        "tokenGaps": []
+      }
+    },
+    "unsupportedStates": [
+      "Pressed",
+      "Hovered",
+      "Focused",
+      "Disabled"
+    ],
+    "unsupportedStatesNote": "Оба сета — неинтерактивная индикация внутри пина (component-states-guide §5): нажатия, фокуса и недоступности нет. Активная или приглушённая полоса — выбор иконки, не состояние; #550 не применяется",
+    "accessibility": "Иконки информативные, но текст даёт родитель: pin_lane_directions и Next maneuver озвучивают направление словами, сами иконки скрыты от чтения с экрана",
+    "modes": [
+      "day",
+      "night"
+    ],
+    "valueKinds": {
+      "colors": "semantic-token",
+      "spacing": "semantic-token",
+      "laneHeight32": "raw-value",
+      "maneuverSize36": "raw-value",
+      "laneWidth18_22_28_30": "raw-value",
+      "maneuverWidth18_22_36": "raw-value"
+    },
+    "confidence": "high",
+    "confidenceNote": "high — цвет Icons/Primary Inverted, неактивная полоса — готовыми иконками lane_*_0 (arturuxui 2026-12-21)",
+    "namingException": false,
+    "architectureException": false,
+    "reviewAt": "release",
+    "findings": [
+      "Ось Size мастера 89:5487 задаёт направление, а не размер",
+      "Maneuver 22 содержит иконку полосы lane_slightly_left_1 — ошибка",
+      "Icons/Secondary Inverted днём совпадает с Icons/Primary Inverted (#FFFFFF) — для неактивной полосы не берём; правка токена — отдельно, Token Libraries",
+      "Замена INSTANCE_SWAP не меняет размер вложенного экземпляра — ширина задана осью Width",
+      "Прозрачность неактивной стрелки в библиотеке Driver Icons — 50 % (Color 2): контраст к Buttons/Primary день 4,68:1, ночь 2,85:1 (< 3:1). Решать в библиотеке иконок: 54 % дали бы 5,19:1 и 3,15:1. Запись об отходе — changes/driver/pending/component-deviation-lane-arrow-dimmed-contrast.json (точки lane_dots_* 30 %: день 2,63:1, ночь 1,79:1)",
+      "В библиотеке Driver Icons (AwRpEGfyeNjRbZP8KGG1wy, пейдж Icons) 36 мастеров lane_* отражены по горизонтали на холсте (transform −1): в библиотеке рисунок верный, а экземпляр отражения не получает и выходит зеркальным. Проверено чтением файла 2026-12-21. Рисунок не совпадает с именем у 34: lane_left_0, _1; lane_left_forward_0_0, _0_1, _1_1; lane_left_forward_right_1_0_0; lane_sharply_left_0, _1; lane_sharply_left_forward (4); lane_right_sharply_right (4); lane_right_with_left_turn_0, _1; lane_slightly_right_right (4); lane_slightly_right_sharply_right (4); lane_slightly_left_right (4); lane_slightly_left_sharply_right_0_0, _0_1, _1_0; lane_slightly_left_slightly_right_0_1. Ещё у двух (lane_slightly_left_slightly_right_0_0, _1_1) фигура симметрична. Не та яркость: lane_right_sharply_right_0_0 — в полную силу, lane_slightly_left_right_1_1 — приглушена. Исправлено и опубликовано 2026-12-21 — Icons/Wilhelm 1.1.1 (PR #812); экземпляры в файле компонентов проверены",
+      "Нет иконок lane_left_forward_right с двумя активными направлениями (0_1_1, 1_0_1, 1_1_0) — нужны ли, вопрос Product Logic",
+      "Окраска маской допустима: цвет иконки — Icons/Primary Inverted на слое color, scope SHAPE_FILL; component-standards §9 способ окраски не ограничивает (рабочий ответ Standards 2026-12-21). ds-component-check D17 слой color не видит — пробел проверки, ведёт Standards"
+    ]
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "componentPage": "194:3106",
+    "components": {
+      "Lane_arrow": "89:5487",
+      "ArrowLane": "1005:1498",
+      "IconManeuver": "1037:2600"
+    },
+    "input": {
+      "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
+      "node": "6284:13010"
+    },
+    "constructionPage": "1004:2607",
+    "guideSection": "1004:2608",
+    "changelogSection": "1004:2961",
+    "changelogTable": "1010:2493",
+    "archivePage": "619:3734",
+    "auditSection": "1010:15234",
+    "constructionBlocks": {
+      "0": "1004:2610",
+      "1": "1004:2611",
+      "2": "1004:2633",
+      "3": "1004:2634",
+      "4": "1004:2635",
+      "5": "1004:2636",
+      "6": "1004:2637",
+      "7": "1004:2638",
+      "8": "1004:2639",
+      "10": "1004:2640",
+      "11": "1004:2641",
+      "header": "1004:2609"
+    },
+    "variants": {
+      "ArrowLane/Width=28": "1037:2299",
+      "ArrowLane/Width=18": "1005:1492",
+      "ArrowLane/Width=22": "1037:2315",
+      "ArrowLane/Width=30": "1037:2327",
+      "IconManeuver/Width=36": "1005:1499",
+      "IconManeuver/Width=18": "1037:2596",
+      "IconManeuver/Width=22": "1037:2598"
+    },
+    "masterKeys": {
+      "ArrowLane": "171c70e44d0ba678fa6888ceafc23f3b6a895a5f",
+      "IconManeuver": "d4034b9e98dd5cbf3e451a9d1e233042eb7e314e"
+    }
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": "/components/lane-arrow",
+  "sourcePath": null,
+  "status": "pending",
+  "created": "2026-10-27",
+  "updated": "2026-12-22",
+  "author": "arturuxui",
+  "decisions": [
+    {
+      "date": "2026-10-27",
+      "by": "arturuxui, в чате задачи",
+      "quote": "1а 2а 3а 4а 5а 6а 7а",
+      "about": "Ответы на блок 8 аудита: два набора — ArrowLane и IconManeuver, направление заменой иконки, цвет Icons/Primary Inverted, высота манёвра 36. 4а (ось активности) отменено 2026-12-21"
+    },
+    {
+      "date": "2026-12-17",
+      "by": "arturuxui, в чате задачи",
+      "quote": "нельзя назначать токены в самой библиотеке иконок",
+      "about": "Цвет — в компоненте, не в Driver Icons"
+    },
+    {
+      "date": "2026-12-18",
+      "by": "arturuxui, через Штаб LU",
+      "quote": "а",
+      "about": "Ширина — ось Width; единый холст иконок не делаем"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui, в чате задачи",
+      "quote": "Маска Alpha · True — самый правильный",
+      "about": "Окраска иконки через альфа-маску вместо переопределений слоёв"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui, в чате задачи",
+      "quote": "не вопрос данной задачи, с ним разберемся позже",
+      "about": "Разная прозрачность слоёв внутри иконок Driver Icons"
+    },
+    {
+      "date": "2026-12-21",
+      "by": "arturuxui, в чате задачи",
+      "quote": "Да, убрать",
+      "about": "Ось Recommended: активность полосы — выбором иконки. Отменяет «Да, 54 %» от 2026-12-17"
+    },
+    {
+      "date": "2026-12-22",
+      "by": "arturuxui, в чате задачи",
+      "quote": "Да, завести",
+      "about": "Вопросы о логике полос — issue PD #814"
+    }
+  ],
+  "openQuestions": [
+    "Допущения по логике: Product Logic 2026-12-21 — записей о полосах и манёврах в базе нет. Подтвердить у продакта Driver или PD (issue #814): приглушение нерекомендуемой полосы без другого значка; число полос и рекомендуемых полос; нужен ли lane_left_forward_right с двумя активными направлениями; озвучивание родителем; lane_dots_* и lane_non_information без приглушения — до readyfordev, блок 5, узел 1004:2636"
+  ],
+  "relatedDeviations": [
+    "component-deviation-lane-arrow-dimmed-contrast"
+  ]
+}
