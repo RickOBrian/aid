@@ -1,0 +1,23 @@
+{
+  "artifact": "Illustrations/Rider",
+  "currentVersion": null,
+  "figmaTable": {
+    "fileKey": "n6LppQbTv85yI29h6u30DI",
+    "nodeId": "4090:108"
+  },
+  "entries": [
+    {
+      "version": null,
+      "date": "2026-11-16",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлена графика карточки CardService (AID-69): три набора иллюстраций с прозрачным фоном на отдельных пейджах, перенесены из библиотеки Taxi.",
+          "details": "small — 14 вариантов (Illustrations · small)\nmid — 15 вариантов (Illustrations · mid)\nbig — 6 вариантов (Illustrations · big)"
+        }
+      ]
+    }
+  ]
+}
