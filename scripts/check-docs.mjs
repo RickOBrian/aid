@@ -12,8 +12,15 @@
  */
 
 import { readFileSync, readdirSync, statSync, lstatSync, readlinkSync, existsSync } from 'node:fs';
-import { join, dirname, basename, relative, resolve } from 'node:path';
+import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Пути внутри проверки — всегда через «/»: с ними сравниваются destination,
+// реестр и ссылки в документах. На Windows join и relative дают «\\».
+const { dirname, basename, resolve } = path;
+const posixly = (p) => p.split(path.sep).join('/');
+const join = (...a) => posixly(path.join(...a));
+const relative = (a, b) => posixly(path.relative(a, b));
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS_ROOT = 'skills/_shared';
@@ -448,12 +455,18 @@ const skillNames = (dir) =>
     : [];
 for (const name of skillNames(SKILLS_DIR)) {
   const link = join(CLAUDE_SKILLS, name);
+  const target = `../../skills/${name}`;
   let st;
   try { st = lstatSync(join(repoRoot, link)); } catch { st = null; }
   if (!st) err(join(SKILLS_DIR, name, 'SKILL.md'), 'skill-link', `нет симлинка ${link} → ../../skills/${name}: скилла нет в списке Skill`);
-  else if (!st.isSymbolicLink()) err(link, 'skill-link', `копия вместо симлинка на ../../skills/${name}: копии расходятся`);
-  else if (readlinkSync(join(repoRoot, link)) !== `../../skills/${name}`)
-    err(link, 'skill-link', `симлинк ведёт на ${readlinkSync(join(repoRoot, link))}, нужно ../../skills/${name}`);
+  else if (!st.isSymbolicLink()) {
+    // Windows без прав на симлинки (core.symlinks=false): git кладёт на место
+    // ссылки файл с её целью. Режим файла в git проверяет CI на Linux.
+    const stub = process.platform === 'win32' && st.isFile() && readFileSync(join(repoRoot, link), 'utf-8') === target;
+    if (!stub) err(link, 'skill-link', `копия вместо симлинка на ${target}: копии расходятся`);
+  }
+  else if (posixly(readlinkSync(join(repoRoot, link))) !== target)
+    err(link, 'skill-link', `симлинк ведёт на ${readlinkSync(join(repoRoot, link))}, нужно ${target}`);
 }
 if (existsSync(join(repoRoot, TRIGGERS))) {
   const table = readFileSync(join(repoRoot, TRIGGERS), 'utf-8');
