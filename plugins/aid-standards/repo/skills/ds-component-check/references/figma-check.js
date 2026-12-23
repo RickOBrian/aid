@@ -399,8 +399,15 @@ for (const mm of masters.filter(m => !inAudit(m) || mode === 'audit').slice(0, 4
 // ── D17 цвет иконки: только переменные иконок ──────────────────────────
 // Смотрим и внутрь экземпляров: цвет иконки в мастере — переопределение слоя «🎨 Color».
 const ICON_LAYER = new RegExp(CONFIG.ICON_COLOR_LAYER, 'i');
-// «color» без 🎨 — слой цвета иконки, только если рядом маска: иначе это может быть фон
-const isIconLayer = n => ICON_LAYER.test(n.name) && (/🎨/.test(n.name) || (n.parent && 'children' in n.parent && n.parent.children.some(c => c !== n && (c.isMask || c.findOne && c.findOne(d => d.isMask)))));
+// «color» без 🎨 — слой цвета иконки, только если он над маской того же родителя (маска режет слои выше себя);
+// иначе это может быть фон
+const isIconLayer = n => {
+  if (!ICON_LAYER.test(n.name)) return false;
+  if (/🎨/.test(n.name)) return true;
+  const sib = n.parent && 'children' in n.parent ? n.parent.children : [];
+  const at = sib.indexOf(n);
+  return sib.some((c, i) => i < at && c.isMask);
+};
 const varCache = new Map();
 async function varOf(id) {
   if (!varCache.has(id)) { let v = null; try { v = await figma.variables.getVariableByIdAsync(id); } catch (e) {} varCache.set(id, v); }

@@ -5,7 +5,7 @@ metadata:
   version: "0.10.2"
   kind: protocol
   status: draft
-  lastReviewed: "2026-12-11"
+  lastReviewed: "2026-12-23"
   owner: design-system-team
   platforms: [web, ios, android]
 description: >
