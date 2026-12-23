@@ -5,7 +5,7 @@ description: >
 destination: skills/_shared/standards/
 name: versioning-strategy
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   kind: standard
   platforms: [web, ios, android]
   owner: design-system-team
@@ -13,7 +13,7 @@ metadata:
 
 # Versioning Strategy
 
-> Статус: Draft · v1.0.3 · обновлено 2026-12-10
+> Статус: Draft · v1.0.4 · обновлено 2026-12-23
 
 ---
 
@@ -90,7 +90,8 @@ Core-уровень (`Colors/Core`, `Spacing/Core` и т.д.) версионир
 | **Effects/Shadows** | Изменена структура shadow stack (breaking) | MAJOR | `1.0.0` → `2.0.0` |
 | **Effects/Shadows** | Fix blur radius `shadow-3` | PATCH | `1.0.0` → `1.0.1` |
 | **Icons** | +10 новых иконок | MINOR | `2.0.0` → `2.1.0` |
-| **Icons** | Изменена геометрия используемой иконки | MAJOR | `2.1.0` → `3.0.0` |
+| **Icons** | Изменена геометрия иконки, которая используется как data-атрибут (`semver-guide` §3) | MAJOR | `2.1.0` → `3.0.0` |
+| **Icons** | Рисунок исправлен под имя: имя, ключ и размер прежние | PATCH | `2.1.0` → `2.1.1` |
 
 ### Core → Semantic dependency
 
@@ -443,6 +444,7 @@ Bump rule: `1.0.0` → `1.1.0` (MINOR: new token).
 
 ## 11. Changelog
 
+- **1.0.4** — 2026-12-23. Примеры §3, Icons: MAJOR за геометрию — только у иконки, которая используется как data-атрибут, как в `semver-guide` §3; исправленный под имя рисунок — PATCH (так выпущен Icons/Wilhelm 1.1.1, #812). Прежняя строка «изменена геометрия используемой иконки → MAJOR» была шире `semver-guide`.
 - **1.0.3** — 2026-12-10. В таблицу коллекций Driver добавлена `Illustrations/Wilhelm` (`tokens/driver-illustrations-changelog.json`, AID-LU-29, #500).
 - **1.0.2** — 2026-10-09. Убрана ссылка на дамп `src/pages/FigmaStyles/`: артефакт легаси-Storybook, удаляется (ADR-044).
 - **1.0.1** — 2026-09-20. guide-lint: нормализация формы.
