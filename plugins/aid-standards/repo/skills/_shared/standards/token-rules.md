@@ -91,8 +91,10 @@ Core → Semantic
 ### Временное исключение: цвета Driver
 
 Коллекции `Colors/Core` у Driver пока нет. До её появления переменные
-`Colors/Semantic` в файле токенов Driver хранят HEX напрямую, а не ссылку
+`Colors/Semantic` (в Figma — `color-sem`) хранят HEX напрямую, а не ссылку
 на Core; это не нарушение и отдельной записи об отклонении не требует.
+Исключение действует и для правила уровня `must` `semantic-references-core`
+(`no-hardcode-color-protocol.md`, раздел 6).
 
 - Исключение — только про значения внутри `Colors/Semantic` Driver. На
   другие коллекции и продукты оно не распространяется.
@@ -276,7 +278,8 @@ Source fields in `pages/aid-portal/data.ts`: `day` (light), `night`
 ## 11. Changelog
 
 - **1.7.0** — 2026-12-24. Раздел 3: временное исключение для цветов Driver —
-  `Colors/Semantic` хранит HEX напрямую, пока нет `Colors/Core`.
+  `Colors/Semantic` хранит HEX напрямую, пока нет `Colors/Core`. Ссылки на
+  него — в `no-hardcode-color-protocol.md` и гайдах core / semantic цвета.
 - **1.6.0** — 2026-09-21. Стоп-правила переведены на уровни соответствия
   (`conformance-levels.md`). К `must` отнесены два: цвет задаётся токеном и
   semantic-токен назван по назначению, а не по значению — оба ломают
