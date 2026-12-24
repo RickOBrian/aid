@@ -2,7 +2,7 @@
 destination: skills/_shared/standards/
 name: token-rules
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   kind: standard
   platforms: [web, ios, android]
   owner: design-system-team
@@ -15,7 +15,7 @@ description: >
 
 # Правила токенов дизайн-системы
 
-> Статус: Draft · v1.6.0 · обновлено 2026-09-21
+> Статус: Draft · v1.7.0 · обновлено 2026-12-24
 
 ---
 
@@ -62,6 +62,7 @@ Core → Semantic
 - Описывает **назначение**, не цвет: `color-surface-default`, не `color-white`
 - Не привязан к конкретному компоненту
 - Ссылается на Core: `color-surface-default → color-neutral-0`
+  (временное исключение — цвета Driver, ниже в этом разделе)
 - Должен работать в light и dark mode — значение меняется, имя остаётся
 - Именование: `<тип>-<роль>-<вариант>` → `color-text-primary`, `color-surface-hover`
 - Числа в именах Semantic-токенов запрещены: `inset-control-h-m`, не `inset-control-h-16`
@@ -86,6 +87,23 @@ Core → Semantic
 - `-staticwm` — зафиксировано для White Label / Wealth Management
 - `-ios` — только для iOS (например, `bg-accent-states-focused-ios`)
 - `-android` — только для Android (например, `bg-accent-states-ripple-android`)
+
+### Временное исключение: цвета Driver
+
+Коллекции `Colors/Core` у Driver пока нет. До её появления переменные
+`Colors/Semantic` в файле токенов Driver хранят HEX напрямую, а не ссылку
+на Core; это не нарушение и отдельной записи об отклонении не требует.
+
+- Исключение — только про значения внутри `Colors/Semantic` Driver. На
+  другие коллекции и продукты оно не распространяется.
+- Цвет вне токенов по-прежнему запрещён (раздел 6): компонент и макет
+  берут semantic-токен, а не его HEX.
+- Действует, пока не заведена `Colors/Core`; даты нет. После этого
+  Semantic переводится на ссылки, а исключение удаляется.
+
+Решение arturuxui, 2026-12-24: «Давай это будет у нас временным
+исключением, но когда-нибудь мы заведем коллекцию Color core. До той поры
+будем жить на хексах в семантик.»
 
 ---
 
@@ -257,6 +275,8 @@ Source fields in `pages/aid-portal/data.ts`: `day` (light), `night`
 
 ## 11. Changelog
 
+- **1.7.0** — 2026-12-24. Раздел 3: временное исключение для цветов Driver —
+  `Colors/Semantic` хранит HEX напрямую, пока нет `Colors/Core`.
 - **1.6.0** — 2026-09-21. Стоп-правила переведены на уровни соответствия
   (`conformance-levels.md`). К `must` отнесены два: цвет задаётся токеном и
   semantic-токен назван по назначению, а не по значению — оба ломают

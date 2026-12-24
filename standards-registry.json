@@ -362,7 +362,7 @@
       "kind": "standard",
       "humanFile": "skills/_shared/standards/token-rules.md",
       "machineFile": null,
-      "version": "1.6.0",
+      "version": "1.7.0",
       "status": "draft",
       "wave": 3,
       "core": false,
