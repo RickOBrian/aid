@@ -1,6 +1,6 @@
 {
   "id": "naming-conventions",
-  "version": "1.3.4",
+  "version": "1.4.0",
   "status": "alpha",
   "humanFile": "naming-conventions.md",
   "note": "Машинный слой правил именования. Паттерны даны как регулярные выражения для аудита чужих библиотек и распознавания компонентов.",
@@ -61,6 +61,7 @@
       ]
     },
     "standaloneNames": [
+      "Alert",
       "Avatar",
       "Badge",
       "Tag",
