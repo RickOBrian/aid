@@ -5,7 +5,7 @@
   "artifact": "ArrowLane, IconManeuver",
   "product": "driver",
   "standard": "skills/_shared/standards/accessibility.md §3 — контраст графики не ниже 3:1",
-  "actual": "Приглушённые слои иконок на плашке Buttons/Primary, цвет Icons/Primary Inverted через альфа-маску. Слой «🎨 Color 2» с прозрачностью 50 % (lane_*_0, приглушённые направления lane_*, Color 2 в IconManeuver): день 4,68:1, ночь 2,85:1 — ночью не проходит. Точки lane_dots_*, слой «🎨 Color 3» 30 %: день 2,63:1, ночь 1,79:1 — не проходят оба режима. Прозрачность задана в библиотеке Driver Icons (AwRpEGfyeNjRbZP8KGG1wy), компонент её не меняет. Наборы ArrowLane 1005:1498 и IconManeuver 1037:2600.",
+  "actual": "Приглушённые слои иконок на плашке Buttons/Primary, цвет Icons/Primary Inverted через альфа-маску. Слой «🎨 Color 2» с прозрачностью 50 % (lane_*_0, приглушённые направления lane_*, Color 2 в IconManeuver): день 4,68:1, ночь 2,85:1 — ночью не проходит. Точки lane_dots_*, слой «🎨 Color 3» 30 %: день 2,63:1, ночь 1,79:1 — не проходят оба режима. Прозрачность задана в библиотеке Driver Icons (AwRpEGfyeNjRbZP8KGG1wy), компонент её не меняет. Наборы ArrowLane 89:5487 и IconManeuver 1037:2600.",
   "reason": "Прозрачность слоёв внутри иконок — решение библиотеки Driver Icons; arturuxui 2026-12-21 отложил этот вопрос. Токен не меняется: компонент наследует прозрачность иконки, своей не добавляет (ось Recommended снята 2026-12-21).",
   "recommendation": "Прозрачность приглушённых слоёв — в библиотеке Driver Icons: Color 2 54 % у стрелок даёт 5,19:1 днём и 3,15:1 ночью; для точек lane_dots_* (слой 30 %: 2,63:1 и 1,79:1) нужно своё значение не ниже 3:1 ночью. Отдельная задача библиотеки иконок.",
   "status": "accepted",
