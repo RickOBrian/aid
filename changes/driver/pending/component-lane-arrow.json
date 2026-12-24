@@ -10,7 +10,7 @@
   "artifact": "ArrowLane",
   "componentId": "lane-arrow",
   "product": "driver",
-  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, AID-LU-30). Прежний набор Lane_arrow 89:5487: 7 вариантов с осью Size, значения которой задавали направление, а не размер; стрелки полос и иконки манёвров — в одном наборе. Сборка: набор разделён на ArrowLane (стрелка полосы, lane_*, высота 32) и IconManeuver (следующий манёвр, ic_maneuver_*, высота 36). У обоих одна ось Width — по ширине иконки (18/22/28/30 и 18/22/36): замена Icon в Figma не меняет размер экземпляра. У каждой ширины своё свойство Icon N с предпочтительными иконками только этой ширины. Активность полосы — выбором иконки (…_1 активна, …_0 приглушена): в Driver Icons приглушённая пара есть у всех 31 направления, кроме lane_dots_left, lane_dots_right и lane_non_information. Цвет — Icons/Primary Inverted на слое color, иконка служит альфа-маской без оверрайдов; прозрачность слоёв внутри иконки — из Driver Icons. Маска — приём Figma, в код не переносится. Проверено скриптом: 275 замен подряд по всем 136 иконкам. Замена в пинах (2026-12-21, arturuxui: «заменяй иконки (библиотеку иконок опубликовал)»): в pin_lane_directions 89:5502 — 14 экземпляров ArrowLane Width=18, в Next maneuver 89:5958 — 2 экземпляра IconManeuver Width=18; id экземпляров, размеры пинов и иконки прежние. Миграция: старые свойства не переносятся (таблица — блок 11). Lane_arrow в файле компонентов больше не используется и остаётся до задачи замены в макетах продукта, затем Archive. Выпущенной версии нет, поэтому импакт initial. История решений — в decisions.",
+  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, AID-LU-30). Прежний набор Lane_arrow 89:5487: 7 вариантов с осью Size, значения которой задавали направление, а не размер; стрелки полос и иконки манёвров — в одном наборе. Сборка: набор разделён на ArrowLane (стрелка полосы, lane_*, высота 32) и IconManeuver (следующий манёвр, ic_maneuver_*, высота 36). У обоих одна ось Width — по ширине иконки (18/22/28/30 и 18/22/36): замена Icon в Figma не меняет размер экземпляра. У каждой ширины своё свойство Icon N с предпочтительными иконками только этой ширины. Активность полосы — выбором иконки (…_1 активна, …_0 приглушена): в Driver Icons приглушённая пара есть у всех 31 направления, кроме lane_dots_left, lane_dots_right и lane_non_information. Цвет — Icons/Primary Inverted на слое color, иконка служит альфа-маской без оверрайдов; прозрачность слоёв внутри иконки — из Driver Icons. Маска — приём Figma, в код не переносится. Проверено скриптом: 275 замен подряд по всем 136 иконкам. Замена в пинах (2026-12-21, arturuxui: «заменяй иконки (библиотеку иконок опубликовал)»): в pin_lane_directions 89:5502 — 14 экземпляров ArrowLane Width=18, в Next maneuver 89:5958 — 2 экземпляра IconManeuver Width=18; id экземпляров, размеры пинов и иконки прежние. Миграция: старые свойства не переносятся (таблица — блок 11). Перенос (2026-12-23, arturuxui: ««б»: в Lane_arrow»): ArrowLane собран в прежнем наборе Lane_arrow 89:5487 с сохранением ключа — Size=Lane 18/22/28/30 стали Width=18/22/28/30 (89:5488/5490/5492/5494), варианты Maneuver удалены (их место — IconManeuver), временный набор 1005:1498 удалён; набор стоит в блоке 1 пейджа сборки. В макетах продукта стрелки Lane обновятся при публикации, направление сбросится на иконку по умолчанию своей ширины; экземпляры Maneuver сломаются. Прежний вид — отвязанные копии в аудите Archive 1010:15234. Выпущенной версии нет, поэтому импакт initial. История решений — в decisions.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -21,7 +21,7 @@
   },
   "proposal": {
     "componentName": "ArrowLane, IconManeuver",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Lane_arrow 89:5487; аудит — Archive, секция 1010:15234",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер ArrowLane 89:5487 (прежний Lane_arrow, ключ сохранён); аудит — Archive, секция 1010:15234",
     "components": {
       "ArrowLane": {
         "anatomy": "mask — фрейм-маска Alpha с экземпляром icon (lane_*, высота 32, ширина = Width, без оверрайдов); color — прямоугольник поверх, Icons/Primary Inverted; прозрачность слоёв иконки — из библиотеки Driver Icons; активность полосы — выбор иконки (…_1 / …_0)",
@@ -104,10 +104,9 @@
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "componentPage": "194:3106",
+    "componentPage": "1004:2607",
     "components": {
-      "Lane_arrow": "89:5487",
-      "ArrowLane": "1005:1498",
+      "ArrowLane": "89:5487",
       "IconManeuver": "1037:2600"
     },
     "input": {
@@ -135,16 +134,16 @@
       "header": "1004:2609"
     },
     "variants": {
-      "ArrowLane/Width=28": "1037:2299",
-      "ArrowLane/Width=18": "1005:1492",
-      "ArrowLane/Width=22": "1037:2315",
-      "ArrowLane/Width=30": "1037:2327",
+      "ArrowLane/Width=28": "89:5492",
+      "ArrowLane/Width=18": "89:5488",
+      "ArrowLane/Width=22": "89:5490",
+      "ArrowLane/Width=30": "89:5494",
       "IconManeuver/Width=36": "1005:1499",
       "IconManeuver/Width=18": "1037:2596",
       "IconManeuver/Width=22": "1037:2598"
     },
     "masterKeys": {
-      "ArrowLane": "171c70e44d0ba678fa6888ceafc23f3b6a895a5f",
+      "ArrowLane": "2b23bd8299c73a14714e190eb2c6cd37e38699ea",
       "IconManeuver": "d4034b9e98dd5cbf3e451a9d1e233042eb7e314e"
     }
   },
@@ -197,6 +196,18 @@
       "by": "arturuxui, в чате задачи",
       "quote": "Да, завести",
       "about": "Вопросы о логике полос — issue PD #814"
+    },
+    {
+      "date": "2026-12-23",
+      "by": "arturuxui, в чате задачи",
+      "quote": "«б»: в Lane_arrow",
+      "about": "ArrowLane собран в прежнем наборе Lane_arrow 89:5487 с сохранением ключа; поломка экземпляров Maneuver в макетах принята этим выбором"
+    },
+    {
+      "date": "2026-12-23",
+      "by": "arturuxui, в чате задачи",
+      "quote": "где-то нужно сохранить, старый вариант отображения",
+      "about": "Старые стрелки в аудите Archive 1010:15234 отвязаны — прежний вид сохранён"
     }
   ],
   "openQuestions": [
