@@ -1,6 +1,6 @@
 # Шрифты вне стилей — New Rider Drafts, 2026-11-17
 
-Просьба Валентины 17.11 (тред 2005899708): «шрифты заводим отдельно. собери список таких мест (вкл вб санс)».
+Просьба дизайнера Б 17.11 (тред 2005899708): «шрифты заводим отдельно. собери список таких мест (вкл вб санс)».
 WB Sans (тред 2005862465): «будем заводить отдельно в рамках задачи по изменению шрифта». arturuxui 17.11:
 шрифтовую часть анкеты PD отозвать (п.1–3 `pd-questionnaire-typography-2026-11-16.md`), собрать список на Switch Audit.
 
@@ -29,7 +29,7 @@ WB Sans (тред 2005862465): «будем заводить отдельно в
 
 Начало раздела 1: SF Pro Text Regular 226.74 (Navigation, масштабированная доска); ALS Hauss VF Book 90 ×14
 (Order Flow, Where, Show my location — цифра подъезда); WB Sans Medium 90 (Profile); SF Pro Display Light 68 ×4
-(Order Flow, Show my location — это «90 Thin» из комментария Валентины); ALS Hauss VF Regular Italic 66; Inter Bold 50;
+(Order Flow, Show my location — это «90 Thin» из комментария дизайнера Б); ALS Hauss VF Regular Italic 66; Inter Bold 50;
 ALS Hauss VF Regular 48/44; WB Sans Bold 44; Mabry Pro Black 40; WB Sans Medium 40 ×13 (Errors, Illustrations).
 
 ## Оговорки

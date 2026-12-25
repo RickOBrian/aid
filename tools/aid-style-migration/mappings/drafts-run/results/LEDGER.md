@@ -2,7 +2,7 @@
 
 ## Решения дизайнера
 
-Источник — `mappings/drafts-run/designer-decisions.json`. Комментарии Валентины на Switch Audit 6058:94733, 12.11.2026; разбор — designer-review-2026-11-12.md. arturuxui 13.11: делаем всё как сказала дизайнер.
+Источник — `mappings/drafts-run/designer-decisions.json`. Комментарии дизайнера Б на Switch Audit 6058:94733, 12.11.2026; разбор — designer-review-2026-11-12.md. arturuxui 13.11: делаем всё как сказала дизайнер.
 Пропущенные и решённые по строкам страницы в «Незаменённое» и итог «в работе» не входят; сделанные на них замены остаются.
 
 | страница | статус | кто | решение |
@@ -14,7 +14,7 @@
 | ✅ Navigation 🧭 — Switched Styles | пропущена | дизайнер | Стили уже переменены в файле dev. Что поменялось, хорошо, что нет — скипаем |
 | ✅ No car — Switched Styles | пропущена | arturuxui | arturuxui 13.11: «Profile, not work, No car, Errors — тоже пропускаем» (комментариев дизайнера не было) |
 | ✅ not work — Switched Styles | пропущена | arturuxui | arturuxui 13.11: «Profile, not work, No car, Errors — тоже пропускаем» (комментариев дизайнера не было) |
-| Order Flow — Switched Styles | по строкам (дизайнер) | дизайнер | по строкам: всё «не трогать», кроме Text/Primary и Body 2 (сделано 13.11); SF Pro Display 90 Thin и WB Sans — шрифты заводятся отдельной задачей (Валентина 17.11) |
+| Order Flow — Switched Styles | по строкам (дизайнер) | дизайнер | по строкам: всё «не трогать», кроме Text/Primary и Body 2 (сделано 13.11); SF Pro Display 90 Thin и WB Sans — шрифты заводятся отдельной задачей (дизайнер Б 17.11) |
 | ✅ Permissions — Switched Styles | пропущена | дизайнер | Стили уже переменены в файле dev. Что поменялось, хорошо, что нет — скипаем |
 | ⌛️ Profile — Switched Styles | пропущена | arturuxui | arturuxui 13.11: «Profile, not work, No car, Errors — тоже пропускаем» (комментариев дизайнера не было) |
 | ✅ Service coverage — Switched Styles | пропущена | дизайнер | Стили уже переменены в файле dev. Что поменялось, хорошо, что нет — скипаем |
@@ -28,7 +28,7 @@
 Не из 17 копий Drafts (в итог «17 копий» не входят):
 
 - ✅ Permissions — Switched Styles — Файл New Rider DEV: копия «✅ Permissions — Switched Styles» 5167:7511 (задача arturuxui 20.11, правила Drafts HASH 1785929411)
-- Pre-final for Style Switch — Секция «Pre-final for Style Switch» 6991:303670 на стр. «Order Flow » — правка на месте (Валентина 17.11)
+- Pre-final for Style Switch — Секция «Pre-final for Style Switch» 6991:303670 на стр. «Order Flow » — правка на месте (дизайнер Б 17.11)
 - Макеты для примерки цветов и шрифтов — Switched Styles — Копия «Макеты для примерки цветов и шрифтов» 7151:54574 (задача arturuxui 18.11)
 
 ## Покрытие: состояние копий

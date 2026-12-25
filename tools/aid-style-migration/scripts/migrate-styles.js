@@ -7,10 +7,10 @@
 //   const ROOTS = ['<id>', ...]; // экраны на странице-копии; [] — все дети страницы
 //   const MAXIDS = 200;          // сколько ID узлов отдавать на каждую причину пропуска
 //   const SHALLOW = true;        // необязательно: только сами корни, без детей (добивка контейнеров, разбитых на детей)
-//   const NODISPUTE = true;      // необязательно: спорные п.1–3 ответа Валентине 18.11 не применять (arturuxui 18.11, Pre-final)
+//   const NODISPUTE = true;      // необязательно: спорные п.1–3 ответа дизайнеру Б 18.11 не применять (arturuxui 18.11, Pre-final)
 //   const SKIP = ['<id>', ...]; // необязательно: узлы с поддеревом не трогать (исключения дизайнера)
 // Прогон Taxi for friends в DEV: PAGE_ID = '4770:4437'.
-const page = await figma.getNodeByIdAsync(PAGE_ID); // страница или секция (оригинал правится на месте, Валентина 17.11)
+const page = await figma.getNodeByIdAsync(PAGE_ID); // страница или секция (оригинал правится на месте, дизайнер Б 17.11)
 let pageNode = page; while (pageNode.type !== 'PAGE') pageNode = pageNode.parent;
 await figma.setCurrentPageAsync(pageNode);
 const RIDER = 'Rider';
