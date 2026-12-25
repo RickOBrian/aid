@@ -12,7 +12,10 @@
 //   отступ 46 (Safari View Controller) и отступ 1 — не привязывать; секции WB на Theme:* — исключить;
 //   🟡 — по проверке ночи (бейдж tx-accent/purple/alt и маски-затухания не трогаем).
 // где: own — свой слой; il — внутри экземпляра локального компонента; ir — внутри экземпляра из библиотеки.
-// Категории правил: ✅ — по маппингу и решениям §7; 🟡 — в маппинге 🟡, ждёт подтверждения.
+// Категории правил: ✅ — по маппингу и решениям §7; 🟡 — в маппинге 🟡, ждёт подтверждения;
+//   🟣 — ответы дизайнера Driver 23.12 на странице «— Daniil-to-check» 11370:31860 (карточки 1, 2, 7, 12–15).
+//   Карточка 7: фон бейджа #e1d5f0/50 → Bg/Accent Secondary; текст и иконка бейджа tx-accent/purple/alt →
+//   Texts/Accent, Icons/Accent — только внутри такой подложки (ctx.badge). Карточка 15 — только стиль, отступ макета — отдельно.
 const T0 = Date.now();
 const page = await figma.getNodeByIdAsync(PAGE_ID);
 await figma.setCurrentPageAsync(page);
@@ -56,13 +59,19 @@ put('S:d1573c04', { frame: '[Gradients/Motivation]', shape: '[Gradients/Motivati
 put('Color:Buttons/secondary', { frame: 'Buttons/Secondary', shape: 'Buttons/Secondary', stroke: 'Buttons/Secondary' });
 put('Color:Buttons/disabled', FS('Buttons/Disabled')); put('Color:Bg/primary', FS('Bg/Primary')); put('Color:Bg/secondary', FS('Bg/Secondary'));
 put('Color:Texts/secondary', { text: 'Texts/Secondary' }); put('Color:Icons/warning', { shape: 'Icons/Warning' }); put('Color:Strokes/secondary', { stroke: 'Strokes/Secondary' });
-// Color:tx-accent/purple/alt — бейдж на сырой подложке без токена: не трогать (проверка ночи 23.12)
+// Color:tx-accent/purple/alt — бейдж: только на подложке #e1d5f0/50 (карточка 7, ctx.badge); на #8526ff/10 — не трогать
+const BADGE = { 'Color:tx-accent/purple/alt': { text: 'Texts/Accent', shape: 'Icons/Accent' } };
 const NUMV = { 'Spacing:SPx0': 'space-0', 'Spacing:SPx1': 'space-4', 'Spacing:SPx1,5': 'space-6', 'Spacing:SPx2': 'space-8', 'Spacing:SPx3': 'space-12', 'Spacing:SPx4': 'space-16', 'Отступы:SPx2': 'space-8', 'Отступы:SPx4': 'space-16', 'Corner Radius:CRx3': 'radius-12', 'Corner Radius:CRx4': 'radius-16', 'Corner Radius:CRx5': 'radius-20', 'Скругления:BRx5': 'radius-20' };
 // сырые цвета §3: «слот|hex/непрозрачность»
-const RAW = { 'frame|ffffff/100': ['Bg/Primary', 0], 'shape|8526ff/100': ['Icons/Accent', 0], 'frame|f2e9ff/100': ['Bg/Accent Secondary', 1], 'text|000000/100': ['Texts/Primary', 1] };
+const RAW = { 'frame|ffffff/100': ['Bg/Primary', 0], 'shape|8526ff/100': ['Icons/Accent', 0], 'frame|f2e9ff/100': ['Bg/Accent Secondary', 1], 'text|000000/100': ['Texts/Primary', 1],
+  'frame|e1d5f0/50': ['Bg/Accent Secondary', 'D'], 'shape|e1d5f0/50': ['Bg/Accent Secondary', 'D'] }; // 'D' — карточка 7
+const isBadge = n => Array.isArray(n.fills) && n.fills.some(p => p.type === 'SOLID' && p.visible !== false && !(p.boundVariables && p.boundVariables.color) && hex(p.color) === 'e1d5f0' && Math.round((p.opacity ?? 1) * 100) === 50);
 const LINE = /^(line|cursor|курсор)/i;
 // ---- шрифты
 const TS = { 'Bodies / Body 1': 'Bodies/Body 1', 'Subtitles / Subtitle 1': 'Subtitles/Subtitle 1', 'Headlines / Headline 1': 'Headlines/Headline 1', 'Headlines / Headline 4': 'Headlines/Headline 4', 'Headlines / Headline 6': 'Headlines/Headline 6' };
+// карточки дизайнера 23.12 (🟣): 1, 2, 12, 13, 14, 15
+const RAWTS_D = { 'SemiBold 22/28': 'Headlines/Headline 6', 'Semi Bold 22/28': 'Headlines/Headline 6', 'Bold 26/30': 'Headlines/Headline 3', 'Bold 16/20': 'Bodies/Body 2 Medium',
+  'ExtraBold 18/24': 'Subtitles/Subtitle 1 Bold', 'Extra Bold 18/24': 'Subtitles/Subtitle 1 Bold', 'Medium 45/60': 'Headlines/Headline 1', 'Medium 44/48': 'Headlines/Headline 1' };
 const RAWTS = { 'Medium 18/24': 'Subtitles/Subtitle 1', 'Regular 14/16': 'Bodies/Body 3', 'Regular 18/24': 'Bodies/Body 1', 'Medium 16/20': 'Bodies/Body 2 Medium', 'Medium 22/28': 'Headlines/Headline 6', 'Medium 16/24': 'Bodies/Body 2 Tall', 'Medium 14/16': 'Subtitles/Subtitle 2', 'Bold 18/24': 'Subtitles/Subtitle 1 Bold' };
 // ---- тени
 const FX = { 'Shadow 1': 'Shadows/Shadow 1', 'Shadow 2': 'Shadows/Shadow 2', 'Shadow 3': 'Shadows/Shadow 3', 'Shadow 4': 'Shadows/Shadow 4', 'Shadow 6': 'Shadows/Shadow 6', 'S:b22ee8c5': 'Shadows/Shadow 7', 'Up / 1': 'Shadows/Shadow 2', 'Elevation 12': 'Shadows/Shadow 7' };
@@ -87,7 +96,7 @@ const vc = {}, vLabel = async id => { if (id in vc) return vc[id]; const v = awa
 const hex = c => [c.r, c.g, c.b].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
 const kindOf = n => n.type === 'TEXT' ? 'text' : ['FRAME', 'COMPONENT', 'INSTANCE', 'COMPONENT_SET'].includes(n.type) ? 'frame' : 'shape';
 const ok = t => t.startsWith('[') || DVN[t] ? true : false;
-const hit = (type, from, to, y, w) => inc(`${type}|${y ? '🟡' : '✅'} ${from} → ${to}|${w}`);
+const hit = (type, from, to, y, w) => inc(`${type}|${y === 'D' ? '🟣' : y ? '🟡' : '✅'} ${from} → ${to}|${w}`);
 // ---- цели Driver: переменные и стили по ключу (боевой режим)
 const VI = {}, getVar = async name => VI[name] || (VI[name] = await figma.variables.importVariableByKeyAsync(DVN[name]));
 let DS = null; // имя → стиль Driver
@@ -122,9 +131,9 @@ async function paints(n, prop, w, ctx) {
     hit('цвет', `[${l}] ${slot}`, t, y, w); return act(() => setPaint(n, prop, t, null), n.id, `${prop} → ${t}`); }
   for (let i = 0; i < ps.length; i++) { const p = ps[i]; if (p.visible === false) continue;
     const bv = p.boundVariables && p.boundVariables.color;
-    if (bv) { const l = await vLabel(bv.id); if (l === '@D') { inc(`цвет|уже Driver|${w}`); continue; } const rule = C[l]; const t = rule && rule[slot];
+    if (bv) { const l = await vLabel(bv.id); if (l === '@D') { inc(`цвет|уже Driver|${w}`); continue; } let rule = C[l], y0 = rule && rule['Y' + slot]; if (!rule && ctx.badge && BADGE[l]) { rule = BADGE[l]; y0 = 'D'; } const t = rule && rule[slot];
       if (!t) { skip(`цвет: переменная без правила|${l}|${slot}`, n.id); continue; }
-      hit('цвет', `{${l}} ${slot}`, t, rule['Y' + slot], w); await act(() => setPaint(n, prop, t, i, true), n.id, `${prop}[${i}] → ${t}`); continue; }
+      hit('цвет', `{${l}} ${slot}`, t, y0, w); await act(() => setPaint(n, prop, t, i, true), n.id, `${prop}[${i}] → ${t}`); continue; }
     if (p.type === 'SOLID') { const k = `${slot}|${hex(p.color)}/${Math.round((p.opacity ?? 1) * 100)}`;
       let m = RAW[k]; if (!m && slot === 'shape' && k.endsWith('|000000/100') && LINE.test(n.name)) m = ['Strokes/Primary', 1];
       if (!m && prop === 'strokes' && k === 'stroke|000000/100' && LINE.test(n.name)) m = ['Strokes/Primary', 1];
@@ -147,6 +156,7 @@ async function fontRule(sid, fn, fz, lh) {
   const k = `${fn.style} ${fz}/${lhv}`;
   if (fn.family !== 'Roboto') return `шрифт: без стиля|${fn.family} ${k}`;
   if (RAWTS[k]) return [RAWTS[k], 0, `Roboto ${k}`];
+  if (RAWTS_D[k]) return [RAWTS_D[k], 'D', `Roboto ${k}`];
   if (k === 'Regular 16/20') return ['Bodies/Body 2', 1, 'Roboto Regular 16/20'];
   return `шрифт: без стиля|Roboto ${k}`;
 }
@@ -165,7 +175,7 @@ async function text(n, w) {
     if (f === '@D') { drv++; continue; } if (typeof f === 'string') { bad = f; break; } plan.push([g.start, g.end, f]); }
   if (bad) return skip('шрифт: смешанный, отрезок без правила|' + bad.replace(/^шрифт: /, ''), n.id);
   if (!plan.length) return inc(`шрифт|уже Driver|${w}`);
-  hit('шрифт', 'по отрезкам: ' + [...new Set(plan.map(x => x[2][2]))].join(' + '), [...new Set(plan.map(x => x[2][0]))].join(' + '), plan.some(x => x[2][1]), w);
+  hit('шрифт', 'по отрезкам: ' + [...new Set(plan.map(x => x[2][2]))].join(' + '), [...new Set(plan.map(x => x[2][0]))].join(' + '), plan.some(x => x[2][1] === 'D') ? 'D' : plan.some(x => x[2][1]), w);
   return act(async () => { await loadNodeFonts(n); for (const [a, b, f] of plan) { const st = await getDS(f[0]); if (!st) throw new Error('нет стиля ' + f[0]); await loadStyleFont(st); await n.setRangeTextStyleIdAsync(a, b, st.id); } }, n.id, 'шрифт по отрезкам');
 }
 async function fx(n, w) {
@@ -230,6 +240,7 @@ async function walk(n, w, ctx) {
   if (n.name === 'Arrow' && n.parent && n.parent.name === 'Driver') return skip('§6: стрелка водителя (Arrow < Driver)', n.id);
   if (/;10285:2[12]$/.test(n.id)) return skip('§6: стрелка водителя (слой мастера Driver 10285:21/22, переименован)', n.id);
   if (n.name === 'pin_order') ctx = { ...ctx, pin: 1 };
+  if (!ctx.badge && isBadge(n)) ctx = { ...ctx, badge: 1 };
   if (n.type === 'INSTANCE' && w === 'own') { const mc = await n.getMainComponentAsync(); w = mc && mc.remote ? 'ir' : 'il'; await paints(n, 'fills', 'own', ctx); await paints(n, 'strokes', 'own', ctx); await fx(n, 'own'); await nums(n, 'own'); }
   else if (n.type !== 'SECTION') { await paints(n, 'fills', w, ctx); if ('strokes' in n) await paints(n, 'strokes', w, ctx); if (n.type === 'TEXT') await text(n, w); if ('effects' in n) await fx(n, w); await nums(n, w); }
   if ('children' in n) for (const c of n.children) await walk(c, w, ctx);
