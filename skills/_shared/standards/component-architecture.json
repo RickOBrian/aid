@@ -1,6 +1,6 @@
 {
   "id": "ds-component-architecture-guide",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "status": "alpha",
   "humanFile": "ds-component-architecture-guide.md",
   "note": "Машинный слой архитектуры компонентов. Используется при определении уровня чужого компонента, разборе библиотек и распознавании по коду или макету.",
@@ -28,7 +28,7 @@
       "id": "structural-view", "order": 3, "label": "Structural View",
       "definition": "два и более именованных слота, составной макет",
       "test": "есть несколько именованных зон",
-      "examples": ["ListRow", "MenuRow", "IslandRow", "TableRow", "StatTile", "FieldCheckbox", "FieldRadio", "IslandProduct", "WidgetBalance", "Banner", "Toast", "EmptyState", "NavBar", "TabBar", "DockTabBar", "Menu", "BottomSheet", "Dialog", "SidePanel"],
+      "examples": ["ListRow", "MenuRow", "IslandRow", "TableRow", "StatTile", "FieldCheckbox", "FieldRadio", "IslandProduct", "WidgetBalance", "Banner", "Toast", "Alert", "EmptyState", "NavBar", "TabBar", "DockTabBar", "Menu", "BottomSheet", "Dialog", "SidePanel"],
       "ownStates": true,
       "allowedTokens": "all"
     },
@@ -67,7 +67,10 @@
     "discriminators": [
       { "pair": ["Tag", "Chip"], "byWhat": "интерактивность: Tag статичен, Chip интерактивен" },
       { "pair": ["Island", "Widget"], "byWhat": "повторяемость: Island повторяем и может содержать Grid или List, Widget штучен и не может" },
-      { "pair": ["Dock", "TabBar"], "byWhat": "край экрана: отступы безопасной зоны, Home Indicator и закрепление — у Dock, содержимое — у вложенного компонента" }
+      { "pair": ["Dock", "TabBar"], "byWhat": "край экрана: отступы безопасной зоны, Home Indicator и закрепление — у Dock, содержимое — у вложенного компонента" },
+      { "pair": ["Alert", "Toast"], "byWhat": "исчезновение: Toast уходит сам через несколько секунд, Alert — нет" },
+      { "pair": ["Alert", "Dialog"], "byWhat": "кнопки действия: есть у Dialog, у Alert — только крестик по желанию" },
+      { "pair": ["Alert", "Banner"], "byWhat": "слой: Alert поверх экрана, Banner в потоке контента" }
     ],
     "legacyRowPattern": {
       "form": "Entity + Row",
@@ -75,7 +78,7 @@
       "notCreated": { "BottomSheetRow": "строка в шторке — ListRow (AID-79, вопрос 4)" },
       "newComponentsFollowIt": true
     },
-    "standaloneNames": ["Avatar", "Badge", "Tag", "Chip", "Dialog"],
+    "standaloneNames": ["Alert", "Avatar", "Badge", "Chip", "Dialog", "Switch", "Tag", "Toast", "Tooltip"],
     "antipatterns": [
       { "pattern": "IconItem", "correct": "Icon", "reason": "суффикс Item в самостоятельном компоненте" },
       { "pattern": "TextSurface", "reason": "Surface как постфикс без смысла" },
@@ -116,7 +119,7 @@
   },
 
   "lifecycle": {
-    "appliesTo": ["BottomSheet", "Dialog", "Menu", "Toast"],
+    "appliesTo": ["Alert", "BottomSheet", "Dialog", "Menu", "Toast"],
     "componentOwns": ["анимация появления и исчезновения"],
     "callerOwns": ["решение показать", "решение скрыть", "передача данных"],
     "visibilityProp": ["isVisible", "isPresented"],

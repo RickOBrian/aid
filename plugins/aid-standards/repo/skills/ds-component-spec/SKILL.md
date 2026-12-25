@@ -1,7 +1,7 @@
 ---
 name: ds-component-spec
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   platforms: [web, ios, android]
   owner: design-system-team
 description: >
@@ -17,7 +17,7 @@ description: >
   компонента», передан Figma-фрейм или скриншот компонента.
 ---
 
-# DS Component Spec — v1.3.0
+# DS Component Spec — v1.3.1
 
 Принимает компонент в любом виде (Figma-фрейм, скриншот, текст, код)
 и выдаёт готовую спецификацию: уровень архитектуры, нейминг, токены,
@@ -129,7 +129,7 @@ description: >
 IslandProduct, WidgetBalance, FieldCheckbox, FieldRadio, StatTile, ListRow.
 
 **Исключения** — устоявшиеся имена без формулы:
-Avatar, Badge, Dialog, Toast, Tooltip, Switch.
+Alert, Avatar, Badge, Chip, Dialog, Switch, Tag, Toast, Tooltip.
 
 **Нельзя:**
 - Суффикс Item в самостоятельном компоненте (IconItem → нет).
@@ -407,6 +407,8 @@ iOS-разработчик не обязан читать Web-секцию, чт
 
 ### Changelog
 
+- **1.3.1** — `Alert`, `Chip` и `Tag` в устоявшихся именах, вслед за
+  `naming-conventions` 1.4.0.
 - **1.3.0** — Шаг 2 (Structural View) уточнён: критерий «≥2 именованных
   элемента» заменён на «≥2 самостоятельных Role/Entity-компонента (не
   Item-примитивов)». Снимает ложную классификацию компонентов вида

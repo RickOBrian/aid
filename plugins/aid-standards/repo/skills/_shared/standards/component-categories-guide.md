@@ -2,7 +2,7 @@
 destination: skills/_shared/standards/
 name: component-categories-guide
 metadata:
-  version: "1.1.3"
+  version: "1.2.0"
   kind: standard
   owner: design-system-team
   platforms: [web, ios, android]
@@ -13,9 +13,9 @@ description: >
   используется только для группировки в навигации.
 ---
 
-# Категории компонентов дизайн-системы — v1.1.1
+# Категории компонентов дизайн-системы — v1.2.0
 
-> Статус: Draft · v1.1.3 · обновлено 2026-10-09
+> Статус: Draft · v1.2.0 · обновлено 2026-12-24
 
 ---
 
@@ -46,7 +46,7 @@ description: >
 | **Data display: metrics** | Метрики и аналитика | StatTile, WidgetBalance |
 | **Data display: tabular** | Построчные табличные данные с заголовком и повторяющимися строками (Table, TableRow). Отличается от Surfaces (единичный контент) и Data display: metrics (StatTile, WidgetBalance) наличием построчной структуры с переиспользуемым Row-паттерном. | Table |
 | **Navigation** | Навигация по продукту | NavBar, TabBar, Menu |
-| **Overlays** | Временно перекрывают контент | BottomSheet, Dialog, Toast, SidePanel |
+| **Overlays** | Временно перекрывают контент | Alert, BottomSheet, Dialog, Toast, SidePanel |
 | **Layout** | Только расстановка группы компонентов | VStack, HStack, Grid |
 | **Feedback** | Обратная связь пользователю о состоянии/результате | EmptyState, Banner |
 | **Documentation utilities** | Не UI-компоненты продукта, инструменты документации ДС | ColorSwatch |
@@ -60,6 +60,8 @@ description: >
 - **Toast** — Overlays, не Feedback. Toast технически перекрывает контент
   временным слоем, даже если по смыслу это обратная связь. Feedback
   зарезервирован для компонентов без overlay-поведения (EmptyState, Banner).
+- **Alert** — Overlays, не Feedback, по той же причине, что Toast:
+  показывается поверх экрана.
 - **Avatar** — Media, не Surfaces. Avatar не generic-контейнер, а
   представление конкретной сущности с фиксированным смыслом.
 
@@ -118,6 +120,8 @@ description: >
 
 ## 6. Changelog
 
+- **1.2.0** — 2026-12-24. `Alert` добавлен в Overlays; §3 — почему не
+  Feedback. Номер версии в заголовке приведён к метаданным.
 - **1.1.3** — 2026-10-09. Навигация по категориям — в Presentbook: Storybook — легаси (ADR-044).
 - **1.1.2** — 2026-09-20. guide-lint: нормализация формы.
 - **1.1.1** — 2026-07-16. Добавлен ChipSelect в категорию Controls (filter/selection
