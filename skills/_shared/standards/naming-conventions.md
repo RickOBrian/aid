@@ -5,9 +5,9 @@ description: >
 destination: skills/_shared/standards/
 name: naming-conventions
 metadata:
-  version: "1.3.4"
+  version: "1.4.0"
   status: alpha
-  lastReviewed: "2026-12-10"
+  lastReviewed: "2026-12-25"
   machineFile: naming-conventions.json
   kind: standard
   platforms: [web, ios, android]
@@ -16,7 +16,7 @@ metadata:
 
 # Правила именования
 
-> Статус: Alpha · v1.3.4 · обновлено 2026-12-10
+> Статус: Alpha · v1.4.0 · обновлено 2026-12-25
 
 ---
 
@@ -184,6 +184,15 @@ Semantic — **назначение**, не значение. Формула: `<
 
 **Исключение: Row-компоненты.** Row стоит последним — `ListRow`, `TableRow`; новые Row — так же (`TokenRow`). Канон — `ds-component-architecture-guide.md` §9 «Исключение: Row-компоненты».
 
+**Реестр имён — единый ответ.** Прежде чем назвать конкретный компонент
+(новый или переименовываемый), ищи его в `component-naming-registry.md` и
+`component-naming-registry.json`: там строки «сейчас → по стандартам» по
+всем компонентам библиотек, общие для всех продуктов и инженеров.
+Нашлось — отвечать строкой реестра, дословно; отмечено `?` — отвечать
+«ждёт решения PD»; не нашлось — не придумывать, а передать вопрос в чат
+Standards. Так на один вопрос об имени приходит один ответ, а не свой у
+каждого кабинета.
+
 **Item-level:** `Icon`, `Text`, `Image` — **без суффикса `Item`**.  
 Суффикс `Item` — только внутри коллекций: `List.Item`, `Menu.Item`, `Accordion.Item`.
 
@@ -321,6 +330,9 @@ Platform-specific детали — **внутри shared-гайда** (секц�
 
 ## 8. Changelog
 
+- **1.4.0** — 2026-12-25. §4: ссылка на реестр имён
+  `component-naming-registry.md` / `.json` — единый ответ на вопрос «как
+  назвать компонент» для всех продуктов и кабинетов стандартов.
 - **1.3.4** — 2026-12-10. В таблицу коллекций Driver добавлена
   `Illustrations/Wilhelm` (`tokens/driver-illustrations-changelog.json`):
   коллекция заведена в Driver Icons (AID-LU-29, #500), страницы на портале

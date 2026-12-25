@@ -1,0 +1,931 @@
+{
+  "id": "component-naming-registry",
+  "version": "1.0.0",
+  "status": "draft",
+  "humanFile": "component-naming-registry.md",
+  "note": "Единый реестр имён компонентов: сейчас → по стандартам. Читают кабинеты стандартов всех инженеров, чтобы на один вопрос об имени приходил один ответ. Источник истины — humanFile; при расхождении прав гайд. Строки с decided=false — ждут разбора или PD, кабинет их не решает сам.",
+  "lookupRule": "Нашлось и decided=true — ответить строкой реестра дословно. Нашлось и decided=false — ответить «ждёт решения PD» с id из pendingDecision. Не нашлось — ответить «в реестре нет, нужен Standards» и передать вопрос в чат Standards.",
+  "source": {
+    "file": "o0IUYIS7vadbmXPXd81ql9",
+    "fileLabel": "🚕 AID Driver Components",
+    "checkedAt": "2026-12-25",
+    "riderFile": "79UryRdexwKAv8vDIV5v4v"
+  },
+  "aliases": [
+    {
+      "current": "alert",
+      "figmaId": "89:3165",
+      "decided": true,
+      "standard": "Dialog",
+      "rider": "Dialog",
+      "why": "окно с кнопками: оси Buttons = Set / Wide / Double wide / None × Description. По стандартам это Dialog, а не Alert"
+    },
+    {
+      "current": "push",
+      "figmaId": "89:3230",
+      "decided": false,
+      "standard": "Banner Status",
+      "rider": "Banner Status",
+      "pendingDecision": "push-vs-statusinfo",
+      "why": "постоянное сообщение без кнопок; у Rider тот же тип — Banner Status"
+    },
+    {
+      "current": "StatusInfo",
+      "figmaId": "89:3300",
+      "decided": false,
+      "standard": "Banner Status",
+      "rider": "Banner Status",
+      "pendingDecision": "push-vs-statusinfo",
+      "why": "Type=Warning/Attention/Positive, без кнопок"
+    },
+    {
+      "current": "push/motivation",
+      "figmaId": "263:625",
+      "decided": false,
+      "standard": "Push Motivation",
+      "rider": null,
+      "pendingDecision": "motivation-naming"
+    },
+    {
+      "current": "Demand",
+      "figmaId": "89:3327",
+      "decided": true,
+      "standard": "Demand Widget",
+      "rider": null
+    },
+    {
+      "current": "comment/order",
+      "figmaId": "89:3272",
+      "decided": true,
+      "standard": "Comment",
+      "rider": null
+    },
+    {
+      "current": "instruction/rounded",
+      "figmaId": "89:3249",
+      "decided": true,
+      "standard": "Instruction",
+      "rider": null
+    },
+    {
+      "current": "progress",
+      "figmaId": "89:3316",
+      "decided": false,
+      "standard": "Progress",
+      "rider": null,
+      "pendingDecision": "three-progresses"
+    },
+    {
+      "current": "way_progress",
+      "figmaId": "89:3291",
+      "decided": true,
+      "standard": "Time and Distance",
+      "rider": null,
+      "why": "328×48, текст «01:13:35 / 46 км / 1 ч. 16 мин.» — счётчик, не Route Progress"
+    },
+    {
+      "current": "attention",
+      "figmaId": "89:5045",
+      "decided": true,
+      "standard": "Info Row",
+      "rider": null,
+      "why": "360×56, текст «2 кресла: 9–18 кг и 10–15 кг» — строка факта, не плашка статуса"
+    },
+    {
+      "current": "ArrowLane",
+      "figmaId": "89:5487",
+      "decided": true,
+      "standard": "Lane Arrow",
+      "rider": null
+    },
+    {
+      "current": "IconManeuver",
+      "figmaId": "1037:2600",
+      "decided": false,
+      "standard": "Maneuver Icon",
+      "rider": null,
+      "pendingDecision": "motivation-naming"
+    },
+    {
+      "current": "TagMotivation",
+      "figmaId": "1048:18989",
+      "decided": false,
+      "standard": "Tag Motivation",
+      "rider": null,
+      "pendingDecision": "motivation-naming"
+    },
+    {
+      "current": "Notification",
+      "figmaId": "89:3868",
+      "decided": false,
+      "standard": null,
+      "rider": "Alert iOS",
+      "pendingDecision": "system-notification"
+    },
+    {
+      "current": "Tooltips",
+      "figmaId": "89:3874",
+      "decided": true,
+      "standard": "Tooltip",
+      "rider": null
+    },
+    {
+      "current": "bottombar",
+      "figmaId": "89:3899",
+      "decided": true,
+      "standard": "Bottom Bar",
+      "rider": "DockTabBar"
+    },
+    {
+      "current": "keyboard/number",
+      "figmaId": "89:3763",
+      "decided": true,
+      "standard": "Keyboard",
+      "rider": "Keyboard - iPhone"
+    },
+    {
+      "current": "keyboard/qwerty",
+      "figmaId": "89:3812",
+      "decided": true,
+      "standard": "Keyboard",
+      "rider": "Keyboard - iPhone"
+    },
+    {
+      "current": "statusbar",
+      "figmaId": "89:3876",
+      "decided": true,
+      "standard": "Status Bar",
+      "rider": "Status Bar iOS"
+    },
+    {
+      "current": "Tab",
+      "figmaId": "89:5270",
+      "decided": true,
+      "standard": "Tab",
+      "rider": "TabBar"
+    },
+    {
+      "current": "Tabs",
+      "figmaId": "89:5234",
+      "decided": false,
+      "standard": "TabBar",
+      "rider": "TabBar",
+      "pendingDecision": "duplicate-names"
+    },
+    {
+      "current": "Tabs (второй)",
+      "figmaId": "89:5279",
+      "decided": false,
+      "standard": "TabBar",
+      "rider": "TabBar",
+      "pendingDecision": "duplicate-names"
+    },
+    {
+      "current": "pin_round",
+      "figmaId": "89:5365",
+      "decided": false,
+      "standard": "Pin Round",
+      "rider": "MapPin",
+      "pendingDecision": "duplicate-names"
+    },
+    {
+      "current": "pin_round (второй)",
+      "figmaId": "89:5525",
+      "decided": false,
+      "standard": "Pin Round",
+      "rider": "MapPin",
+      "pendingDecision": "duplicate-names"
+    },
+    {
+      "current": "pin_round_big",
+      "figmaId": "89:5595",
+      "decided": true,
+      "standard": "Pin Round",
+      "rider": "MapPin",
+      "why": "размер — ось size=big, а не отдельное имя"
+    },
+    {
+      "current": "GeoM",
+      "figmaId": "89:5827",
+      "decided": false,
+      "standard": "Geo Marker",
+      "rider": "MapPin",
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Location markers",
+      "figmaId": "89:5894",
+      "decided": true,
+      "standard": "Location Marker",
+      "rider": "MapPin"
+    },
+    {
+      "current": "Next maneuver",
+      "figmaId": "89:5958",
+      "decided": false,
+      "standard": "Maneuver Pin",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Pre-order",
+      "figmaId": "89:5800",
+      "decided": false,
+      "standard": "Pre-order Pin",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Road restriction",
+      "figmaId": "89:5913",
+      "decided": true,
+      "standard": "Road Sign",
+      "rider": null
+    },
+    {
+      "current": "Road sign warning",
+      "figmaId": "89:5971",
+      "decided": false,
+      "standard": "Road Sign Warning",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Route Progress",
+      "figmaId": "89:5939",
+      "decided": false,
+      "standard": "Route Progress",
+      "rider": "Route Point Row",
+      "pendingDecision": "three-progresses"
+    },
+    {
+      "current": "Street/route badge",
+      "figmaId": "89:5989",
+      "decided": false,
+      "standard": "Street Badge",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Surge",
+      "figmaId": "89:5362",
+      "decided": true,
+      "standard": "Surge Badge",
+      "rider": null
+    },
+    {
+      "current": "legend",
+      "figmaId": "89:5329",
+      "decided": true,
+      "standard": "Legend",
+      "rider": null
+    },
+    {
+      "current": "parking_badges",
+      "figmaId": "89:5757",
+      "decided": true,
+      "standard": "Parking Badge",
+      "rider": null
+    },
+    {
+      "current": "pin_lane_directions",
+      "figmaId": "89:5502",
+      "decided": false,
+      "standard": "Pin Lane Direction",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "pin_long_tail",
+      "figmaId": "89:5382",
+      "decided": false,
+      "standard": "Pin Long Tail",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "pin_order",
+      "figmaId": "89:5773",
+      "decided": false,
+      "standard": "Pin Order",
+      "rider": "MapPin",
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Hexagon",
+      "figmaId": "89:3908",
+      "decided": false,
+      "standard": "Map Layer",
+      "rider": "Map",
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Driver (Pins)",
+      "figmaId": "89:5852",
+      "decided": false,
+      "standard": "Pin Driver",
+      "rider": null,
+      "pendingDecision": "pin-naming"
+    },
+    {
+      "current": "Driver arrow small",
+      "figmaId": "89:5932",
+      "decided": true,
+      "standard": "Driver Arrow",
+      "rider": null
+    },
+    {
+      "current": "adresses/offer",
+      "figmaId": "89:5103",
+      "decided": true,
+      "standard": "Address Row",
+      "rider": null,
+      "why": "тип — ось, а не часть имени (и опечатка adresses)"
+    },
+    {
+      "current": "adresses/order",
+      "figmaId": "89:5109",
+      "decided": true,
+      "standard": "Address Row",
+      "rider": null
+    },
+    {
+      "current": "address",
+      "figmaId": "89:5059",
+      "decided": true,
+      "standard": "Address Row",
+      "rider": null
+    },
+    {
+      "current": "line",
+      "figmaId": "89:5009",
+      "decided": true,
+      "standard": "ListRow",
+      "rider": "ListRow"
+    },
+    {
+      "current": "single line",
+      "figmaId": "89:5042",
+      "decided": true,
+      "standard": "ListRow",
+      "rider": "ListRow"
+    },
+    {
+      "current": "options",
+      "figmaId": "89:4965",
+      "decided": true,
+      "standard": "OptionRow",
+      "rider": "OptionRow"
+    },
+    {
+      "current": "balance",
+      "figmaId": "89:2876",
+      "decided": false,
+      "standard": "Option Row",
+      "rider": "OptionRow",
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "info",
+      "figmaId": "89:5053",
+      "decided": false,
+      "standard": "Info Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "subtitle",
+      "figmaId": "89:5056",
+      "decided": false,
+      "standard": "Subtitle Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "suggest",
+      "figmaId": "89:5002",
+      "decided": false,
+      "standard": "Suggestion Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "price",
+      "figmaId": "89:4985",
+      "decided": false,
+      "standard": "Price Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "card",
+      "figmaId": "89:5118",
+      "decided": false,
+      "standard": "Card",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "reference point",
+      "figmaId": "89:5048",
+      "decided": false,
+      "standard": "Reference Point",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "time-distance",
+      "figmaId": "89:4998",
+      "decided": false,
+      "standard": "Time and Distance Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "tarif",
+      "figmaId": "89:4981",
+      "decided": true,
+      "standard": "Tariff Row",
+      "rider": null
+    },
+    {
+      "current": "tariff",
+      "figmaId": "89:3384",
+      "decided": true,
+      "standard": "Tariff Card",
+      "rider": null
+    },
+    {
+      "current": "review",
+      "figmaId": "89:3727",
+      "decided": false,
+      "standard": "Review Card",
+      "rider": null,
+      "pendingDecision": "card-naming"
+    },
+    {
+      "current": "Left",
+      "figmaId": "89:4088",
+      "decided": true,
+      "standard": "Message",
+      "rider": null,
+      "why": "сторона — ось side, а не имя"
+    },
+    {
+      "current": "Right",
+      "figmaId": "89:4115",
+      "decided": true,
+      "standard": "Message",
+      "rider": null
+    },
+    {
+      "current": "Selection Control",
+      "figmaId": "89:2915",
+      "decided": false,
+      "standard": null,
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "default (Dialogues)",
+      "figmaId": "89:2760",
+      "decided": true,
+      "standard": "Dialog",
+      "rider": "Dialog"
+    },
+    {
+      "current": "default (Buttons)",
+      "figmaId": "89:6001",
+      "decided": true,
+      "standard": "Button",
+      "rider": "Button"
+    },
+    {
+      "current": "big",
+      "figmaId": "89:6054",
+      "decided": true,
+      "standard": "Button",
+      "rider": "Button",
+      "why": "размер — ось size=lg, не отдельное имя"
+    },
+    {
+      "current": "wide",
+      "figmaId": "89:6029",
+      "decided": true,
+      "standard": "Button",
+      "rider": "Button",
+      "why": "ширина — ось width=fill"
+    },
+    {
+      "current": "full",
+      "figmaId": "89:6114",
+      "decided": true,
+      "standard": "Button",
+      "rider": "Button"
+    },
+    {
+      "current": "floating",
+      "figmaId": "89:6211",
+      "decided": true,
+      "standard": "Button Floating",
+      "rider": "Button Floating"
+    },
+    {
+      "current": "fab/primary",
+      "figmaId": "89:6194",
+      "decided": true,
+      "standard": "Button Floating",
+      "rider": "Button Floating"
+    },
+    {
+      "current": "fab/secondary",
+      "figmaId": "89:6177",
+      "decided": true,
+      "standard": "Button Floating",
+      "rider": "Button Floating"
+    },
+    {
+      "current": "fab/zoom",
+      "figmaId": "89:6173",
+      "decided": false,
+      "standard": "Button Floating",
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "selector (Buttons)",
+      "figmaId": "89:6218",
+      "decided": false,
+      "standard": null,
+      "rider": "OptionRow",
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "slider",
+      "figmaId": "89:6142",
+      "decided": true,
+      "standard": "Slider",
+      "rider": null
+    },
+    {
+      "current": "set",
+      "figmaId": "89:6026",
+      "decided": false,
+      "standard": "Button Group",
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "_counter",
+      "figmaId": "89:2859",
+      "decided": false,
+      "standard": "Stepper",
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "counter",
+      "figmaId": "89:2873",
+      "decided": true,
+      "standard": "Counter",
+      "rider": null
+    },
+    {
+      "current": "done",
+      "figmaId": "89:2903",
+      "decided": false,
+      "standard": "Button",
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "amount",
+      "figmaId": "89:2910",
+      "decided": false,
+      "standard": "Text Field",
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "bar/button",
+      "figmaId": "89:2891",
+      "decided": true,
+      "standard": "Action Bar",
+      "rider": null
+    },
+    {
+      "current": "bar/slider",
+      "figmaId": "89:2930",
+      "decided": false,
+      "standard": null,
+      "rider": null,
+      "pendingDecision": "control-naming"
+    },
+    {
+      "current": "search",
+      "figmaId": "89:4037",
+      "decided": true,
+      "standard": "Search Field",
+      "rider": "Search Field"
+    },
+    {
+      "current": "textfield",
+      "figmaId": "89:3968",
+      "decided": true,
+      "standard": "Text Field",
+      "rider": null
+    },
+    {
+      "current": "center",
+      "figmaId": "89:4261",
+      "decided": true,
+      "standard": "NavBar",
+      "rider": "NavBar"
+    },
+    {
+      "current": "navigation",
+      "figmaId": "89:4571",
+      "decided": true,
+      "standard": "NavBar",
+      "rider": "NavBar",
+      "why": "Route — ось route=on"
+    },
+    {
+      "current": "small",
+      "figmaId": "89:4340",
+      "decided": true,
+      "standard": "NavBar",
+      "rider": "NavBar",
+      "why": "размер — ось size=small"
+    },
+    {
+      "current": "order",
+      "figmaId": "89:4589",
+      "decided": false,
+      "standard": "NavBar",
+      "rider": null,
+      "pendingDecision": "header-naming"
+    },
+    {
+      "current": "selector (Headers)",
+      "figmaId": "89:4445",
+      "decided": false,
+      "standard": null,
+      "rider": null,
+      "pendingDecision": "header-naming"
+    },
+    {
+      "current": "story",
+      "figmaId": "89:4601",
+      "decided": false,
+      "standard": "Story Bar",
+      "rider": null,
+      "pendingDecision": "header-naming"
+    },
+    {
+      "current": "Booster Section",
+      "figmaId": "280:830",
+      "decided": false,
+      "standard": "Booster Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "_parameters",
+      "figmaId": "89:4943",
+      "decided": false,
+      "standard": "Parameters Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "booster",
+      "figmaId": "89:4995",
+      "decided": false,
+      "standard": "Booster Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "ActiveOrderClientView",
+      "figmaId": "89:4949",
+      "decided": false,
+      "standard": "Order Row",
+      "rider": null,
+      "pendingDecision": "row-naming"
+    },
+    {
+      "current": "avatar",
+      "figmaId": "89:4931",
+      "decided": true,
+      "standard": "Avatar",
+      "rider": "Avatar"
+    },
+    {
+      "current": ".ButtonText",
+      "figmaId": "550:520",
+      "decided": true,
+      "standard": "Button",
+      "rider": "Button",
+      "why": "внутренний мастер сборки"
+    },
+    {
+      "current": ".ButtonIconFloating",
+      "figmaId": "551:118",
+      "decided": true,
+      "standard": "Button Floating",
+      "rider": "Button Floating",
+      "why": "внутренний мастер сборки"
+    },
+    {
+      "current": ".ButtonTextFloating",
+      "figmaId": "564:4159",
+      "decided": true,
+      "standard": "Button Floating",
+      "rider": "Button Floating",
+      "why": "внутренний мастер сборки"
+    },
+    {
+      "current": "Checkbox",
+      "figmaId": "89:3071",
+      "decided": true,
+      "standard": "Checkbox",
+      "rider": null
+    },
+    {
+      "current": ".Spinner/Arc",
+      "figmaId": "709:77",
+      "decided": true,
+      "standard": "Spinner",
+      "rider": "Spinner",
+      "why": "внутренний слой"
+    },
+    {
+      "current": "Spinner",
+      "figmaId": "709:186",
+      "decided": true,
+      "standard": "Spinner",
+      "rider": "Spinner"
+    },
+    {
+      "current": ".Switch",
+      "figmaId": "570:124",
+      "decided": true,
+      "standard": "Switch",
+      "rider": "Switch",
+      "why": "внутренний мастер сборки"
+    },
+    {
+      "current": "switch",
+      "figmaId": "89:3083",
+      "decided": true,
+      "standard": "Switch",
+      "rider": "Switch"
+    },
+    {
+      "current": "Avatar (сборка)",
+      "figmaId": "1018:1505",
+      "decided": true,
+      "standard": "Avatar",
+      "rider": "Avatar"
+    },
+    {
+      "current": "IconSurface",
+      "figmaId": "1018:1533",
+      "decided": true,
+      "standard": "IconSurface",
+      "rider": "IconSurface"
+    },
+    {
+      "current": "Badge",
+      "figmaId": "939:1409",
+      "decided": true,
+      "standard": "Badge",
+      "rider": "Badge"
+    },
+    {
+      "current": "BadgeCount",
+      "figmaId": "89:4214",
+      "decided": true,
+      "standard": "BadgeCount",
+      "rider": "BadgeCount"
+    },
+    {
+      "current": "BadgeDot",
+      "figmaId": "89:4216",
+      "decided": true,
+      "standard": "BadgeDot",
+      "rider": "BadgeDot"
+    },
+    {
+      "current": "Tag",
+      "figmaId": "89:4205",
+      "decided": true,
+      "standard": "Tag",
+      "rider": null
+    },
+    {
+      "current": "Comment",
+      "figmaId": "89:3277",
+      "decided": true,
+      "standard": "Comment",
+      "rider": null
+    },
+    {
+      "current": "Driver Arrow",
+      "figmaId": "863:2300",
+      "decided": true,
+      "standard": "Driver Arrow",
+      "rider": null
+    },
+    {
+      "current": "Motivation",
+      "figmaId": "89:5998",
+      "decided": true,
+      "standard": "TagMotivation",
+      "rider": null
+    },
+    {
+      "current": "Divider",
+      "figmaId": "194:3050",
+      "decided": true,
+      "standard": "Divider",
+      "rider": "Divider"
+    },
+    {
+      "current": "description",
+      "figmaId": "89:3810",
+      "decided": false,
+      "standard": "Description",
+      "rider": null,
+      "pendingDecision": "system-notification"
+    },
+    {
+      "current": ".Proto/Search Field · состояния",
+      "figmaId": "464:491",
+      "decided": true,
+      "standard": "Search Field",
+      "rider": "Search Field",
+      "why": "служебный прототип сборки"
+    },
+    {
+      "current": ".Tab · прототип",
+      "figmaId": "465:512",
+      "decided": true,
+      "standard": "Tab",
+      "rider": "TabBar",
+      "why": "служебный прототип сборки"
+    }
+  ],
+  "pendingDecisions": [
+    {
+      "id": "push-vs-statusinfo",
+      "question": "`push` (89:3230) и `StatusInfo` (89:3300) — один тип (Banner Status) или два? Если два — как различить по поведению"
+    },
+    {
+      "id": "system-notification",
+      "question": "`Notification` (89:3868) — имя для системного уведомления iOS или убрать"
+    },
+    {
+      "id": "duplicate-names",
+      "question": "Дубли имён в файле: два `Tabs` (89:5234, 89:5279), два `pin_round` (89:5365, 89:5525) — какие схлопываются в оси"
+    },
+    {
+      "id": "pin-naming",
+      "question": "Группа пинов: `GeoM`, `Next maneuver`, `Pre-order`, `Road sign warning`, `Street/route badge`, `pin_lane_directions`, `pin_long_tail`, `pin_order`, `Hexagon`, `Driver` — как имя Pin + ось (PD/разбор)"
+    },
+    {
+      "id": "three-progresses",
+      "question": "`progress`, `Route Progress`, `Demand` — три разных прогресса, роль каждого"
+    },
+    {
+      "id": "row-naming",
+      "question": "Строки без партнёра у Rider: `info`, `subtitle`, `suggest`, `price`, `card`, `reference point`, `time-distance`, `balance`, `booster`, `_parameters`, `Booster Section`, `ActiveOrderClientView`"
+    },
+    {
+      "id": "card-naming",
+      "question": "`review` — Review Card или другое"
+    },
+    {
+      "id": "control-naming",
+      "question": "`selector` (Buttons и Headers), `set`, `_counter`, `done`, `amount`, `bar/slider`, `fab/zoom`, `Selection Control` — какой тип по поведению"
+    },
+    {
+      "id": "header-naming",
+      "question": "`order`, `story`, `selector` (Headers) — самостоятельные компоненты или оси NavBar"
+    },
+    {
+      "id": "motivation-naming",
+      "question": "`push/motivation`, `IconManeuver`, `TagMotivation` — семейство Motivation и его имена"
+    }
+  ],
+  "rules": [
+    "Один тип компонента — одно имя во всех продуктах, даже если вид разный: `Banner Status` в Rider и в Driver.",
+    "Размер, ширина, сторона, тип и состояние — оси и свойства, а не часть имени: `big`, `wide`, `full`, `small`, `Left`, `Right`, `adresses/order` — не имена.",
+    "Два набора одного типа в файле — не два имени: один набор с осью (`Tabs` × 2, `pin_round` × 2).",
+    "`snake_case`, префиксы `pin_`, суффиксы `/order`, опечатки (`adresses`) — не по стандарту.",
+    "Устоявшиеся имена без формулы — `Avatar`, `Badge`, `Dialog`, `Toast`, `Tooltip`, `Switch` (полный список — `naming-conventions` §4).",
+    "Row — последним: `ListRow`, `OptionRow`, `Address Row`.",
+    "Имя, которого нет в реестре, кабинет не выдумывает: вопрос в чат Standards."
+  ]
+}
