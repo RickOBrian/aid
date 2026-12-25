@@ -78,7 +78,7 @@
       "notCreated": { "BottomSheetRow": "строка в шторке — ListRow (AID-79, вопрос 4)" },
       "newComponentsFollowIt": true
     },
-    "standaloneNames": ["Alert", "Avatar", "Badge", "Tag", "Chip", "Dialog"],
+    "standaloneNames": ["Alert", "Avatar", "Badge", "Chip", "Dialog", "Switch", "Tag", "Toast", "Tooltip"],
     "antipatterns": [
       { "pattern": "IconItem", "correct": "Icon", "reason": "суффикс Item в самостоятельном компоненте" },
       { "pattern": "TextSurface", "reason": "Surface как постфикс без смысла" },

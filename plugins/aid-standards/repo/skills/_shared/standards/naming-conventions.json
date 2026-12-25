@@ -64,9 +64,12 @@
       "Alert",
       "Avatar",
       "Badge",
-      "Tag",
       "Chip",
       "Dialog",
+      "Switch",
+      "Tag",
+      "Toast",
+      "Tooltip",
       "Icon",
       "Text",
       "Image"

@@ -180,7 +180,7 @@ Semantic — **назначение**, не значение. Формула: `<
 ❌ `PrimaryButton`, `ButtonPrimary` — variant не входит в имя компонента.  
 ❌ `TextButton` — Entity не должна стоять первой.
 
-**Исключения (устоявшиеся имена):** `Alert`, `Avatar`, `Badge`, `Dialog`, `Toast`, `Tooltip`, `Switch` — не следуют формуле, когда роль очевидна из одного слова. См. `skills/_shared/standards/ds-component-architecture-guide.md`, раздел 9.
+**Исключения (устоявшиеся имена):** `Alert`, `Avatar`, `Badge`, `Chip`, `Dialog`, `Switch`, `Tag`, `Toast`, `Tooltip` — не следуют формуле, когда роль очевидна из одного слова. См. `skills/_shared/standards/ds-component-architecture-guide.md`, раздел 9.
 
 **Исключение: Row-компоненты.** Row стоит последним — `ListRow`, `TableRow`; новые Row — так же (`TokenRow`). Канон — `ds-component-architecture-guide.md` §9 «Исключение: Row-компоненты».
 
@@ -324,7 +324,9 @@ Platform-specific детали — **внутри shared-гайда** (секц�
 - **1.4.0** — 2026-12-24. §4: в устоявшиеся имена добавлен `Alert` —
   немодальное сообщение поверх экрана. Отличие от `Toast`, `Banner` и
   `Dialog` — `ds-component-architecture-guide.md` §6. Решение arturuxui
-  2026-12-24 по именам компонентов Driver: «Да, берем».
+  2026-12-24 по именам компонентов Driver: «Да, берем». Список сведён с
+  `ds-component-architecture-guide.md` §9: в текст добавлены `Chip` и `Tag`,
+  в машинный слой — `Switch`, `Toast`, `Tooltip`.
 - **1.3.4** — 2026-12-10. В таблицу коллекций Driver добавлена
   `Illustrations/Wilhelm` (`tokens/driver-illustrations-changelog.json`):
   коллекция заведена в Driver Icons (AID-LU-29, #500), страницы на портале
