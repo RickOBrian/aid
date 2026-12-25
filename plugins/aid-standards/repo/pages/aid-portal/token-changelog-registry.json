@@ -56,6 +56,12 @@
       "productId": "rider"
     },
     {
+      "collectionName": "rider-illustrations",
+      "artifact": "Illustrations/Rider",
+      "pageFile": "IconsPage.tsx",
+      "productId": "rider"
+    },
+    {
       "collectionName": "driver-icons",
       "artifact": "Icons/Wilhelm",
       "pageFile": "IconsPage.tsx",

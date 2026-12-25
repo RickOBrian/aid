@@ -37,7 +37,8 @@
     "tokens/rider-radius-changelog.json",
     "tokens/rider-effects-shadows-changelog.json",
     "tokens/rider-effects-glass-changelog.json",
-    "tokens/rider-icons-changelog.json"
+    "tokens/rider-icons-changelog.json",
+    "tokens/rider-illustrations-changelog.json"
   ],
   "releaseRoot": "changes/rider",
   "releasePendingRoot": "changes/rider/pending",
