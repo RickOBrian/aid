@@ -9,8 +9,8 @@
   "task": "designer-26",
   "taskKey": "AID-LU-32",
   "issue": 494,
-  "pr": 815,
-  "changeSummary": "Кнопка бара Driver — развитие (designer-26, issue #494, AID-LU-32), платформы реализации — все (Web, iOS, Android; кода пока нет), флоу figma-library-workflow 0.8.0 §3.1. Вход: мастер `balance` 89:2876 (Controls), 4 варианта 104×56, оси Active / Notification; родитель `bar/button` 89:2891 (8 экземпляров); точка — `mini_notification` 89:4216. В боевом макете Order кнопка «Деньги» — отвязанный фрейм 6173:16552. Аудит — секция «Balance · audit · 2026-11-29» 544:1569 на странице Archive 619:3734 (блоки 0–8, день и ночь на 360; перенесена 2026-11-29 по persefona-figma-pages §7.1). Гайд сборки — секция ActionBarItem 632:1153 на странице сборки (figma-library-workflow §3.8, блоки 0–8, 10, 11) и секции Changelog справа. Итог сборки 30.10 (решения куратора arturuxui 27.10 и 30.10, комментарии frank.daniil 28.10, рабочий ответ Standards 30.10): набор под рабочим именем `.ActionBarItem` 542:644 на странице «🚧 ActionBarItem · construction» 541:1568 (префикс «.» — Publish не берёт). Ось Selected: True / False (2026-12-22 по примеру arturuxui из актуальных макетов, Figma 1097:4180; было State: Default / Pressed / Disabled). Selected — имя состояния selected по component-states-guide §1; в мастере balance ось называлась Active (True / False). Свойства Label (TEXT), Notification (BOOLEAN), Icon (INSTANCE_SWAP). Auto layout 104×56, подпись в одну строку с многоточием, точка — экземпляр mini_notification в кольце Bg/Actions в границах кнопки (вместо Strokes/Primary, ночью было светлым). Только токены Driver, хексов нет. Невыбранный пункт (Selected=False) — Texts/Secondary Light Ind (белый 70 %) и Icons/Secondary Light Ind (белый 50 %), как в макете; контраст на Bg/Actions: подпись 7,6:1 днём и 8,7:1 ночью, иконка 4,7:1 и 5,1:1. Выбранный (Selected=True) — Texts/Primary Light Ind и Icons/Primary Light Ind. Недоступного пункта нет: Disabled снят (arturuxui 2026-12-22), прежние токены Texts/Disabled Light Ind и Icons/Inactive Light Ind (решение 2026-12-07) больше не нужны. Не поддерживаются: Disabled — недоступного пункта в баре нет (arturuxui 2026-12-22); Hovered и Focused — продукт мобильный (states-guide §5, §6.1; решение arturuxui 30.10), отмечено в описании набора; вопрос 9 (кольцо фокуса) снят вместе с Focused. Pressed — не вариант набора (arturuxui 2026-12-22): вид для разработки показан в гайде экземпляром Selected=True со слоем State; в коде — слой цвета содержимого варианта (Texts/Primary Light Ind) с прозрачностью 12 % поверх Bg/Actions; вид значения 12 % — platform-convention, как disabled 40 % (ADR-006); «белый 12 % на тёмном баре» — это и есть этот слой. Решение Standards (основной) в RickOBrian/aid#506 п. 2 от 10.11: новых токенов нет, token-change-gate не открывается, вопрос к PD снят. Android — ripple цвета содержимого, iOS и web — слой 12 %; в коде держится 100–200 мс, после отпускания пункт остаётся Selected=True (component-states-guide §6 п. 4). Демо-прототип: On click → Change to Selected=True. Контраст подписи на нажатой заливке: день 9,5:1, ночь 11,3:1 (≥ 4,5:1). Имя: по naming-conventions §4 — код `ActionBar.Item`, сет Figma `ActionBarItem` (рабочий ответ Standards 30.10). Рабочая копия родителя `.bar/button` 542:945 на новых кнопках, переопределения Inverted у Type=Main сняты (10а); тень бара — Shadows/Shadow 3 (было Shadow 7), свойство Button 4 (BOOLEAN, по умолчанию выкл.) включает четвёртую кнопку Selected=False в барах на три кнопки (arturuxui 2026-12-22). Следующий шаг вне #494: переименовать родитель `bar/button` → `ActionBar`. Миграция экземпляров Figma: ось Active переименовывается в Selected (True и False сохраняются), Notification становится BOOLEAN, подпись и иконка — свойства, имя сета меняется — переопределения экземпляров слетают, их нужно выставить заново. Мастера 89:2876 и 89:2891 не менялись; перенос правок в мастера (ключи и связи экземпляров сохраняются) — только после согласования с дизайнером и разработчиком и «да» arturuxui, рабочие наборы затем удаляются; публикует arturuxui. Текущей версии нет — initial (release-gate, §3.3).",
+  "pr": 825,
+  "changeSummary": "Кнопка бара Driver — развитие (designer-26, issue #494, AID-LU-32), платформы реализации — все (Web, iOS, Android; кода пока нет), флоу figma-library-workflow 0.8.0 §3.1. Вход: мастер `balance` 89:2876 (Controls), 4 варианта 104×56, оси Active / Notification; родитель `bar/button` 89:2891 (8 экземпляров); точка — `mini_notification` 89:4216. В боевом макете Order кнопка «Деньги» — отвязанный фрейм 6173:16552. Аудит — секция «Balance · audit · 2026-11-29» 544:1569 на странице Archive 619:3734 (блоки 0–8, день и ночь на 360; перенесена 2026-11-29 по persefona-figma-pages §7.1). Гайд сборки — секция ActionBarItem 632:1153 на странице сборки (figma-library-workflow §3.8, блоки 0–8, 10, 11) и секции Changelog справа. История: итог сборки 30.10 (решения куратора arturuxui 27.10 и 30.10, комментарии frank.daniil 28.10, рабочий ответ Standards 30.10): набор под рабочим именем `.ActionBarItem` 542:644 на странице «🚧 ActionBarItem · construction» 541:1568 (префикс «.» — Publish не берёт). Ось Selected: True / False (2026-12-22 по примеру arturuxui из актуальных макетов, Figma 1097:4180; было State: Default / Pressed / Disabled). Selected — имя состояния selected по component-states-guide §1; в мастере balance ось называлась Active (True / False). Свойства Label (TEXT), Notification (BOOLEAN), Icon (INSTANCE_SWAP). Auto layout 104×56, подпись в одну строку с многоточием, точка — экземпляр mini_notification в кольце Bg/Actions в границах кнопки (вместо Strokes/Primary, ночью было светлым). Только токены Driver, хексов нет. Невыбранный пункт (Selected=False) — Texts/Secondary Light Ind (белый 70 %) и Icons/Secondary Light Ind (белый 50 %), как в макете; контраст на Bg/Actions: подпись 7,6:1 днём и 8,7:1 ночью, иконка 4,7:1 и 5,1:1. Выбранный (Selected=True) — Texts/Primary Light Ind и Icons/Primary Light Ind. Недоступного пункта нет: Disabled снят (arturuxui 2026-12-22), прежние токены Texts/Disabled Light Ind и Icons/Inactive Light Ind (решение 2026-12-07) больше не нужны. Не поддерживаются: Disabled — недоступного пункта в баре нет (arturuxui 2026-12-22); Hovered и Focused — продукт мобильный (states-guide §5, §6.1; решение arturuxui 30.10), отмечено в описании набора; вопрос 9 (кольцо фокуса) снят вместе с Focused. Pressed — не вариант набора (arturuxui 2026-12-22): вид для разработки показан в гайде экземпляром Selected=True со слоем State; в коде — слой цвета содержимого варианта (Texts/Primary Light Ind) с прозрачностью 12 % поверх Bg/Actions; вид значения 12 % — platform-convention, как disabled 40 % (ADR-006); «белый 12 % на тёмном баре» — это и есть этот слой. Решение Standards (основной) в RickOBrian/aid#506 п. 2 от 10.11: новых токенов нет, token-change-gate не открывается, вопрос к PD снят. Android — ripple цвета содержимого, iOS и web — слой 12 %; в коде держится 100–200 мс, после отпускания пункт остаётся Selected=True (component-states-guide §6 п. 4). Демо-прототип: On click → Change to Selected=True. Контраст подписи на нажатой заливке: день 9,5:1, ночь 11,3:1 (≥ 4,5:1). Имя: по naming-conventions §4 — код `ActionBar.Item`, целевое имя сета Figma `ActionBarItem` (рабочий ответ Standards 30.10; сейчас сет называется `balance`, переименование сета — открытый вопрос). Рабочая копия родителя `.bar/button` 542:945 (удалена 2026-12-23) на новых кнопках, переопределения Inverted у Type=Main сняты (10а); тень бара — Shadows/Shadow 3 (было Shadow 7), свойство Button 4 (BOOLEAN, по умолчанию выкл.) включает четвёртую кнопку Selected=False в барах на три кнопки (arturuxui 2026-12-22). Следующий шаг вне #494: переименовать родитель `bar/button` → `ActionBar`. Миграция экземпляров Figma (сделана 2026-12-23): ось Active переименована в Selected (True и False сохранены), Notification стала BOOLEAN, подпись и иконка — свойства; имя сета в Figma осталось balance, ключи прежние — экземпляры в файле сохранили подписи и иконки; варианты Notification=On удалены (см. ниже). Перенос в мастера сделан 2026-12-23 после мержа PR #815 («да» arturuxui 23.12): balance 89:2876 — Selected=True 89:2877, Selected=False 89:2884, свойства Label#1130:2, Notification#1130:5, Icon#1130:8; варианты с точкой 89:2880 и 89:2887 удалены, их 16 экземпляров в файле переведены на Notification=true; bar/button 89:2891 — Shadows/Shadow 3, один Selected, Button 4#1130:11, четвёртая кнопка 1130:2277 и 1130:2293. Ключи мастеров прежние; рабочие наборы 542:644 и 542:945 удалены, примеры гайда переключены на мастера. Экземпляры вариантов с точкой в других файлах после публикации теряют мастер — их замена вне флоу (§3.9). Публикует arturuxui одной общей публикацией Driver Components. Текущей версии нет — initial (release-gate, §3.3).",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -22,7 +22,7 @@
   "proposal": {
     "componentName": "ActionBarItem",
     "codeName": "ActionBar.Item",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер balance 89:2876; сборка .ActionBarItem 542:644",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастера balance 89:2876 и bar/button 89:2891 (перенос 2026-12-23)",
     "tokensRequired": [
       "Texts/Primary Light Ind",
       "Texts/Secondary Light Ind",
@@ -86,7 +86,7 @@
         "Notification": "BOOLEAN",
         "Icon": "INSTANCE_SWAP"
       },
-      "note": "Selected — состояние selected (component-states-guide §1), в мастере balance — Active; Pressed вариантом не рисуется; Disabled, Hovered и Focused не поддерживаются"
+      "note": "Selected — состояние selected (component-states-guide §1), в мастере balance ось называлась Active (с 2026-12-23 — Selected); Pressed вариантом не рисуется; Disabled, Hovered и Focused не поддерживаются"
     },
     "modes": [
       "day",
@@ -104,10 +104,10 @@
     "architectureException": false,
     "reviewAt": "release",
     "bar": {
-      "set": ".bar/button 542:945",
+      "set": "bar/button 89:2891",
       "effectStyle": "Shadows/Shadow 3",
       "properties": {
-        "Button 4": "BOOLEAN, по умолчанию false; четвёртая кнопка Selected=False в Buttons=3 buttons"
+        "Button 4#1130:11": "BOOLEAN, по умолчанию false; четвёртая кнопка Selected=False в Buttons=3 buttons"
       },
       "selection": "В баре выбран ровно один пункт: Selected=True у первого, остальные Selected=False (arturuxui 2026-12-22)"
     }
@@ -127,10 +127,6 @@
     },
     "auditSection": "544:1569",
     "constructionPage": "541:1568",
-    "construction": {
-      ".ActionBarItem": "542:644",
-      ".bar/button": "542:945"
-    },
     "archivePage": "619:3734",
     "guide": "632:1153",
     "guideBlocks": {
@@ -151,11 +147,19 @@
       "ActionBarItem": "635:5345",
       "bar/button": "635:5421"
     },
-    "constructionVariants": {
-      "Selected=True": "542:614",
-      "Selected=False": "542:637"
+    "example": "1097:4180",
+    "masterVariants": {
+      "Selected=True": "89:2877",
+      "Selected=False": "89:2884"
     },
-    "example": "1097:4180"
+    "masterProperties": {
+      "Label": "Label#1130:2",
+      "Notification": "Notification#1130:5",
+      "Icon": "Icon#1130:8",
+      "Button 4": "Button 4#1130:11"
+    },
+    "constructionRemoved": "2026-12-23: рабочие наборы .ActionBarItem 542:644 и .bar/button 542:945 удалены после переноса в мастера",
+    "masterKey": "2068b94bb8adf5e7667ed13eaf8f00366b4a31b6"
   },
   "relatedTokenChanges": [],
   "reviewRoute": null,
@@ -163,7 +167,7 @@
   "status": "pending",
   "created": "2026-10-27",
   "author": "arturuxui",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "decisions": [
     {
       "date": "2026-10-30",
@@ -247,10 +251,17 @@
       "by": "arturuxui",
       "quote": "переносить можно, если все ок",
       "about": "Перенос в мастера 89:2876 и 89:2891"
+    },
+    {
+      "date": "2026-12-23",
+      "by": "arturuxui",
+      "quote": "Да, переноси",
+      "about": "План переноса в мастера 89:2876 и 89:2891: варианты с точкой удаляются, их экземпляры переводятся на Notification=true; рабочие наборы удаляются"
     }
   ],
   "openQuestions": [
-    "Перенос правок в библиотечные мастера balance 89:2876 и bar/button 89:2891 — разрешён arturuxui 2026-12-22 («переносить можно, если все ок»): после мержа PR и ответа Product Logic (блок 1)",
-    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)"
+    "Переименование родителя bar/button → ActionBar — вне #494 (блок 7)",
+    "Экземпляры удалённых вариантов balance (Notification=On) в других файлах после публикации — замена отдельной задачей (figma-library-workflow §3.9)",
+    "Переименование сета balance → ActionBarItem в Figma (имя по naming-conventions §4) — решение arturuxui"
   ]
 }
