@@ -1,11 +1,24 @@
 {
   "artifact": "Icons/Rider",
-  "currentVersion": "1.7.0",
+  "currentVersion": "1.8.0",
   "figmaTable": {
     "fileKey": "n6LppQbTv85yI29h6u30DI",
     "nodeId": "3703:4"
   },
   "entries": [
+    {
+      "version": "1.8.0",
+      "date": "2026-11-12",
+      "author": "Sergey AI",
+      "type": "minor",
+      "changes": [
+        {
+          "kind": "added",
+          "description": "Добавлена новая иконка.",
+          "details": "ic_drag_handle"
+        }
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-10-25",
