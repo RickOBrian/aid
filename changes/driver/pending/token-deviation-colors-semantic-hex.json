@@ -1,0 +1,30 @@
+{
+  "id": "token-deviation-colors-semantic-hex",
+  "type": "token",
+  "product": "driver",
+  "exceptionType": "value",
+  "artifact": "Colors/Semantic",
+  "standard": "skills/_shared/standards/no-hardcode-color-protocol.md §6 — semantic-references-core (must): semantic-токен ссылается на Core, а не хранит HEX",
+  "actual": "Коллекции Colors/Core у Driver нет; переменные Colors/Semantic (в Figma — color-sem) хранят HEX напрямую",
+  "reason": "Ссылаться не на что, пока не заведена Colors/Core. Временное исключение для продукта без Colors/Core — skills/_shared/standards/token-rules.md, раздел 3",
+  "recommendation": "Когда у Driver появится Colors/Core — перевести Colors/Semantic на ссылки и снять запись",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/token-deviation-colors-semantic-hex.json",
+  "decidedBy": "PD, 2026-12-25",
+  "decisions": [
+    {
+      "date": "2026-12-24",
+      "by": "arturuxui",
+      "quote": "Давай это будет у нас временным исключением, но когда-нибудь мы заведем коллекцию Color core. До той поры будем жить на хексах в семантик."
+    },
+    {
+      "date": "2026-12-25",
+      "by": "PD",
+      "quote": "830 разрешаю, это допустимо для любого продукта",
+      "about": "сказано в чате Standards PD, приведено в комментарии к #830: https://github.com/RickOBrian/aid/pull/830#issuecomment-8061137583"
+    }
+  ],
+  "created": "2026-12-25",
+  "author": "arturuxui"
+}
