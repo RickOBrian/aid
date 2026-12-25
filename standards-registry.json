@@ -989,7 +989,7 @@
       "publish": true,
       "presentbookRoute": null,
       "changelogFile": null,
-      "hasChangelogSection": false,
+      "hasChangelogSection": true,
       "dependsOn": [
         "naming-conventions",
         "ds-component-architecture-guide",

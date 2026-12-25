@@ -35,7 +35,8 @@ description: >
 - **не нашлось** — не придумывает: отвечает «в реестре нет, нужен
   Standards» и передаёт вопрос в чат Standards;
 - **в реестре `?`** — не решает сам: отвечает «ждёт решения PD» и
-  называет пункт §«Что нужно от PD».
+  называет id из `pendingDecisions` в `component-naming-registry.json`
+  (колонка `pendingDecision` строки).
 
 Реестр — не предложение, а **состояние решения**: строка без `?` уже
 принята и обязательна для всех продуктов. Расходятся два продукта —
@@ -78,7 +79,7 @@ description: >
 | `big` | Button, size=lg | Button | [89-6054](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6054) |
 | `default` | Button | Button | [89-6001](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6001) |
 | `wide` | Button, width=fill | Button | [89-6029](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6029) |
-| `full` | Button, width=fill, Timer? | Button | [89-6114](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6114) |
+| `full` | Button | Button | [89-6114](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6114) |
 | `set` | Button Group **?** | — | [89-6026](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6026) |
 | `selector` | OptionRow или Chip **?** | OptionRow, Chip | [89-6218](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6218) |
 | `slider` | Slider | — | [89-6142](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6142) |
@@ -87,7 +88,7 @@ description: >
 | `fab/secondary` | Button Floating | Button Floating | [89-6177](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6177) |
 | `fab/zoom` | Button Floating (zoom) **?** | — | [89-6173](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6173) |
 | `Motivation` | TagMotivation | — | [89-5998](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5998) |
-| `_counter` | Stepper (кнопки ±) | — | [89-2859](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2859) |
+| `_counter` | Stepper (кнопки ±) **?** | — | [89-2859](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2859) |
 
 ### Cards
 
@@ -148,7 +149,7 @@ description: >
 | `Pre-order` | Pre-order Pin **?** | — | [89-5800](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5800) |
 | `Road restriction` | Road Sign | — | [89-5913](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5913) |
 | `Road sign warning` | Road Sign Warning **?** | — | [89-5971](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5971) |
-| `Route Progress` | Route Progress | Route Point Row | [89-5939](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5939) |
+| `Route Progress` | Route Progress **?** | Route Point Row | [89-5939](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5939) |
 | `Street/route badge` | Street Badge **?** | — | [89-5989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5989) |
 | `Surge` | Surge Badge | — | [89-5362](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5362) |
 | `legend` | Legend | — | [89-5329](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5329) |
@@ -199,7 +200,7 @@ description: >
 | `statusbar` | Status Bar | Status Bar iOS | [89-3876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3876) |
 | `Tab` (Tabs) | Tab | TabBar | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
 | `Tabs` (два набора) | TabBar **?** два набора одного типа | TabBar | [89-5234](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5234) |
-| | | | [89-5279](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5279) |
+| `Tabs` (второй) | TabBar **?** | TabBar | [89-5279](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5279) |
 
 ### Widgets — здесь и решается вопрос Alert
 
@@ -208,11 +209,11 @@ description: >
 | `alert` | **Dialog** (у него кнопки: Buttons=Set/Wide/Double wide/None) | Dialog | [89-3165](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3165) |
 | `push` | **Banner Status** **?** | Banner Status | [89-3230](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3230) |
 | `push/motivation` | Push Motivation **?** | — | [263-625](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=263-625) |
-| `StatusInfo` | **Banner Status** | Banner Status | [89-3300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3300) |
+| `StatusInfo` | **Banner Status** **?** | Banner Status | [89-3300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3300) |
 | `Demand` | Demand Widget | — | [89-3327](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3327) |
 | `comment/order` | Comment | — | [89-3272](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3272) |
 | `instruction/rounded` | Instruction | — | [89-3249](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3249) |
-| `progress` | Progress | — | [89-3316](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3316) |
+| `progress` | Progress **?** | — | [89-3316](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3316) |
 | `way_progress` | **не Route Progress** — 328×48, текст «01:13:35 / 46 км / 1 ч. 16 мин.», это счётчик времени и расстояния. **Time and Distance** | — | [89-3291](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3291) |
 
 ### `🚧`-сборки (новые, но имена расходятся)
@@ -223,7 +224,8 @@ description: >
 | `.ButtonIconFloating` | Button Floating (внутренний) | Button Floating | [551-118](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=551-118) |
 | `.ButtonTextFloating` | Button Floating (внутренний) | Button Floating | [564-4159](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=564-4159) |
 | `Checkbox` | Checkbox | — | [89-3071](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3071) |
-| `Spinner`, `.Spinner/Arc` | Spinner | Spinner | [709-186](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=709-186) |
+| `Spinner` | Spinner | Spinner | [709-186](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=709-186) |
+| `.Spinner/Arc` | Spinner (внутренний слой) | `.Spinner/Arc` | [709-77](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=709-77) |
 | `.Switch`, `Switch` | Switch | Switch | [570-124](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=570-124) |
 | `Avatar` | Avatar | Avatar | [1018-1505](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1018-1505) |
 | `IconSurface` | IconSurface | IconSurface | [1018-1533](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1018-1533) |
@@ -245,19 +247,44 @@ description: >
 `Archive`. Первые два — рабочие копии, кандидаты на удаление отдельной
 задачей.
 
-### Что нужно от PD
+## 5. Что ждёт решения
 
-1. `alert` в Driver: переименовать в **Dialog** (он и есть Dialog) или в
-   архив? После этого имя Alert свободно или не нужно вовсе.
-2. `push` и `StatusInfo` — один тип или два? Если один — **Banner Status**.
-   Если два — как их различить по поведению.
-3. `Demand`, `progress`, `Route Progress` — три разных прогресса, сверить
-   роль каждого (внешним видом не различить, нужен разбор).
+Не решается кабинетом. Id — поле `pendingDecision` строки в
+`component-naming-registry.json`.
+
+1. **`push-vs-statusinfo`** — `push` (89:3230) и `StatusInfo` (89:3300) — один тип (Banner Status) или два? Если два — как различить по поведению
+2. **`system-notification`** — `Notification` (89:3868) — имя для системного уведомления iOS или убрать
+3. **`duplicate-names`** — Дубли имён в файле: два `Tabs` (89:5234, 89:5279), два `pin_round` (89:5365, 89:5525) — какие схлопываются в оси
+4. **`pin-naming`** — Группа пинов: `GeoM`, `Next maneuver`, `Pre-order`, `Road sign warning`, `Street/route badge`, `pin_lane_directions`, `pin_long_tail`, `pin_order`, `Hexagon`, `Driver` — как имя Pin + ось (PD/разбор)
+5. **`three-progresses`** — `progress`, `Route Progress`, `Demand` — три разных прогресса, роль каждого
+6. **`row-naming`** — Строки без партнёра у Rider: `info`, `subtitle`, `suggest`, `price`, `card`, `reference point`, `time-distance`, `balance`, `booster`, `_parameters`, `Booster Section`, `ActiveOrderClientView`
+7. **`card-naming`** — `review` — Review Card или другое
+8. **`control-naming`** — `selector` (Buttons и Headers), `set`, `_counter`, `done`, `amount`, `bar/slider`, `fab/zoom`, `Selection Control` — какой тип по поведению
+9. **`header-naming`** — `order`, `story`, `selector` (Headers) — самостоятельные компоненты или оси NavBar
+10. **`motivation-naming`** — `push/motivation`, `IconManeuver`, `TagMotivation` — семейство Motivation и его имена
+
+## 6. Связи с другими гайдами
+
+| Гайд | Что берём оттуда |
+|---|---|
+| `naming-conventions.md` §4 | формула имени, устоявшиеся имена, Row последним |
+| `ds-component-architecture-guide.md` §6, §9 | уровни архитектуры, различие типов (Alert / Toast / Banner / Dialog) |
+| `component-categories-guide.md` | категорию компонента для навигации |
+| `conformance-levels.md` | как читать расхождение, когда имя не по реестру |
+
+## 7. Проверка в этом PR
+
+- `node scripts/check-docs.mjs` — 0 ошибок;
+- `component-naming-registry.json` сверен с таблицами §4 по `figmaId`:
+  каждая строка таблицы есть в `aliases`, у каждого `decided: false` есть
+  существующий `pendingDecision`;
+- копии в `plugins/aid-standards/repo/` совпадают с источниками;
+- `node scripts/sync-registry.mjs` — запись реестра соответствует файлу.
 
 ---
 
-## 5. Changelog
+## 8. Changelog
 
-- **1.0.0** — 2026-12-25. Реестр создан: 118 наборов файла Driver
+- **1.0.0** — 2026-12-25. Реестр создан: 114 строк файла Driver
   Components сверены с Rider Components и стандартами именования;
   «сейчас → по стандартам», 10 пунктов `pendingDecisions`.
