@@ -78,7 +78,7 @@ const decSection = ['## Решения дизайнера', '',
   `Источник — \`mappings/drafts-run/designer-decisions.json\`. ${dec.source || ''}`,
   'Пропущенные и решённые по строкам страницы в «Незаменённое» и итог «в работе» не входят; сделанные на них замены остаются.', '',
   '| страница | статус | кто | решение |', '|---|---|---|---|',
-  ...pages.filter(p => p.st !== 'work').map(p => `| ${p.name} | ${ST[p.st]} | ${BY[p.by]} | ${(dec.skip?.[p.slug] || dec.rows?.[p.slug]).replace(/\|/g, '\|')} |`), '',
+  ...pages.filter(p => p.st !== 'work').map(p => `| ${p.name} | ${ST[p.st]} | ${BY[p.by]} | ${(dec.skip?.[p.slug] || dec.rows?.[p.slug]).replace(/\|/g, '\\|')} |`), '',
   ...(dec.extra ? ['Не из 17 копий Drafts (в итог «17 копий» не входят):', '',
     ...pages.filter(p => p.extra).map(p => `- ${p.name} — ${dec.extra[p.slug]}`), ''] : [])];
 const skipBy = k => sum('skipped', copies.filter(p => p.by === k));
