@@ -6,7 +6,7 @@
   "artifact": "Colors/Semantic",
   "standard": "skills/_shared/standards/no-hardcode-color-protocol.md §6 — semantic-references-core (must): semantic-токен ссылается на Core, а не хранит HEX",
   "actual": "Коллекции Colors/Core у Driver нет; переменные Colors/Semantic (в Figma — color-sem) хранят HEX напрямую",
-  "reason": "Ссылаться не на что, пока не заведена Colors/Core. Временное исключение для продукта без Colors/Core — skills/_shared/standards/token-rules.md, раздел 3",
+  "reason": "Ссылаться не на что, пока не заведена Colors/Core. Временное исключение для продукта без Colors/Core — skills/_shared/standards/token-rules.md, раздел 3. Само правило отдельной записи не требует; эта заведена по просьбе Standards PD как след разрешения",
   "recommendation": "Когда у Driver появится Colors/Core — перевести Colors/Semantic на ссылки и снять запись",
   "status": "accepted",
   "reviewAt": "release",
