@@ -2,10 +2,10 @@
 destination: skills/_shared/standards/
 name: component-naming-registry
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   kind: standard
   status: draft
-  lastReviewed: "2026-12-25"
+  lastReviewed: "2026-12-28"
   machineFile: component-naming-registry.json
   platforms: [web, ios, android]
   owner: design-system-team
@@ -18,7 +18,7 @@ description: >
 
 # Реестр имён компонентов
 
-> Статус: Draft · v1.0.0 · обновлено 2026-12-25
+> Статус: Draft · v1.1.0 · обновлено 2026-12-28
 
 ---
 
@@ -47,9 +47,12 @@ description: >
 - **Сейчас** — имя набора или компонента в библиотеке Figma как есть.
 - **По стандартам** — имя по `naming-conventions.md` §4,
   `ds-component-architecture-guide.md` §6/§9 и
-  `component-categories-guide.md`.
+  `component-categories-guide.md`. Роль первой, слитно, без пробелов — и в
+  Figma, и в коде: `FieldSearch`, `CardTariff`. `Row` и `Bar` стоят
+  последними: `ListRow`, `ActionBar`.
 - **Rider** — как тот же тип называется в библиотеке Rider; **один тип —
-  одно имя в обоих продуктах**, даже если вид разный.
+  одно имя в обоих продуктах**, даже если вид разный. Колонка показывает имя как есть: имена с пробелами
+  ждут решения (`rider-names`).
 - **?** — нужен разбор поведения или решение PD, не принимать молча.
 - **—** — аналога нет.
 
@@ -76,17 +79,17 @@ description: >
 
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
-| `big` | Button, size=lg | Button | [89-6054](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6054) |
-| `default` | Button | Button | [89-6001](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6001) |
-| `wide` | Button, width=fill | Button | [89-6029](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6029) |
-| `full` | Button | Button | [89-6114](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6114) |
-| `set` | Button Group **?** | — | [89-6026](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6026) |
+| `big` | ButtonText, size=lg | Button | [89-6054](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6054) |
+| `default` | ButtonText | Button | [89-6001](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6001) |
+| `wide` | ButtonText, width=fill | Button | [89-6029](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6029) |
+| `full` | ButtonText | Button | [89-6114](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6114) |
+| `set` | ButtonGroup **?** | — | [89-6026](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6026) |
 | `selector` | OptionRow или Chip **?** | OptionRow, Chip | [89-6218](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6218) |
 | `slider` | Slider | — | [89-6142](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6142) |
-| `floating` | Button Floating | Button Floating | [89-6211](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6211) |
-| `fab/primary` | Button Floating | Button Floating | [89-6194](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6194) |
-| `fab/secondary` | Button Floating | Button Floating | [89-6177](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6177) |
-| `fab/zoom` | Button Floating (zoom) **?** | — | [89-6173](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6173) |
+| `floating` | ButtonTextFloating | Button Floating | [89-6211](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6211) |
+| `fab/primary` | ButtonIconFloating | Button Floating | [89-6194](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6194) |
+| `fab/secondary` | ButtonIconFloating | Button Floating | [89-6177](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6177) |
+| `fab/zoom` | ButtonIconFloating (zoom) **?** | — | [89-6173](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-6173) |
 | `Motivation` | TagMotivation | — | [89-5998](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5998) |
 | `_counter` | Stepper (кнопки ±) **?** | — | [89-2859](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2859) |
 
@@ -94,8 +97,8 @@ description: >
 
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
-| `review` | Review Card **?** | — | [89-3727](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3727) |
-| `tariff` | Tariff Card | — | [89-3384](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3384) |
+| `review` | CardReview **?** | — | [89-3727](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3727) |
+| `tariff` | CardTariff | — | [89-3384](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3384) |
 
 ### Chat
 
@@ -109,9 +112,9 @@ description: >
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
 | `Selection Control` | Checkbox или Radio Button **?** | — | [89-2915](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2915) |
-| `amount` | Text Field (price) **?** | — | [89-2910](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2910) |
-| `balance` | Option Row **?** | OptionRow | [89-2876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2876) |
-| `bar/button` | Action Bar | — | [89-2891](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2891) |
+| `amount` | FieldText (price) **?** | — | [89-2910](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2910) |
+| `balance` | ActionBarItem (в коде — `ActionBar.Item`) | — | [89-2876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2876) |
+| `bar/button` | ActionBar | — | [89-2891](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2891) |
 | `bar/slider` | Slide Control **?** | — | [89-2930](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2930) |
 | `counter` | Counter | — | [89-2873](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2873) |
 | `done` | Button (done) **?** | — | [89-2903](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2903) |
@@ -122,8 +125,8 @@ description: >
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
 | `default` (Dialogues) | Dialog | Dialog | [89-2760](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2760) |
-| `search` | Search Field | Search Field | [89-4037](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4037) |
-| `textfield` | Text Field | — | [89-3968](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3968) |
+| `search` | FieldSearch | Search Field | [89-4037](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4037) |
+| `textfield` | FieldText | — | [89-3968](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3968) |
 
 ### Headers
 
@@ -134,57 +137,57 @@ description: >
 | `order` | NavBar, order state **?** | — | [89-4589](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4589) |
 | `selector` | Calendar или Date Selector **?** | — | [89-4445](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4445) |
 | `small` | NavBar, size=small | NavBar | [89-4340](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4340) |
-| `story` | Story Bar **?** | — | [89-4601](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4601) |
+| `story` | StoryBar **?** | — | [89-4601](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4601) |
 
 ### Layers, Pins
 
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
-| `Hexagon` | Map Layer **?** | Map | [89-3908](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3908) |
-| `Driver` (Pins) | Pin Driver **?** | — | [89-5852](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5852) |
+| `Hexagon` | LayerMap **?** | Map | [89-3908](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3908) |
+| `Driver` (Pins) | PinDriver **?** | — | [89-5852](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5852) |
 | `Driver arrow small` | Driver Arrow | — | [89-5932](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5932) |
-| `GeoM` | Geo Marker **?** | MapPin | [89-5827](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5827) |
-| `Location markers` | Location Marker | MapPin | [89-5894](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5894) |
-| `Next maneuver` | Maneuver Pin **?** | — | [89-5958](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5958) |
-| `Pre-order` | Pre-order Pin **?** | — | [89-5800](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5800) |
+| `GeoM` | MarkerGeo **?** | MapPin | [89-5827](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5827) |
+| `Location markers` | MarkerLocation | MapPin | [89-5894](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5894) |
+| `Next maneuver` | PinManeuver **?** | — | [89-5958](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5958) |
+| `Pre-order` | PinPreOrder **?** | — | [89-5800](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5800) |
 | `Road restriction` | Road Sign | — | [89-5913](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5913) |
-| `Road sign warning` | Road Sign Warning **?** | — | [89-5971](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5971) |
-| `Route Progress` | Route Progress **?** | Route Point Row | [89-5939](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5939) |
-| `Street/route badge` | Street Badge **?** | — | [89-5989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5989) |
-| `Surge` | Surge Badge | — | [89-5362](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5362) |
+| `Road sign warning` | SignRoadWarning **?** | — | [89-5971](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5971) |
+| `Route Progress` | ProgressRoute **?** | Route Point Row | [89-5939](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5939) |
+| `Street/route badge` | BadgeStreet **?** | — | [89-5989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5989) |
+| `Surge` | BadgeSurge | — | [89-5362](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5362) |
 | `legend` | Legend | — | [89-5329](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5329) |
-| `parking_badges` | Parking Badge | — | [89-5757](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5757) |
-| `pin_lane_directions` | Pin Lane Direction **?** | — | [89-5502](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5502) |
-| `pin_long_tail` | Pin Long Tail **?** | — | [89-5382](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5382) |
-| `pin_order` | Pin Order **?** | MapPin | [89-5773](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5773) |
-| `pin_round` | Pin Round **?** | MapPin | [89-5365](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5365) |
-| `pin_round` (второй) | Pin Round **?** дубль имени | MapPin | [89-5525](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5525) |
-| `pin_round_big` | Pin Round, size=big | MapPin | [89-5595](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5595) |
+| `parking_badges` | BadgeParking | — | [89-5757](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5757) |
+| `pin_lane_directions` | PinLaneDirection **?** | — | [89-5502](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5502) |
+| `pin_long_tail` | PinLongTail **?** | — | [89-5382](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5382) |
+| `pin_order` | PinOrder **?** | MapPin | [89-5773](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5773) |
+| `pin_round` | PinRound **?** | MapPin | [89-5365](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5365) |
+| `pin_round` (второй) | PinRound **?** дубль имени | MapPin | [89-5525](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5525) |
+| `pin_round_big` | PinRound, size=big | MapPin | [89-5595](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5595) |
 
 ### Rows
 
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
-| `ActiveOrderClientView` | Order Row **?** | — | [89-4949](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4949) |
-| `Booster Section` | Booster Row **?** | — | [280-830](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=280-830) |
-| `_parameters` | Parameters Row **?** | — | [89-4943](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4943) |
-| `address` | Address Row | — | [89-5059](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5059) |
-| `adresses/offer` | Address Row, type=offer | — | [89-5103](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5103) |
-| `adresses/order` | Address Row, type=order | — | [89-5109](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5109) |
-| `attention` | **не Banner Status** — 360×56, текст «2 кресла: 9–18 кг и 10–15 кг», это строка факта. **Info Row** | — | [89-5045](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5045) |
+| `ActiveOrderClientView` | OrderRow **?** | — | [89-4949](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4949) |
+| `Booster Section` | BoosterRow **?** | — | [280-830](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=280-830) |
+| `_parameters` | ParametersRow **?** | — | [89-4943](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4943) |
+| `address` | AddressRow | — | [89-5059](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5059) |
+| `adresses/offer` | AddressRow, type=offer | — | [89-5103](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5103) |
+| `adresses/order` | AddressRow, type=order | — | [89-5109](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5109) |
+| `attention` | **не Banner Status** — 360×56, текст «2 кресла: 9–18 кг и 10–15 кг», это строка факта. **InfoRow** | — | [89-5045](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5045) |
 | `avatar` | Avatar | Avatar | [89-4931](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4931) |
-| `booster` | Booster Row **?** | — | [89-4995](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4995) |
+| `booster` | BoosterRow **?** | — | [89-4995](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4995) |
 | `card` | Card **?** | — | [89-5118](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5118) |
-| `info` | Info Row **?** | — | [89-5053](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5053) |
+| `info` | InfoRow **?** | — | [89-5053](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5053) |
 | `line` | ListRow | ListRow | [89-5009](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5009) |
 | `options` | OptionRow | OptionRow | [89-4965](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4965) |
-| `price` | Price Row **?** | — | [89-4985](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4985) |
-| `reference point` | Reference Point **?** | — | [89-5048](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5048) |
+| `price` | PriceRow **?** | — | [89-4985](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4985) |
+| `reference point` | ReferencePoint **?** | — | [89-5048](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5048) |
 | `single line` | ListRow | ListRow | [89-5042](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5042) |
-| `subtitle` | Subtitle Row **?** | — | [89-5056](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5056) |
-| `suggest` | Suggestion Row **?** | — | [89-5002](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5002) |
-| `tarif` | Tariff Row | — | [89-4981](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4981) |
-| `time-distance` | Time and Distance Row **?** | — | [89-4998](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4998) |
+| `subtitle` | SubtitleRow **?** | — | [89-5056](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5056) |
+| `suggest` | SuggestionRow **?** | — | [89-5002](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5002) |
+| `tarif` | TariffRow | — | [89-4981](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4981) |
+| `time-distance` | TimeDistanceRow **?** | — | [89-4998](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4998) |
 
 ### System, Tabs
 
@@ -193,12 +196,12 @@ description: >
 | `Divider` | Divider | Divider | [194-3050](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=194-3050) |
 | `Notification` | **?** системное уведомление iOS | Alert iOS (System Elements) | [89-3868](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3868) |
 | `Tooltips` | Tooltip | — | [89-3874](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3874) |
-| `bottombar` | Bottom Bar | DockTabBar | [89-3899](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3899) |
+| `bottombar` | BottomBar | DockTabBar | [89-3899](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3899) |
 | `description` | Description **?** служебное | — | [89-3810](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3810) |
 | `keyboard/number` | Keyboard | Keyboard - iPhone | [89-3763](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3763) |
 | `keyboard/qwerty` | Keyboard | Keyboard - iPhone | [89-3812](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3812) |
-| `statusbar` | Status Bar | Status Bar iOS | [89-3876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3876) |
-| `Tab` (Tabs) | Tab | TabBar | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
+| `statusbar` | StatusBar | Status Bar iOS | [89-3876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3876) |
+| `Tab` (Tabs) | ChipSelect | TabBar | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
 | `Tabs` (два набора) | TabBar **?** два набора одного типа | TabBar | [89-5234](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5234) |
 | `Tabs` (второй) | TabBar **?** | TabBar | [89-5279](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5279) |
 
@@ -207,10 +210,10 @@ description: >
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
 | `alert` | **Dialog** (у него кнопки: Buttons=Set/Wide/Double wide/None) | Dialog | [89-3165](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3165) |
-| `push` | **Banner Status** **?** | Banner Status | [89-3230](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3230) |
-| `push/motivation` | Push Motivation **?** | — | [263-625](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=263-625) |
-| `StatusInfo` | **Banner Status** **?** | Banner Status | [89-3300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3300) |
-| `Demand` | Demand Widget | — | [89-3327](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3327) |
+| `push` | **BannerStatus** **?** | Banner Status | [89-3230](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3230) |
+| `push/motivation` | PushMotivation **?** | — | [263-625](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=263-625) |
+| `StatusInfo` | **BannerStatus** **?** | Banner Status | [89-3300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3300) |
+| `Demand` | WidgetDemand | — | [89-3327](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3327) |
 | `comment/order` | Comment | — | [89-3272](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3272) |
 | `instruction/rounded` | Instruction | — | [89-3249](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3249) |
 | `progress` | Progress **?** | — | [89-3316](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3316) |
@@ -220,9 +223,9 @@ description: >
 
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
-| `.ButtonText` | Button (внутренний мастер) | Button | [550-520](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=550-520) |
-| `.ButtonIconFloating` | Button Floating (внутренний) | Button Floating | [551-118](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=551-118) |
-| `.ButtonTextFloating` | Button Floating (внутренний) | Button Floating | [564-4159](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=564-4159) |
+| `.ButtonText` | ButtonText (внутренний мастер) | Button | [550-520](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=550-520) |
+| `.ButtonIconFloating` | ButtonIconFloating (внутренний) | Button Floating | [551-118](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=551-118) |
+| `.ButtonTextFloating` | ButtonTextFloating (внутренний) | Button Floating | [564-4159](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=564-4159) |
 | `Checkbox` | Checkbox | — | [89-3071](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3071) |
 | `Spinner` | Spinner | Spinner | [709-186](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=709-186) |
 | `.Spinner/Arc` | Spinner (внутренний слой) | `.Spinner/Arc` | [709-77](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=709-77) |
@@ -235,9 +238,9 @@ description: >
 | `Tag` | Tag | — | [89-4205](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4205) |
 | `Comment` | Comment | — | [89-3277](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3277) |
 | `Driver Arrow` | Driver Arrow | — | [863-2300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=863-2300) |
-| `ArrowLane` | **Lane Arrow** (как страница) | — | [89-5487](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5487) |
-| `IconManeuver` | **Maneuver Icon** **?** | — | [1037-2600](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1037-2600) |
-| `TagMotivation` | Tag Motivation **?** | — | [1048-18989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1048-18989) |
+| `ArrowLane` | ArrowLane | — | [89-5487](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5487) |
+| `IconManeuver` | IconManeuver | — | [1037-2600](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1037-2600) |
+| `TagMotivation` | TagMotivation **?** | — | [1048-18989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1048-18989) |
 | `.Proto/Search Field · состояния` | служебный прототип | Search Field | [464-491](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=464-491) |
 | `.Tab · прототип` | служебный прототип | Tab | [465-512](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=465-512) |
 
@@ -257,11 +260,12 @@ description: >
 3. **`duplicate-names`** — Дубли имён в файле: два `Tabs` (89:5234, 89:5279), два `pin_round` (89:5365, 89:5525) — какие схлопываются в оси
 4. **`pin-naming`** — Группа пинов: `GeoM`, `Next maneuver`, `Pre-order`, `Road sign warning`, `Street/route badge`, `pin_lane_directions`, `pin_long_tail`, `pin_order`, `Hexagon`, `Driver` — как имя Pin + ось (PD/разбор)
 5. **`three-progresses`** — `progress`, `Route Progress`, `Demand` — три разных прогресса, роль каждого
-6. **`row-naming`** — Строки без партнёра у Rider: `info`, `subtitle`, `suggest`, `price`, `card`, `reference point`, `time-distance`, `balance`, `booster`, `_parameters`, `Booster Section`, `ActiveOrderClientView`
+6. **`row-naming`** — Строки без партнёра у Rider: `info`, `subtitle`, `suggest`, `price`, `card`, `reference point`, `time-distance`, `booster`, `_parameters`, `Booster Section`, `ActiveOrderClientView`
 7. **`card-naming`** — `review` — Review Card или другое
 8. **`control-naming`** — `selector` (Buttons и Headers), `set`, `_counter`, `done`, `amount`, `bar/slider`, `fab/zoom`, `Selection Control` — какой тип по поведению
 9. **`header-naming`** — `order`, `story`, `selector` (Headers) — самостоятельные компоненты или оси NavBar
-10. **`motivation-naming`** — `push/motivation`, `IconManeuver`, `TagMotivation` — семейство Motivation и его имена
+10. **`motivation-naming`** — `push/motivation`, `TagMotivation` — семейство Motivation и его имена
+11. **`rider-names`** — Имена библиотеки Rider не по формуле или с пробелами (`Search Field`, `Button Floating`, `Banner Status`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта
 
 ## 6. Связи с другими гайдами
 
@@ -285,6 +289,14 @@ description: >
 
 ## 8. Changelog
 
+- **1.1.0** — 2026-12-28. Имена колонки «По стандартам» приведены к формуле
+  `naming-conventions.md` §4: роль первой, без пробелов; у строк с `?` —
+  только написание, вопросы остались. Решение arturuxui 2026-12-28: «Надо
+  делать по формуле и правилам (включая, "роль стоит первой"), убирая
+  пробелы в том числе». `balance` — ActionBarItem, снят с `row-naming`;
+  `IconManeuver` принят и снят с `motivation-naming`. Кнопки и `Tab` — по
+  принятым аудитам #498 и #504: `ButtonText`, `ButtonTextFloating`,
+  `ButtonIconFloating`, `ChipSelect`. Новый вопрос `rider-names`.
 - **1.0.0** — 2026-12-25. Реестр создан: 114 строк файла Driver
   Components сверены с Rider Components и стандартами именования;
   «сейчас → по стандартам», 10 пунктов `pendingDecisions`.
