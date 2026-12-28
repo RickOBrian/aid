@@ -1,0 +1,57 @@
+{
+  "id": "token-colors-semantic-bg-positive-special-secondary-2026-12-28",
+  "type": "token",
+  "changeType": "added",
+  "artifact": "Colors/Semantic",
+  "collectionName": "driver-colors-semantic",
+  "product": "driver",
+  "taskKey": "AID-LU-25",
+  "issue": 487,
+  "changeSummary": "Предложены Bg/Positive Secondary и Bg/Special Secondary — бледные подложки под цветную иконку (деньги и карта в макетах Order History). Сейчас макеты берут для этого Buttons/Positive Disabled и Bg/Search Area — токены другого назначения. Значения те же, имена по образцу Bg/Accent Secondary. Прежние токены не меняются. Переменные в Figma ещё не созданы.",
+  "currentVersion": "1.18.0",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "type": "minor",
+    "changes": [
+      {
+        "kind": "added",
+        "description": "Добавлены переменные Bg/Positive Secondary и Bg/Special Secondary — бледные подложки под цветную иконку.",
+        "details": "Bg/Positive Secondary (scope: Frame, Shape)\n#EDF5F0 (Day)\n#373D39 (Night)\n\nBg/Special Secondary (scope: Frame, Shape)\n#0056F5 12% (Day)\n#0056F5 20% (Night)"
+      }
+    ]
+  },
+  "addedTokens": [
+    "Bg · Positive Secondary",
+    "Bg · Special Secondary"
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-28",
+      "by": "дизайнер frank.daniil, комментарий Figma 2059456577",
+      "quote": "для некоторых иконок есть конкретные цвета: деньги - зеленый, карта - синий",
+      "about": "Макеты New Driver DEV XddnBR2XdC4l5HX7pPzTxF: деньги 6916:46562, карта 10889:147738"
+    },
+    {
+      "date": "2026-12-28",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "Да, берём",
+      "about": "Берём имена Bg/Positive Secondary и Bg/Special Secondary?"
+    }
+  ],
+  "contrast": {
+    "method": "WCAG 1.4.11, порог 3:1, день/ночь; полупрозрачная подложка — поверх Bg/Primary",
+    "Icons/Positive на Bg/Positive Secondary": "2.63/3.81",
+    "Icons/Special Pale на Bg/Special Secondary": "2.61/4.52",
+    "note": "Днём ниже 3:1 (should). Отход или другая иконка решается в компоненте, который возьмёт эти токены"
+  },
+  "openQuestions": [
+    "Круг 80 с бледной подложкой в макетах — IconSurface другого размера или отдельный элемент? Хозяин — дизайнер; на имена и значения токенов не влияет"
+  ],
+  "relatedTokenChanges": [],
+  "figmaTokenSource": "https://www.figma.com/design/ouP1hUC4YjVRpfgdvzy3FA/",
+  "sourcePath": "pages/aid-portal/data.ts",
+  "status": "pending",
+  "created": "2026-12-28",
+  "author": "arturuxui"
+}
