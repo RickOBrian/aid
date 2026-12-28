@@ -28,7 +28,7 @@
   "proposal": {
     "componentName": "TagMotivation",
     "codeName": "TagMotivation",
-    "nameStatus": "принято Standards 02.11",
+    "nameStatus": "принято Standards 02.11; в реестре имён 1.0.0 (#837, 25.12) для 1048:18989 — ждёт решения PD, motivation-naming",
     "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Motivation 89:5998; аудит — Archive 1049:3738; сборка 1048:18989",
     "tokensRequired": [
       "Texts/Primary Inverted",
@@ -76,7 +76,7 @@
     ],
     "a11y": {
       "icon": "декоративная: aria-hidden / accessibilityHidden / contentDescription=null",
-      "label": "значение словами, не символом U+2212: «минус 12 баллов мотивации»",
+      "label": "значение словами, не символом U+2212: «минус 12 баллов мотивации»; чтение значения 0 («без штрафа») не решено — RickOBrian/aid#810 п.3–4",
       "inParent": "внутри кнопки входит в доступное имя родителя: «<подпись кнопки>, минус 12 баллов мотивации»; отдельным элементом фокуса не становится",
       "status": "рабочее решение Standards 02.11"
     },
@@ -186,7 +186,8 @@
       "date": "2026-12-28",
       "by": "arturuxui, в чате Button Motivation",
       "quote": "Да, всё",
-      "about": "Правки гайда (Secondary — только на floating), push и PR без ожидания ответов #810; ответы #810 — до readyfordev"
+      "about": "Правки гайда (Secondary — только на floating), push и PR без ожидания ответов #810; ответы #810 — до readyfordev",
+      "replaces": "2026-12-22, часть «отдельным PR вместе с ответами #810»: тон Secondary остаётся"
     }
   ]
 }
