@@ -161,7 +161,7 @@
       "current": "Tab",
       "figmaId": "89:5270",
       "decided": true,
-      "standard": "ChipSelect",
+      "standard": "Chip",
       "rider": "Chip"
     },
     {
@@ -874,7 +874,7 @@
       "current": ".Tab · прототип",
       "figmaId": "465:512",
       "decided": true,
-      "standard": "ChipSelect",
+      "standard": "Chip",
       "rider": "Chip",
       "why": "служебный прототип сборки"
     }

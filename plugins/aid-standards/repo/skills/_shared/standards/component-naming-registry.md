@@ -201,7 +201,7 @@ description: >
 | `keyboard/number` | Keyboard | Keyboard - iPhone | [89-3763](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3763) |
 | `keyboard/qwerty` | Keyboard | Keyboard - iPhone | [89-3812](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3812) |
 | `statusbar` | StatusBar | Status Bar iOS | [89-3876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3876) |
-| `Tab` (Tabs) | ChipSelect | Chip | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
+| `Tab` (Tabs) | Chip | Chip | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
 | `Tabs` (два набора) | TabBar **?** два набора одного типа | TabBar | [89-5234](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5234) |
 | `Tabs` (второй) | TabBar **?** | TabBar | [89-5279](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5279) |
 
@@ -294,9 +294,10 @@ description: >
   только написание, вопросы остались. Решение arturuxui 2026-12-28: «Надо
   делать по формуле и правилам (включая, "роль стоит первой"), убирая
   пробелы в том числе». `balance` — ActionBarItem, снят с `row-naming`;
-  `IconManeuver` принят и снят с `motivation-naming`. Кнопки и `Tab` — по
-  принятым аудитам #498 и #504: `ButtonText`, `ButtonTextFloating`,
-  `ButtonIconFloating`, `ChipSelect`. Новый вопрос `rider-names`.
+  `IconManeuver` принят и снят с `motivation-naming`. Кнопки — по
+  принятому аудиту #498: `ButtonText`, `ButtonTextFloating`,
+  `ButtonIconFloating`. `Tab` — Chip, как в Rider (arturuxui
+  2026-12-28), вместо `ChipSelect` из аудита #504. Новый вопрос `rider-names`.
   Колонка Rider сверена с файлом 2026-12-28: `Location markers` — это
   My Location, `Tab` — Chip, у `bottombar` аналога нет.
 - **1.0.0** — 2026-12-25. Реестр создан: 114 строк файла Driver
