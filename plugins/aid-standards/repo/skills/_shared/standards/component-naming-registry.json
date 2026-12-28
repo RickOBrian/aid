@@ -595,7 +595,7 @@
       "current": "done",
       "figmaId": "89:2903",
       "decided": false,
-      "standard": "Button",
+      "standard": "ButtonText",
       "rider": null,
       "pendingDecision": "control-naming"
     },
@@ -882,7 +882,7 @@
   "pendingDecisions": [
     {
       "id": "push-vs-statusinfo",
-      "question": "`push` (89:3230) и `StatusInfo` (89:3300) — один тип (Banner Status) или два? Если два — как различить по поведению"
+      "question": "`push` (89:3230) и `StatusInfo` (89:3300) — один тип (BannerStatus) или два? Если два — как различить по поведению"
     },
     {
       "id": "system-notification",
@@ -906,7 +906,7 @@
     },
     {
       "id": "card-naming",
-      "question": "`review` — Review Card или другое"
+      "question": "`review` — CardReview или другое"
     },
     {
       "id": "control-naming",
@@ -922,7 +922,7 @@
     },
     {
       "id": "rider-names",
-      "question": "Имена библиотеки Rider не по формуле или с пробелами (`Button`, `Button Floating`, `Search Field`, `Banner Status`, `My Location`, `MapPin`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта"
+      "question": "Имена библиотеки Rider не по формуле или с пробелами (`Button`, `Button Floating`, `Search Field`, `Banner Status`, `My Location`, `MapPin`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`, `Status Bar iOS`, `Keyboard - iPhone`): переименовать в Rider или оставить как исключение продукта"
     }
   ],
   "rules": [

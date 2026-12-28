@@ -111,13 +111,13 @@ description: >
 
 | Сейчас | По стандартам | Rider | Ссылка |
 |---|---|---|---|
-| `Selection Control` | Checkbox или Radio Button **?** | — | [89-2915](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2915) |
+| `Selection Control` | Checkbox или Radio **?** | — | [89-2915](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2915) |
 | `amount` | FieldText (price) **?** | — | [89-2910](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2910) |
 | `balance` | ActionBarItem (в коде — `ActionBar.Item`) | — | [89-2876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2876) |
 | `bar/button` | ActionBar | — | [89-2891](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2891) |
-| `bar/slider` | Slide Control **?** | — | [89-2930](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2930) |
+| `bar/slider` | SlideControl **?** | — | [89-2930](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2930) |
 | `counter` | Counter | — | [89-2873](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2873) |
-| `done` | Button (done) **?** | — | [89-2903](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2903) |
+| `done` | ButtonText (done) **?** | — | [89-2903](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-2903) |
 | `switch` | Switch | Switch | [89-3083](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3083) |
 
 ### Dialogues, Fields
@@ -135,7 +135,7 @@ description: >
 | `center` | NavBar | NavBar | [89-4261](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4261) |
 | `navigation` | NavBar, route=on | NavBar | [89-4571](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4571) |
 | `order` | NavBar, order state **?** | — | [89-4589](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4589) |
-| `selector` | Calendar или Date Selector **?** | — | [89-4445](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4445) |
+| `selector` | Calendar или DateSelector **?** | — | [89-4445](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4445) |
 | `small` | NavBar, size=small | NavBar | [89-4340](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4340) |
 | `story` | StoryBar **?** | — | [89-4601](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4601) |
 
@@ -255,17 +255,17 @@ description: >
 Не решается кабинетом. Id — поле `pendingDecision` строки в
 `component-naming-registry.json`.
 
-1. **`push-vs-statusinfo`** — `push` (89:3230) и `StatusInfo` (89:3300) — один тип (Banner Status) или два? Если два — как различить по поведению
+1. **`push-vs-statusinfo`** — `push` (89:3230) и `StatusInfo` (89:3300) — один тип (BannerStatus) или два? Если два — как различить по поведению
 2. **`system-notification`** — `Notification` (89:3868) — имя для системного уведомления iOS или убрать
 3. **`duplicate-names`** — Дубли имён в файле: два `Tabs` (89:5234, 89:5279), два `pin_round` (89:5365, 89:5525) — какие схлопываются в оси
 4. **`pin-naming`** — Группа пинов: `GeoM`, `Next maneuver`, `Pre-order`, `Road sign warning`, `Street/route badge`, `pin_lane_directions`, `pin_long_tail`, `pin_order`, `Hexagon`, `Driver` — как имя Pin + ось (PD/разбор)
 5. **`three-progresses`** — `progress`, `Route Progress`, `Demand` — три разных прогресса, роль каждого
 6. **`row-naming`** — Строки без партнёра у Rider: `info`, `subtitle`, `suggest`, `price`, `card`, `reference point`, `time-distance`, `booster`, `_parameters`, `Booster Section`, `ActiveOrderClientView`
-7. **`card-naming`** — `review` — Review Card или другое
+7. **`card-naming`** — `review` — CardReview или другое
 8. **`control-naming`** — `selector` (Buttons и Headers), `set`, `_counter`, `done`, `amount`, `bar/slider`, `fab/zoom`, `Selection Control` — какой тип по поведению
 9. **`header-naming`** — `order`, `story`, `selector` (Headers) — самостоятельные компоненты или оси NavBar
 10. **`motivation-naming`** — `push/motivation`, `TagMotivation` — семейство Motivation и его имена
-11. **`rider-names`** — Имена библиотеки Rider не по формуле или с пробелами (`Button`, `Button Floating`, `Search Field`, `Banner Status`, `My Location`, `MapPin`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта
+11. **`rider-names`** — Имена библиотеки Rider не по формуле или с пробелами (`Button`, `Button Floating`, `Search Field`, `Banner Status`, `My Location`, `MapPin`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`, `Status Bar iOS`, `Keyboard - iPhone`): переименовать в Rider или оставить как исключение продукта
 
 ## 6. Связи с другими гайдами
 
