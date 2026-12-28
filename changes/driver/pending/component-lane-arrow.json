@@ -98,7 +98,7 @@
       "Замена INSTANCE_SWAP не меняет размер вложенного экземпляра — ширина задана осью Width",
       "Прозрачность неактивной стрелки в библиотеке Driver Icons — 50 % (Color 2): контраст к Buttons/Primary день 4,68:1, ночь 2,85:1 (< 3:1). Решать в библиотеке иконок: 54 % дали бы 5,19:1 и 3,15:1. Запись об отходе — changes/driver/pending/component-deviation-lane-arrow-dimmed-contrast.json (точки lane_dots_* 30 %: день 2,63:1, ночь 1,79:1)",
       "В библиотеке Driver Icons (AwRpEGfyeNjRbZP8KGG1wy, пейдж Icons) 36 мастеров lane_* отражены по горизонтали на холсте (transform −1): в библиотеке рисунок верный, а экземпляр отражения не получает и выходит зеркальным. Проверено чтением файла 2026-12-21. Рисунок не совпадает с именем у 34: lane_left_0, _1; lane_left_forward_0_0, _0_1, _1_1; lane_left_forward_right_1_0_0; lane_sharply_left_0, _1; lane_sharply_left_forward (4); lane_right_sharply_right (4); lane_right_with_left_turn_0, _1; lane_slightly_right_right (4); lane_slightly_right_sharply_right (4); lane_slightly_left_right (4); lane_slightly_left_sharply_right_0_0, _0_1, _1_0; lane_slightly_left_slightly_right_0_1. Ещё у двух (lane_slightly_left_slightly_right_0_0, _1_1) фигура симметрична. Не та яркость: lane_right_sharply_right_0_0 — в полную силу, lane_slightly_left_right_1_1 — приглушена. Исправлено и опубликовано 2026-12-21 — Icons/Wilhelm 1.1.1 (PR #812); экземпляры в файле компонентов проверены",
-      "Нет иконок lane_left_forward_right с двумя активными направлениями (0_1_1, 1_0_1, 1_1_0) — нужны ли, вопрос Product Logic",
+      "Нет иконок lane_left_forward_right с двумя активными направлениями (0_1_1, 1_0_1, 1_1_0) — пока не нужны (arturuxui 2026-12-24, #814 п. 3)",
       "Окраска маской допустима: цвет иконки — Icons/Primary Inverted на слое color, scope SHAPE_FILL; component-standards §9 способ окраски не ограничивает (рабочий ответ Standards 2026-12-21). ds-component-check D17 слой color не видит — пробел проверки, ведёт Standards"
     ]
   },
@@ -272,6 +272,30 @@
       "about": "Иконки по умолчанию в ArrowLane не менять"
     },
     {
+      "date": "2026-12-24",
+      "by": "arturuxui, в чате задачи",
+      "quote": "Для этого есть иконки в Driver Icons",
+      "about": "#814 п. 1: нерекомендуемая полоса — иконки с окончанием _0, другой значок не нужен"
+    },
+    {
+      "date": "2026-12-24",
+      "by": "arturuxui, в чате задачи",
+      "quote": "если в мастере 7, то давай делать 7",
+      "about": "#814 п. 2: формального ограничения нет, в компоненте закладываем до 7 полос"
+    },
+    {
+      "date": "2026-12-24",
+      "by": "arturuxui, в чате задачи",
+      "quote": "пока такого нет. Если понадобится, мы добавим",
+      "about": "#814 п. 3: lane_left_forward_right с двумя активными направлениями пока не нужен"
+    },
+    {
+      "date": "2026-12-24",
+      "by": "arturuxui, в чате задачи",
+      "quote": "Видимо, пока нет",
+      "about": "#814 п. 5: lane_dots_* и lane_non_information не приглушаем"
+    },
+    {
       "date": "2026-12-28",
       "by": "arturuxui, в чате Switch, передано через Designer · Rework",
       "quote": "надо будет при переработке каждого компонента делать так, чтобы старый переносился в архив, а новый бы занимал самостоятельную страницу",
@@ -285,7 +309,6 @@
     }
   ],
   "openQuestions": [
-    "Допущения по логике: Product Logic 2026-12-21 — записей о полосах и манёврах в базе нет. Подтвердить у продакта Driver или PD (issue #814): приглушение нерекомендуемой полосы без другого значка; число полос и рекомендуемых полос; нужен ли lane_left_forward_right с двумя активными направлениями; lane_dots_* и lane_non_information без приглушения — до readyfordev, блок 5, узел 1004:2636",
     "Доступность (issue #814, п. 4), открыт на 2026-12-25: озвучивает ли направление словами сам пин (pin_lane_directions) или плашка манёвра (Next maneuver) и скрыты ли стрелки от скринридера. Спросить у продакта Driver; до ответа поле accessibility и строка «Доступность» блока 5 (узел 1004:2636) — допущение"
   ],
   "relatedDeviations": [
