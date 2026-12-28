@@ -26,9 +26,10 @@ const CONFIG = {
     { re: '\\((sergej|PD)[ ,]', why: 'пометка решения вне блока 8? (поздние решения PD)' },
   ],
   // Иконка красится только группой иконок (правило arturuxui 2026-12-01, component-standards §9):
-  // Driver — Icons/*, Rider — Icon/*. Слой цвета иконки — «🎨 Color» (Driver Icons).
+  // Driver — Icons/*, Rider — Icon/*. Слой цвета иконки — «🎨 Color» (Driver Icons) или
+  // «color» над маской (окраска маской, component-standards §9; Lane Arrow #813).
   ICON_COLOR_PREFIXES: ['Icons/', 'Icon/'],
-  ICON_COLOR_LAYER: '🎨 ?Color',
+  ICON_COLOR_LAYER: '🎨 ?colou?r|^colou?r$', // «🎨 Color 1» и т.п. — где угодно; «color» — только над маской
   CAP: 15,                         // примеров на правило в выводе
 };
 
@@ -112,7 +113,8 @@ function topOf(n) { let p = n; while (p.parent && p.parent.type !== 'PAGE') p = 
 // ближайший блок по имени фрейма «4. Сборка», иначе секция
 function blockOf(n) { let p = n.parent; while (p && p.type !== 'PAGE') { if (/^\d{1,2}\. /.test(p.name)) return (topOf(p).name.slice(0, 24) + ' › ' + p.name).slice(0, 50); p = p.parent; } return topOf(n).name.slice(0, 30); }
 // блок — самый внешний нумерованный предок: «3. Пункт» в блоке 8 — блок 8, «8. Пункт» в блоке 5 — блок 5
-function inBlock8(n) { let outer = ''; for (let p = n.parent; p && p.type !== 'PAGE'; p = p.parent) if (/^\d{1,2}\. /.test(p.name)) outer = p.name; return /^8\. /.test(outer); }
+function inBlock(n, k) { let outer = ''; for (let p = n.parent; p && p.type !== 'PAGE'; p = p.parent) if (/^\d{1,2}\. /.test(p.name)) outer = p.name; return parseInt(outer, 10) === k; }
+function inBlock8(n) { return inBlock(n, 8); }
 function inAudit(n) { return auditSections.includes(topOf(n)); }
 
 const masters = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })
@@ -295,7 +297,8 @@ let tagMarkers = 0; const exampleTexts = new Map(); const usage = new Map();
 const localMasterIds = new Set(masters.flatMap(m => m.type === 'COMPONENT_SET' ? [m.id, ...m.children.map(c => c.id)] : [m.id]));
 for (const i of allInsts) {
   const mc = await i.getMainComponentAsync();
-  if (!mc) { if (isTop(i)) add('D13', topOf(i).name.slice(0, 30), i, 'экземпляр без мастера', 'примеры — живые экземпляры мастеров (§3.8 п.3)'); continue; }
+  // аудит снимает экраны как есть — там потерянный мастер только предупреждение
+  if (!mc) { if (isTop(i)) add('D13', topOf(i).name.slice(0, 30), i, 'экземпляр без мастера', 'примеры — живые экземпляры мастеров (§3.8 п.3)', mode === 'audit' ? 'warn' : 'error'); continue; }
   const owner = mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc;
   usage.set(owner.name, (usage.get(owner.name) || 0) + 1);
   if (/TagMarker/.test(owner.name)) tagMarkers++;
@@ -332,9 +335,12 @@ out.inventory.exampleTexts = [...exampleTexts.entries()].sort((a, b) => b[1] - a
   const have = [...new Set(nums)].sort((a, b) => a - b);
   out.inventory.blocks = have;
   if (have.length) {
-    const miss = want.filter(x => !have.includes(x)), extra = have.filter(x => !want.includes(x));
+    // сборка: 0 — обложка (§3.8 п.4), не блок гайда; есть — норма, нет — предупреждение
+    const coverOk = mode !== 'audit';
+    const miss = want.filter(x => !have.includes(x)), extra = have.filter(x => !want.includes(x) && !(coverOk && x === 0));
     if (miss.length || extra.length) add('D15', 'блоки', page, `блоки ${have.join(',')}; нет ${miss.join(',') || '—'}, лишние ${extra.join(',') || '—'}`,
-      mode === 'audit' ? 'аудит — блоки 0–8 по §3.1 п.4 (1 — дерево компонентов)' : 'сборка — 1–8, 10, 11 по §3.8 п.4; 9 — секция Changelog');
+      mode === 'audit' ? 'аудит — блоки 0–8 по §3.1 п.4 (1 — дерево компонентов)' : 'сборка — 0 обложка, 1–8, 10, 11 по §3.8 п.4; 9 — секция Changelog');
+    if (coverOk && !have.includes(0)) add('D15', 'блоки', page, 'нет обложки «0. …»', 'сборка — блок 0 «Обложка»: компонент, задача, тип, версия, ссылка на аудит (§3.8 п.4)', 'warn');
   } else add('D15', 'блоки', page, 'не найдено фреймов блоков «N. Имя»', 'блоки по таблице протокола', 'warn');
 }
 
@@ -354,6 +360,8 @@ for (const t of texts) {
       const ownAudit = mode === 'construction' && cleanName(pg.name) === 'Archive' && target.type === 'SECTION' &&
         isOwnAuditName(target.name) && (!AUDIT_SECTION || target.id === AUDIT_SECTION);
       if (ownAudit) continue;
+      // блок 11 «Соответствие для замены» ссылается на старые мастера — это его назначение (§3.8 п.4, §3.9)
+      if (inBlock(t, 11)) { let q = target; while (q && q.type !== 'COMPONENT' && q.type !== 'COMPONENT_SET' && q.type !== 'PAGE') q = q.parent; if (q && q.type !== 'PAGE') continue; }
       // чужой аудит — и сам узел, и любой слайд внутри него, и пейдж аудита
       let insideAudit = false;
       for (let q = target; q; q = q.parent) if (/ · audit( · \d{4}-\d{2}-\d{2})?$/.test(cleanName(q.name || ''))) { insideAudit = true; break; }
@@ -390,7 +398,16 @@ for (const mm of masters.filter(m => !inAudit(m) || mode === 'audit').slice(0, 4
 
 // ── D17 цвет иконки: только переменные иконок ──────────────────────────
 // Смотрим и внутрь экземпляров: цвет иконки в мастере — переопределение слоя «🎨 Color».
-const ICON_LAYER = new RegExp(CONFIG.ICON_COLOR_LAYER);
+const ICON_LAYER = new RegExp(CONFIG.ICON_COLOR_LAYER, 'i');
+// «color» без 🎨 — слой цвета иконки, только если он над маской того же родителя (маска режет слои выше себя);
+// иначе это может быть фон
+const isIconLayer = n => {
+  if (!ICON_LAYER.test(n.name)) return false;
+  if (/🎨/.test(n.name)) return true;
+  const sib = n.parent && 'children' in n.parent ? n.parent.children : [];
+  const at = sib.indexOf(n);
+  return sib.some((c, i) => i < at && c.isMask);
+};
 const varCache = new Map();
 async function varOf(id) {
   if (!varCache.has(id)) { let v = null; try { v = await figma.variables.getVariableByIdAsync(id); } catch (e) {} varCache.set(id, v); }
@@ -400,13 +417,13 @@ for (const mm of masters) {
   if (mode !== 'construction' || inAudit(mm)) continue;
   const icons = mm.findAll(n => {
     if (!n.visible) return false;
-    if (ICON_LAYER.test(n.name)) return true;
+    if (isIconLayer(n)) return true;
     if (n.type !== 'VECTOR' && n.type !== 'BOOLEAN_OPERATION') return false;
     for (let p = n.parent; p && p !== mm; p = p.parent) if (p.type === 'INSTANCE') return true;
     return false;
   });
   for (const n of icons) {
-    const strict = ICON_LAYER.test(n.name);
+    const strict = isIconLayer(n);
     for (const key of ['fills', 'strokes']) {
       const arr = n[key];
       if (!Array.isArray(arr)) continue;

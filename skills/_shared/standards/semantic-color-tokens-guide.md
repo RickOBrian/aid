@@ -2,7 +2,7 @@
 destination: skills/_shared/standards/
 name: semantic-color-tokens-guide
 metadata:
-  version: "1.5.4"
+  version: "1.5.5"
   machineFile: semantic-color-tokens.json
   kind: standard
   platforms: [web, ios, android]
@@ -18,7 +18,7 @@ description: >
 
 # Semantic Color Tokens
 
-> Статус: Draft · v1.5.4 · обновлено 2026-10-08
+> Статус: Draft · v1.5.5 · обновлено 2026-12-24
 
 <style>
 /* ================================================================
@@ -154,6 +154,7 @@ Governance-правила — в `token-rules.md`.
 ## 1. Принцип
 
 Semantic-токен ссылается на Core Color Token — не хранит HEX напрямую.
+Временное исключение — цвета Driver: `token-rules.md`, раздел 3.
 
 <div class="arch-diagram">
   <div class="arch-diagram__row">
@@ -474,6 +475,8 @@ bg-accent-product-marketplace-main
 
 ## 14. Changelog
 
+- **1.5.5** — 2026-12-24. Ссылка на временное исключение для
+  цветов Driver (`token-rules.md`, раздел 3); правило прежнее.
 - **1.5.4** — 2026-10-08. Устранены противоречия (AID-2): §1 — пример назначения
   `brand` заменён на существующую группу `accent`; §2 — в порядок частей имени
   добавлены имя внутри подгруппы и уровень иерархии, которые уже были в примере;

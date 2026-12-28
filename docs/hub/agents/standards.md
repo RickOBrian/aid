@@ -103,3 +103,20 @@ Standards.
   применяет, не переписывает. Отход от них и новое общее правило —
   только через Standards.
 - **Старшинство** — ниже Standards: при споре решает Standards, дальше PD.
+
+## Куда с запросом: Standards или Standards · Persefona
+
+Standards и Standards · Persefona — разные зоны, не два адреса одной.
+Чат с вопросом по стандартам выбирает адрес по предмету запроса:
+
+| Предмет запроса | Адрес |
+|---|---|
+| Компонент, токен, иконка, стиль Rider и Driver; версия, changelog, release-gate; отчёт `ds-component-check`, «соответствует»; гейты `skills/_shared/`, реестр, `products/` | Standards |
+| Отклонение от общего стандарта AID, новое общее правило | Standards |
+| Kit Persefona: токены, компоненты, библиотека, их приёмка (в том числе через `ds-acceptance-request`); работа Designer · Persefona, Designer · Persefona · <задача>, Developer · Persefona | Standards · Persefona |
+| Только служебное оформление страницы или файла: `persefona-figma-pages`, `persefona-figma-lint`, `HeaderPage`, секции, Cover, витрина; страницы Presentbook | Standards · Persefona |
+| Смешанный: пейдж аудита или сборки компонента **Rider или Driver** (компонент внутри и оформление вокруг), приёмка через `ds-acceptance-request` | Standards — один адрес; вопросы оформления он сам передаёт Standards · Persefona и включает её ответ в вердикт |
+| Спор двух чатов, неясно, чья зона | Standards, дальше PD |
+
+Ошибся адресом — получатель не отвечает по существу, а пересылает запрос
+по таблице и сообщает отправителю, куда.

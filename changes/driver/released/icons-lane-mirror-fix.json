@@ -84,7 +84,6 @@
     }
   ],
   "openQuestions": [
-    "Presentbook: обновить SVG lane_right_sharply_right_0_0 и lane_slightly_left_right_1_1 (яркость), ic_maneuver_roundabout_lefthand_left_45_light и ic_maneuver_roundabout_lefthand_left_135_light (рисунки).",
     "Спросить разработчиков, как приложение выбирает две иконки левостороннего кольца: если перестановка учтена в коде, её нужно убрать вместе с обновлением иконок."
   ],
   "status": "released",
