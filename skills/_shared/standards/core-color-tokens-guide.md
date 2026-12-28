@@ -2,7 +2,7 @@
 destination: skills/_shared/standards/
 name: core-color-tokens-guide
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
   kind: standard
   platforms: [web, ios, android]
   owner: design-system-team
@@ -13,7 +13,7 @@ description: >
 
 # Core Color Tokens — Архитектурный гайд
 
-> Статус: Draft · v1.2.2 · обновлено 2026-12-24
+> Статус: Draft · v1.2.3 · обновлено 2026-12-25
 
 ---
 
@@ -30,7 +30,7 @@ Core Color Tokens — это базовый уровень цветовой си
 Это просто палитры.
 
 Семантические токены не ссылаются на HEX напрямую — только на Core
-(временное исключение — цвета Driver: `token-rules.md`, раздел 3).
+(временное исключение — продукт без `Colors/Core`: `token-rules.md`, раздел 3).
 Изменить HEX нужно ровно в одном месте — в Core — и все семантические алиасы
 обновятся автоматически.
 
@@ -309,6 +309,8 @@ Core Color Tokens живут в отдельной Figma-коллекции `cor
 
 ## 11. Changelog
 
+- **1.2.3** — 2026-12-25. Временное исключение — для любого продукта без
+  `Colors/Core`, не только Driver (`token-rules.md`, раздел 3).
 - **1.2.2** — 2026-12-24. Ссылка на временное исключение для
   цветов Driver (`token-rules.md`, раздел 3); правило прежнее.
 - **1.2.1** — 2026-09-20. guide-lint: нормализация формы.
