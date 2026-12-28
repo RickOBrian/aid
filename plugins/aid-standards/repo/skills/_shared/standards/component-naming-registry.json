@@ -758,7 +758,7 @@
       "figmaId": "709:77",
       "decided": true,
       "standard": "Spinner",
-      "rider": "Spinner",
+      "rider": ".Spinner/Arc",
       "why": "внутренний слой"
     },
     {
