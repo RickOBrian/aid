@@ -79,7 +79,7 @@
       "current": "way_progress",
       "figmaId": "89:3291",
       "decided": true,
-      "standard": "Time and Distance",
+      "standard": "WidgetTimeDistance",
       "rider": null,
       "why": "328×48, текст «01:13:35 / 46 км / 1 ч. 16 мин.» — счётчик, не Route Progress"
     },
@@ -133,7 +133,8 @@
       "figmaId": "89:3899",
       "decided": true,
       "standard": "BottomBar",
-      "rider": "DockTabBar"
+      "rider": null,
+      "why": "системная панель навигации Android (назад, домой, недавние), не навигация приложения: DockTabBar в Rider — другой тип"
     },
     {
       "current": "keyboard/number",
@@ -161,7 +162,7 @@
       "figmaId": "89:5270",
       "decided": true,
       "standard": "ChipSelect",
-      "rider": "TabBar"
+      "rider": "Chip"
     },
     {
       "current": "Tabs",
@@ -216,7 +217,8 @@
       "figmaId": "89:5894",
       "decided": true,
       "standard": "MarkerLocation",
-      "rider": "MapPin"
+      "rider": "My Location",
+      "why": "точка на карте: где находится пользователь; в Rider — набор My Location 115:13, а не MapPin"
     },
     {
       "current": "Next maneuver",
@@ -238,7 +240,7 @@
       "current": "Road restriction",
       "figmaId": "89:5913",
       "decided": true,
-      "standard": "Road Sign",
+      "standard": "SignRoad",
       "rider": null
     },
     {
@@ -330,7 +332,7 @@
       "current": "Driver arrow small",
       "figmaId": "89:5932",
       "decided": true,
-      "standard": "Driver Arrow",
+      "standard": "ArrowLocation",
       "rider": null
     },
     {
@@ -834,8 +836,9 @@
       "current": "Driver Arrow",
       "figmaId": "863:2300",
       "decided": true,
-      "standard": "Driver Arrow",
-      "rider": null
+      "standard": "ArrowLocation",
+      "rider": null,
+      "why": "стрелка положения водителя; имя продукта в имени компонента не пишется, иконка — arrow_location"
     },
     {
       "current": "Motivation",
@@ -872,7 +875,7 @@
       "figmaId": "465:512",
       "decided": true,
       "standard": "ChipSelect",
-      "rider": "TabBar",
+      "rider": "Chip",
       "why": "служебный прототип сборки"
     }
   ],
@@ -919,7 +922,7 @@
     },
     {
       "id": "rider-names",
-      "question": "Имена библиотеки Rider не по формуле или с пробелами (`Search Field`, `Button Floating`, `Banner Status`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта"
+      "question": "Имена библиотеки Rider не по формуле или с пробелами (`Button`, `Button Floating`, `Search Field`, `Banner Status`, `My Location`, `MapPin`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта"
     }
   ],
   "rules": [

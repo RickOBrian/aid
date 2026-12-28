@@ -145,12 +145,12 @@ description: >
 |---|---|---|---|
 | `Hexagon` | LayerMap **?** | Map | [89-3908](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3908) |
 | `Driver` (Pins) | PinDriver **?** | — | [89-5852](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5852) |
-| `Driver arrow small` | Driver Arrow | — | [89-5932](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5932) |
+| `Driver arrow small` | ArrowLocation | — | [89-5932](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5932) |
 | `GeoM` | MarkerGeo **?** | MapPin | [89-5827](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5827) |
-| `Location markers` | MarkerLocation | MapPin | [89-5894](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5894) |
+| `Location markers` | MarkerLocation | My Location | [89-5894](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5894) |
 | `Next maneuver` | PinManeuver **?** | — | [89-5958](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5958) |
 | `Pre-order` | PinPreOrder **?** | — | [89-5800](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5800) |
-| `Road restriction` | Road Sign | — | [89-5913](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5913) |
+| `Road restriction` | SignRoad | — | [89-5913](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5913) |
 | `Road sign warning` | SignRoadWarning **?** | — | [89-5971](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5971) |
 | `Route Progress` | ProgressRoute **?** | Route Point Row | [89-5939](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5939) |
 | `Street/route badge` | BadgeStreet **?** | — | [89-5989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5989) |
@@ -196,12 +196,12 @@ description: >
 | `Divider` | Divider | Divider | [194-3050](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=194-3050) |
 | `Notification` | **?** системное уведомление iOS | Alert iOS (System Elements) | [89-3868](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3868) |
 | `Tooltips` | Tooltip | — | [89-3874](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3874) |
-| `bottombar` | BottomBar | DockTabBar | [89-3899](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3899) |
+| `bottombar` | BottomBar (системная панель Android, не навигация приложения) | — | [89-3899](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3899) |
 | `description` | Description **?** служебное | — | [89-3810](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3810) |
 | `keyboard/number` | Keyboard | Keyboard - iPhone | [89-3763](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3763) |
 | `keyboard/qwerty` | Keyboard | Keyboard - iPhone | [89-3812](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3812) |
 | `statusbar` | StatusBar | Status Bar iOS | [89-3876](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3876) |
-| `Tab` (Tabs) | ChipSelect | TabBar | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
+| `Tab` (Tabs) | ChipSelect | Chip | [89-5270](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5270) |
 | `Tabs` (два набора) | TabBar **?** два набора одного типа | TabBar | [89-5234](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5234) |
 | `Tabs` (второй) | TabBar **?** | TabBar | [89-5279](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5279) |
 
@@ -217,7 +217,7 @@ description: >
 | `comment/order` | Comment | — | [89-3272](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3272) |
 | `instruction/rounded` | Instruction | — | [89-3249](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3249) |
 | `progress` | Progress **?** | — | [89-3316](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3316) |
-| `way_progress` | **не Route Progress** — 328×48, текст «01:13:35 / 46 км / 1 ч. 16 мин.», это счётчик времени и расстояния. **Time and Distance** | — | [89-3291](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3291) |
+| `way_progress` | **не Route Progress** — 328×48, текст «01:13:35 / 46 км / 1 ч. 16 мин.», это счётчик времени и расстояния. **WidgetTimeDistance** | — | [89-3291](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3291) |
 
 ### `🚧`-сборки (новые, но имена расходятся)
 
@@ -237,12 +237,12 @@ description: >
 | `BadgeDot` | BadgeDot | BadgeDot | [89-4216](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4216) |
 | `Tag` | Tag | — | [89-4205](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4205) |
 | `Comment` | Comment | — | [89-3277](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3277) |
-| `Driver Arrow` | Driver Arrow | — | [863-2300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=863-2300) |
+| `Driver Arrow` | ArrowLocation | — | [863-2300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=863-2300) |
 | `ArrowLane` | ArrowLane | — | [89-5487](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5487) |
 | `IconManeuver` | IconManeuver | — | [1037-2600](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1037-2600) |
 | `TagMotivation` | TagMotivation **?** | — | [1048-18989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1048-18989) |
 | `.Proto/Search Field · состояния` | служебный прототип | Search Field | [464-491](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=464-491) |
-| `.Tab · прототип` | служебный прототип | Tab | [465-512](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=465-512) |
+| `.Tab · прототип` | служебный прототип | Chip | [465-512](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=465-512) |
 
 ### Archive (не трогаем, но заметно)
 
@@ -265,7 +265,7 @@ description: >
 8. **`control-naming`** — `selector` (Buttons и Headers), `set`, `_counter`, `done`, `amount`, `bar/slider`, `fab/zoom`, `Selection Control` — какой тип по поведению
 9. **`header-naming`** — `order`, `story`, `selector` (Headers) — самостоятельные компоненты или оси NavBar
 10. **`motivation-naming`** — `push/motivation`, `TagMotivation` — семейство Motivation и его имена
-11. **`rider-names`** — Имена библиотеки Rider не по формуле или с пробелами (`Search Field`, `Button Floating`, `Banner Status`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта
+11. **`rider-names`** — Имена библиотеки Rider не по формуле или с пробелами (`Button`, `Button Floating`, `Search Field`, `Banner Status`, `My Location`, `MapPin`, `Card Service`, `Pin Label`, `Map Zone`, `Route Point Row`): переименовать в Rider или оставить как исключение продукта
 
 ## 6. Связи с другими гайдами
 
@@ -297,6 +297,8 @@ description: >
   `IconManeuver` принят и снят с `motivation-naming`. Кнопки и `Tab` — по
   принятым аудитам #498 и #504: `ButtonText`, `ButtonTextFloating`,
   `ButtonIconFloating`, `ChipSelect`. Новый вопрос `rider-names`.
+  Колонка Rider сверена с файлом 2026-12-28: `Location markers` — это
+  My Location, `Tab` — Chip, у `bottombar` аналога нет.
 - **1.0.0** — 2026-12-25. Реестр создан: 114 строк файла Driver
   Components сверены с Rider Components и стандартами именования;
   «сейчас → по стандартам», 10 пунктов `pendingDecisions`.
