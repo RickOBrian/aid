@@ -238,7 +238,7 @@ description: >
 | `Tag` | Tag | — | [89-4205](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-4205) |
 | `Comment` | Comment | — | [89-3277](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-3277) |
 | `Driver Arrow` | ArrowLocation | — | [863-2300](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=863-2300) |
-| `ArrowLane` | ArrowLane | — | [89-5487](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=89-5487) |
+| `ArrowLane` | ArrowLane | — | [1272-20020](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1272-20020) |
 | `IconManeuver` | IconManeuver | — | [1037-2600](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1037-2600) |
 | `TagMotivation` | TagMotivation **?** | — | [1048-18989](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=1048-18989) |
 | `.Proto/Search Field · состояния` | служебный прототип | Search Field | [464-491](https://www.figma.com/design/o0IUYIS7vadbmXPXd81ql9/?node-id=464-491) |
@@ -294,7 +294,8 @@ description: >
   только написание, вопросы остались. Решение arturuxui 2026-12-28: «Надо
   делать по формуле и правилам (включая, "роль стоит первой"), убирая
   пробелы в том числе». `balance` — ActionBarItem, снят с `row-naming`;
-  `IconManeuver` принят и снят с `motivation-naming`. Кнопки — по
+  `IconManeuver` принят и снят с `motivation-naming`. `ArrowLane` — новый
+  набор 1272:20020, прежний `Lane_arrow` 89:5487 в Archive. Кнопки — по
   принятому аудиту #498: `ButtonText`, `ButtonTextFloating`,
   `ButtonIconFloating`. `Tab` — Chip, как в Rider (arturuxui
   2026-12-28), вместо `ChipSelect` из аудита #504. Новый вопрос `rider-names`.
