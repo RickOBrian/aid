@@ -10,7 +10,7 @@
   "artifact": "ArrowLane",
   "componentId": "lane-arrow",
   "product": "driver",
-  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, AID-LU-30). Прежний набор Lane_arrow 89:5487: 7 вариантов с осью Size, значения которой задавали направление, а не размер; стрелки полос и иконки манёвров — в одном наборе. Сборка: набор разделён на ArrowLane (стрелка полосы, lane_*, высота 32) и IconManeuver (следующий манёвр, ic_maneuver_*, высота 36). У обоих одна ось Width — по ширине иконки (18/22/28/30 и 18/22/36): замена Icon в Figma не меняет размер экземпляра. У каждой ширины своё свойство Icon N с предпочтительными иконками только этой ширины. Активность полосы — выбором иконки (…_1 активна, …_0 приглушена): в Driver Icons приглушённая пара есть у всех 31 направления, кроме lane_dots_left, lane_dots_right и lane_non_information. Цвет — Icons/Primary Inverted на слое color, иконка служит альфа-маской без оверрайдов; прозрачность слоёв внутри иконки — из Driver Icons. Маска — приём Figma, в код не переносится. Проверено скриптом: 275 замен подряд по всем 136 иконкам. Замена в пинах (2026-12-21, arturuxui: «заменяй иконки (библиотеку иконок опубликовал)»): в pin_lane_directions 89:5502 — 14 экземпляров ArrowLane Width=18, в Next maneuver 89:5958 — 2 экземпляра IconManeuver Width=18; id экземпляров, размеры пинов и иконки прежние. Миграция: старые свойства не переносятся (таблица — блок 11). Перенос (2026-12-23, arturuxui: ««б»: в Lane_arrow»): ArrowLane собран в прежнем наборе Lane_arrow 89:5487 с сохранением ключа — Size=Lane 18/22/28/30 стали Width=18/22/28/30 (89:5488/5490/5492/5494), варианты Maneuver удалены (их место — IconManeuver), временный набор 1005:1498 удалён; набор стоит в блоке 1 пейджа сборки. Прежний набор Lane_arrow 89:5487 опубликован в библиотеке без версии; ключ сохранён. Выпущенной версии нет, поэтому impact — initial, а не major (release-gate §8). Изменение ломает экземпляры: ось Size → Width, варианты Maneuver удалены → IconManeuver, иконку направления проверить; соответствие — блок 11 гайда. Прежний вид — отвязанные копии в аудите Archive 1010:15234. История решений — в decisions.",
+  "changeSummary": "Lane_arrow Driver — развитие (designer-24, issue #492, AID-LU-30). Прежний набор Lane_arrow 89:5487: 7 вариантов с осью Size, значения которой задавали направление, а не размер; стрелки полос и иконки манёвров — в одном наборе. Сборка: набор разделён на ArrowLane (стрелка полосы, lane_*, высота 32) и IconManeuver (следующий манёвр, ic_maneuver_*, высота 36). У обоих одна ось Width — по ширине иконки (18/22/28/30 и 18/22/36): замена Icon в Figma не меняет размер экземпляра. У каждой ширины своё свойство Icon N с предпочтительными иконками только этой ширины. Активность полосы — выбором иконки (…_1 активна, …_0 приглушена): в Driver Icons приглушённая пара есть у всех 31 направления, кроме lane_dots_left, lane_dots_right и lane_non_information. Цвет — Icons/Primary Inverted на слое color, иконка служит альфа-маской без оверрайдов; прозрачность слоёв внутри иконки — из Driver Icons. Маска — приём Figma, в код не переносится. Проверено скриптом: 275 замен подряд по всем 136 иконкам. Замена в пинах (2026-12-21, arturuxui: «заменяй иконки (библиотеку иконок опубликовал)»): в pin_lane_directions 89:5502 — 14 экземпляров ArrowLane Width=18, в Next maneuver 89:5958 — 2 экземпляра IconManeuver Width=18; id экземпляров, размеры пинов и иконки прежние. Миграция: старые свойства не переносятся (таблица — блок 11). Разделение (2026-12-28, arturuxui: «Разделить»): ArrowLane — новый набор 1272:20020 со своим ключом, стоит в блоке 1 пейджа сборки; 14 стрелок в пинах и 56 в гайде переведены на него, иконки и размеры сверены. Прежний набор Lane_arrow 89:5487 восстановлен (ось Size, 7 вариантов, прежние ключи набора и вариантов) и перенесён в Archive, секция 1272:21121: на нём стоят макеты продукта, не удалять. До этого, с 2026-12-23, ArrowLane был собран внутри 89:5487. Lane_arrow опубликован в библиотеке без версии, выпущенной версии нет, поэтому impact — initial (release-gate §8). Замена в макетах — отдельной задачей по таблице «старый ключ → новый ключ» (блок 11 гайда, figma.keyMap). При публикации Lane_arrow не отмечать: слои иконок в вариантах Lane созданы заново, переопределения цвета в макетах могут слететь. История решений — в decisions.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": "1.0.0",
@@ -21,7 +21,7 @@
   },
   "proposal": {
     "componentName": "ArrowLane, IconManeuver",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер ArrowLane 89:5487 (прежний Lane_arrow, ключ сохранён); аудит — Archive, секция 1010:15234",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер ArrowLane 1272:20020; прежний Lane_arrow 89:5487 — Archive, секция 1272:21121; аудит — Archive, секция 1010:15234",
     "components": {
       "ArrowLane": {
         "anatomy": "mask — фрейм-маска Alpha с экземпляром icon (lane_*, высота 32, ширина = Width, без оверрайдов); color — прямоугольник поверх, Icons/Primary Inverted; прозрачность слоёв иконки — из библиотеки Driver Icons; активность полосы — выбор иконки (…_1 / …_0)",
@@ -106,7 +106,7 @@
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
     "componentPage": "1004:2607",
     "components": {
-      "ArrowLane": "89:5487",
+      "ArrowLane": "1272:20020",
       "IconManeuver": "1037:2600"
     },
     "input": {
@@ -134,25 +134,74 @@
       "header": "1004:2609"
     },
     "variants": {
-      "ArrowLane/Width=28": "89:5492",
-      "ArrowLane/Width=18": "89:5488",
-      "ArrowLane/Width=22": "89:5490",
-      "ArrowLane/Width=30": "89:5494",
+      "ArrowLane/Width=28": "1272:20021",
+      "ArrowLane/Width=18": "1272:20025",
+      "ArrowLane/Width=22": "1272:20029",
+      "ArrowLane/Width=30": "1272:20033",
       "IconManeuver/Width=36": "1005:1499",
       "IconManeuver/Width=18": "1037:2596",
       "IconManeuver/Width=22": "1037:2598"
     },
     "masterKeys": {
-      "ArrowLane": "2b23bd8299c73a14714e190eb2c6cd37e38699ea",
+      "ArrowLane": "aed509d87f54e4de571532e7c17d068466d542f2",
       "IconManeuver": "d4034b9e98dd5cbf3e451a9d1e233042eb7e314e"
-    }
+    },
+    "deprecated": {
+      "Lane_arrow": "89:5487",
+      "section": "1272:21121",
+      "key": "2b23bd8299c73a14714e190eb2c6cd37e38699ea"
+    },
+    "keyMap": [
+      {
+        "old": "Lane_arrow/Size=Lane 18",
+        "oldKey": "bcf196dfff229d3883b865a3b6e477fe96344e03",
+        "new": "ArrowLane/Width=18",
+        "newKey": "ef3036611481d64d0dffde954c0b3b9dba178922"
+      },
+      {
+        "old": "Lane_arrow/Size=Lane 22",
+        "oldKey": "3a5fb5442be916390ff721db6d4511f9156a49b8",
+        "new": "ArrowLane/Width=22",
+        "newKey": "7136a8fd61f9c1ee3ab2abd8bc1b5c105543bad3"
+      },
+      {
+        "old": "Lane_arrow/Size=Lane 28",
+        "oldKey": "a51d1f84c0ebba6a2631bde4ef2592cbe6c6cf03",
+        "new": "ArrowLane/Width=28",
+        "newKey": "fd0021237c0319b8da1733e3f6617ad6bd956c8a"
+      },
+      {
+        "old": "Lane_arrow/Size=Lane 30",
+        "oldKey": "e26aec2f7475a37d9ac277e59c8f0a9e41e63935",
+        "new": "ArrowLane/Width=30",
+        "newKey": "fca8630b3ea74feacefeed5515857882e4952f9f"
+      },
+      {
+        "old": "Lane_arrow/Size=Maneuver 18",
+        "oldKey": "d7d7b319a38ac941a1b1a6cca9d8a2d244f074dc",
+        "new": "IconManeuver/Width=18",
+        "newKey": "16ded0db7449773844095276dbc9314799d9fb8c"
+      },
+      {
+        "old": "Lane_arrow/Size=Maneuver 22",
+        "oldKey": "d3a3d25e76aefb19c5a0025c69e449e47af09102",
+        "new": "IconManeuver/Width=22",
+        "newKey": "7d2547f5696948945e25c4ebdca81e37f7940cd3"
+      },
+      {
+        "old": "Lane_arrow/Size=Maneuver 36",
+        "oldKey": "17f0712b4a1fbd6a9eb3af9aae4194f0f3500fe6",
+        "new": "IconManeuver/Width=36",
+        "newKey": "301f2097b8560530e301b141c40d776905889189"
+      }
+    ]
   },
   "relatedTokenChanges": [],
   "reviewRoute": "/components/lane-arrow",
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-27",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "author": "arturuxui",
   "decisions": [
     {
@@ -220,6 +269,18 @@
       "by": "arturuxui, через Штаб LU",
       "quote": "Оставить как есть",
       "about": "Иконки по умолчанию в ArrowLane не менять"
+    },
+    {
+      "date": "2026-12-28",
+      "by": "arturuxui, в чате Switch, передано через Designer · Rework",
+      "quote": "надо будет при переработке каждого компонента делать так, чтобы старый переносился в архив, а новый бы занимал самостоятельную страницу",
+      "about": "Общее правило переработки: прежний мастер сохраняется в Archive с ключом, замена в макетах — по маппингу ключей"
+    },
+    {
+      "date": "2026-12-28",
+      "by": "arturuxui, в чате задачи",
+      "quote": "Разделить",
+      "about": "ArrowLane — новый набор 1272:20020 со своим ключом, прежний Lane_arrow 89:5487 — в Archive. Отменяет ««б»: в Lane_arrow» от 2026-12-23"
     }
   ],
   "openQuestions": [
