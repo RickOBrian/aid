@@ -20,7 +20,7 @@
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "619:3734",
+    "auditPage": null,
     "componentPage": "194:3099",
     "components": {
       "tab": "89:5270",
@@ -51,7 +51,22 @@
     "auditArchivePage": "619:3734",
     "constructionPage": "1246:3984",
     "constructionSection": "1246:3985",
-    "changelogSection": "1246:4363"
+    "changelogSection": "1246:4363",
+    "componentKey": "b54a76f97abab806c5f8b073ebd2e800e8428060",
+    "guide": "1246:3985",
+    "guideBlocks": {
+      "cover": "1246:3987",
+      "1": "1246:3988",
+      "2": "1246:4029",
+      "3": "1246:4030",
+      "4": "1246:4031",
+      "5": "1246:4032",
+      "6": "1246:4033",
+      "7": "1246:4034",
+      "8": "1246:4035",
+      "10": "1246:4036",
+      "11": "1246:4037"
+    }
   },
   "proposal": {
     "componentName": "Chip",
