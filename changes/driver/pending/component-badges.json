@@ -6,7 +6,11 @@
   "artifact": "Badges",
   "componentId": "badges",
   "product": "driver",
-  "changeSummary": "Семья бейджей Driver — развитие (designer-27, issue #507, номер AID ждёт ai-tasks), платформы — все, флоу figma-library-workflow 0.8.0 §3.1. Девять одиночных мастеров страницы Badges без вариантов, свойств и описаний: small 89:4201 (вход Rows/address), medium/mono 89:4198 (Rows/tarif), medium/color 89:4195 (Rows/options), mini_notification 89:4216 (Tabs 89:5234), без входа — reward 89:4185, big 89:4192, tag 89:4205, notification 89:4209, Counter 89:4214. Код: BadgeCount (Counter) и BadgeDot (mini_notification) — Web в Presentbook, не выпущены; для остальных семи реализаций нет. Отступы, радиусы и шрифты на токенах; хексов-допущений нет. Находки: tag ночью нечитаем — Texts/Secondary Dark Ind (чёрный 54%) на Pastels/Nebula #3E4C45; цифра small на Texts/Tertiary 38% (~2,7:1); красная заливка Counter, notification и mini_notification стоит на токенах поля и иконки (Fields/Warning, Icons/Warning), своего токена заливки нет, Bg/Warning — бледный фон; ночной контраст белого числа 3,2:1 уже записан исключением component-deviation-badge-count-night-contrast; обводка big на Buttons/Secondary; reward — раскладка 360 с локальными фреймами вместо экземпляров; имя big повторяет Buttons/big; в Badges Spec Counter помечен 🚫 при 86 экземплярах в Order. Предложение аудита (14 вопросов блока 8; ответы дизайнера на вопросы 5, 8, 11 — в decisions): small, medium/mono, medium/color, big → один Badge с осями Size S/M/L и Tone Neutral/Mono/Soft и пять цветов опции — Option/Option Secondary/Option Tertiary/Option Special/Option Neutral; tag → Tag; Counter → BadgeCount, mini_notification → BadgeDot — как в коде; reward — не компонент, а два Badge Size=L; notification — в архив или BadgeCount с хвостом; свойства Label, Icon, Show icon, Show label, у счётчика Value; длинная подпись — одна строка с многоточием; переполнение «99+». Хозяева: Standards — имена, повтор big, токен заливки; дизайнер — tag ночью, контраст small и переполнение (отвечено 2026-12-07 и 2026-12-08); куратор — остальное. Аудит — пейдж «👀 Badges · audit» 495:1119, блоки 0–8, день и ночь на 360; из мастеров бейджей изменён только medium/color — привязки иконки и обводки (2026-12-08); в Rows/options перепривязан экземпляр 89:4970 (2026-12-09). Имена сетов (RickOBrian/aid#506 п.4, naming-conventions §4 — Role + Entity + Qualifier, Role первым, без пробелов): Badge (Role, одиночное слово — базовый элемент семьи, как Comment), Tag, BadgeCount, BadgeDot; нынешние имена мастеров с пробелами, слешами и подчёркиваниями (medium/color, mini_notification) и имя big уходят; канон standaloneNames — #549. Недоступное (#506 п.3): у бейджей своего недоступного состояния нет, компонент неинтерактивен; когда родитель в State=Disabled — либо opacity 40 % на родителе, либо токены продукта Disabled, не оба сразу; 50 % не применяется. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: четыре контурных мастера → Badge с Size и Tone, Counter → BadgeCount, mini_notification → BadgeDot, tag → Tag, reward → два Badge Size=L; ссылки 86 экземпляров Counter в Order и входы Rows/address, Rows/tarif, Rows/options, Tabs 89:5234 перепроверить. Вопросы к куратору arturuxui из блока 8 остаются открытыми.",
+  "taskKey": "AID-LU-33",
+  "issue": 507,
+  "task": "designer-27",
+  "pr": 834,
+  "changeSummary": "Семья бейджей Driver — развитие (designer-27, issue #507, номер AID ждёт ai-tasks), платформы — все, флоу figma-library-workflow 0.8.0 §3.1. Девять одиночных мастеров страницы Badges без вариантов, свойств и описаний: small 89:4201 (вход Rows/address), medium/mono 89:4198 (Rows/tarif), medium/color 89:4195 (Rows/options), mini_notification 89:4216 (Tabs 89:5234), без входа — reward 89:4185, big 89:4192, tag 89:4205, notification 89:4209, Counter 89:4214. Код: BadgeCount (Counter) и BadgeDot (mini_notification) — Web в Presentbook, не выпущены; для остальных семи реализаций нет. Отступы, радиусы и шрифты на токенах; хексов-допущений нет. Находки: tag ночью нечитаем — Texts/Secondary Dark Ind (чёрный 54%) на Pastels/Nebula #3E4C45; цифра small на Texts/Tertiary 38% (~2,7:1); красная заливка Counter, notification и mini_notification стоит на токенах поля и иконки (Fields/Warning, Icons/Warning), своего токена заливки нет, Bg/Warning — бледный фон; ночной контраст белого числа 3,2:1 записан исключением component-deviation-badge-count-night-contrast (в Figma снят сборкой — заливка Bg/Warning Solid, белое ≈ 5,0:1 день и ночь; код BadgeCount ещё на Fields/Warning, исключение остаётся temporary до задачи Developer); обводка big на Buttons/Secondary; reward — раскладка 360 с локальными фреймами вместо экземпляров; имя big повторяет Buttons/big; в Badges Spec Counter помечен 🚫 при 86 экземплярах в Order. Предложение аудита (14 вопросов блока 8; ответы дизайнера на вопросы 5, 8, 11 — в decisions): small, medium/mono, medium/color, big → один Badge с осями Size S/M/L и Tone Neutral/Mono/Soft и пять цветов опции — Option/Option Secondary/Option Tertiary/Option Special/Option Neutral; tag → Tag; Counter → BadgeCount, mini_notification → BadgeDot — как в коде; reward — не компонент, а два Badge Size=L; notification — в архив или BadgeCount с хвостом; свойства Label, Icon, Show icon, Show label, у счётчика Value; длинная подпись — одна строка с многоточием; переполнение «99+». Хозяева: Standards — имена, повтор big, токен заливки; дизайнер — tag ночью, контраст small и переполнение (отвечено 2026-12-07 и 2026-12-08); куратор — остальное. Аудит — секция «Badges · audit · 2026-12-15» 938:12473 в Archive (пейдж «👀 Badges · audit» 495:1119 удалён 2026-12-15), блоки 0–8, день и ночь на 360; на этапе аудита из мастеров бейджей изменён только medium/color — привязки иконки и обводки (2026-12-08); в Rows/options перепривязан экземпляр 89:4970 (2026-12-09). Имена сетов (RickOBrian/aid#506 п.4, naming-conventions §4 — Role + Entity + Qualifier, Role первым, без пробелов): Badge (Role, одиночное слово — базовый элемент семьи, как Comment), Tag, BadgeCount, BadgeDot; нынешние имена мастеров с пробелами, слешами и подчёркиваниями (medium/color, mini_notification) и имя big уходят; канон standaloneNames — #549. Недоступное (#506 п.3): у бейджей своего недоступного состояния нет, компонент неинтерактивен; когда родитель в State=Disabled — либо opacity 40 % на родителе, либо токены продукта Disabled, не оба сразу; 50 % не применяется. Текущей версии нет (`currentVersion: null`) — initial 1.0.0 по #506 п.5 (release-gate, component-gate, figma-library-workflow §3.3); номер версии ставится на границе релиза. Миграция экземпляров Figma: четыре контурных мастера → Badge с Size и Tone, Counter → BadgeCount, mini_notification → BadgeDot, tag → Tag, reward → два Badge Size=L; ссылки 86 экземпляров Counter в Order и входы Rows/address, Rows/tarif, Rows/options, Tabs 89:5234 перепроверить. Блок 8 решён, кроме вопроса 14 (отложен куратором). Сборка 2026-12-15 — пейдж «🚧 Badges · construction» 938:12472: набор Badge 939:1409 (24 варианта Size S/M/L × Tone 8; прежние мастера small 89:4201, medium/mono 89:4198, medium/color 89:4195, big 89:4192 стали его вариантами с прежними id), Tag 89:4205, BadgeCount 89:4214, BadgeDot 89:4216 — в Content 959:2744 блока 1; reward 89:4185 и notification 89:4209 — в Archive, секция 956:11426 (id и ключи прежние, экземпляры работают до задачи замены). Заливка BadgeCount и BadgeDot — Bg/Warning Solid (Colors/Semantic 1.17.0, #789); обводки Soft — Strokes/Informative Strong, Neutral — Strokes/Secondary Strong (1.18.0, #790). Библиотека Driver Components не опубликована — публикует человек.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
@@ -17,19 +21,54 @@
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "495:1119",
+    "auditPage": null,
+    "auditSection": "938:12473",
+    "constructionPage": "938:12472",
     "componentPage": "194:3102",
+    "masterSection": "959:2744",
     "components": {
-      "reward": "89:4185",
-      "big": "89:4192",
-      "medium/color": "89:4195",
-      "medium/mono": "89:4198",
-      "small": "89:4201",
-      "tag": "89:4205",
-      "notification": "89:4209",
-      "Counter": "89:4214",
-      "mini_notification": "89:4216"
+      "Badge": "939:1409",
+      "Tag": "89:4205",
+      "BadgeCount": "89:4214",
+      "BadgeDot": "89:4216"
     },
+    "componentKeys": {
+      "Badge": "f76fab70ff919a5373708bb0faafb7b7dda99f3b",
+      "Tag": "25c7fdb3f9b688f1d9b811e785245fda050949ef",
+      "BadgeCount": "9c46ee3361e48a86e0d859155a818e8ac4630162",
+      "BadgeDot": "97c7da5c4d92015a087807c03f7b1926462e197c"
+    },
+    "formerMasters": {
+      "small": "89:4201 → Badge Size=S, Tone=Neutral",
+      "medium/mono": "89:4198 → Badge Size=S, Tone=Mono",
+      "medium/color": "89:4195 → Badge Size=M, Tone=Option",
+      "big": "89:4192 → Badge Size=L, Tone=Soft",
+      "tag": "89:4205 → Tag",
+      "Counter": "89:4214 → BadgeCount",
+      "mini_notification": "89:4216 → BadgeDot"
+    },
+    "deprecated": {
+      "section": "956:11426",
+      "reward": "89:4185",
+      "notification": "89:4209"
+    },
+    "guide": "939:1403",
+    "guideBlocks": {
+      "header": "942:1440",
+      "cover": "942:1460",
+      "1": "959:2742",
+      "2": "945:1769",
+      "3": "945:1999",
+      "4": "947:2080",
+      "5": "947:2278",
+      "6": "947:2431",
+      "7": "948:2344",
+      "8": "948:2411",
+      "10": "948:2613",
+      "11": "948:2629"
+    },
+    "changelogSection": "948:2751",
+    "changelogTable": "948:2840",
     "input": {
       "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
       "node": "6976:99952"
@@ -38,14 +77,16 @@
   "relatedTokenChanges": [
     "token-colors-semantic-option-2026-12-08",
     "token-colors-semantic-option-secondary-2026-12-09",
-    "token-colors-semantic-option-pastels-2026-12-09"
+    "token-colors-semantic-option-pastels-2026-12-09",
+    "token-colors-semantic-bg-warning-solid-2026-12-14",
+    "token-colors-semantic-strokes-strong-2026-12-15"
   ],
   "reviewRoute": null,
   "sourcePath": null,
   "status": "pending",
   "created": "2026-10-28",
   "author": "arturuxui",
-  "updated": "2026-12-09",
+  "updated": "2026-12-25",
   "decisions": [
     {
       "date": "2026-12-07",
@@ -118,18 +159,87 @@
       "by": "arturuxui, куратор, в чате Badges",
       "quote": "Рекомендации аудита",
       "about": "Блок 8, вопрос 4 (reward) → а: не компонент, два Badge Size=L; вопрос 9 (notification) → а: в архив, событие показывает BadgeCount",
-      "replaces": "мнение frank.daniil 2026-10-28 на блоке 8.1 (503:1350) к вопросу 4: «Б» (комментарий 1985182229); к вопросу 9 ответа дизайнера не было"
+      "replaces": "мнение frank.daniil 2026-10-28 на блоке 8.1 (503:1350) к вопросу 4: «Б» (комментарий 1985182229); к вопросу 9 ответа дизайнера не было",
+      "status": "reward и notification перенесены в Archive 2026-12-15, секция 956:11426"
     },
     {
       "date": "2026-12-09",
       "by": "arturuxui, в чате Standards",
       "quote": "Да, заводим",
-      "about": "Вопрос 6: заливка BadgeCount, BadgeDot и notification — новый токен Bg/Warning Solid #D62347 day/night, FRAME_FILL+SHAPE_FILL, Driver Colors/Semantic, без PD"
+      "about": "Вопрос 6: заливка BadgeCount, BadgeDot и notification — новый токен Bg/Warning Solid #D62347 day/night, FRAME_FILL+SHAPE_FILL, Driver Colors/Semantic, без PD",
+      "status": "опубликован 1.17.0 (#789), BadgeCount и BadgeDot привязаны"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui, куратор, в чате Badges",
+      "quote": "1а",
+      "about": "Блок 8, вопрос 1: один Badge с осями Size S/M/L и Tone (Neutral/Mono/Soft/Color → после «Все пять» — восемь тонов)"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui, куратор, в чате Badges",
+      "quote": "7 и 12 — ответы дизайнера",
+      "about": "Блок 8, вопрос 7 → а: обводка big — Strokes/*, не Buttons/Secondary; вопрос 12 → а: длинная подпись — одна строка, многоточие, max-width задаёт родитель",
+      "status": "вопрос 7: обводка Soft привязана к Strokes/Informative Strong (решение 2026-12-15)"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui, куратор, в чате Badges",
+      "quote": "9а",
+      "about": "Блок 8, вопрос 9 → а: notification в архив, событие показывает BadgeCount (подтверждает «Рекомендации аудита» 2026-12-09)"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui, куратор, в чате Badges",
+      "quote": "13 да",
+      "about": "Блок 8, вопрос 13 → а: у бейджа нет Disabled, вид даёт родитель"
+    },
+    {
+      "date": "2026-12-09",
+      "by": "arturuxui, куратор, в чате Badges",
+      "quote": "14 позже",
+      "about": "Блок 8, вопрос 14 (статусы в Badges Spec): отложен"
+    },
+    {
+      "date": "2026-12-11",
+      "by": "arturuxui, в чате Badges",
+      "quote": "Да, 2а 3а 10а",
+      "about": "Блок 8: вопрос 2 → а (имена Badge, Tag, BadgeCount, BadgeDot); вопрос 3 → а (big → Badge Size=L); вопрос 10 → а (Label, Icon, Show icon, Show label; у счётчика Value)"
+    },
+    {
+      "date": "2026-12-15",
+      "by": "arturuxui, в чате Badges",
+      "quote": "Да, перенести",
+      "about": "Мастера reward 89:4185 и notification 89:4209 — в Archive, секция «reward, notification · deprecated · 2026-12-15» 956:11426; id и ключи прежние"
+    },
+    {
+      "date": "2026-12-15",
+      "by": "arturuxui, в чате Badges",
+      "quote": "Оставить, пояснить",
+      "about": "Иконка бейджа S 24 · M 28 · L 24 — оставить, пояснение в блоке 3 гайда"
+    },
+    {
+      "date": "2026-12-15",
+      "by": "arturuxui, в чате Badges",
+      "quote": "Да, переложить",
+      "about": "Карточка IslandBlock блока 1 отвязана, мастера лежат в Content 959:2744 внутри блока (ответ Standards по figma-library-workflow §3.8)"
+    },
+    {
+      "date": "2026-12-15",
+      "by": "arturuxui, в чате Badges",
+      "quote": "Да, заводим",
+      "about": "Обводка Soft (бывш. big): новый токен Strokes/Informative Strong, контраст ≥ 3:1 (Colors/Semantic 1.18.0, #790)"
+    },
+    {
+      "date": "2026-12-15",
+      "by": "arturuxui, передал Standards",
+      "quote": "надо сделать последовательно, чтоб не было этой проблемы с Neutral",
+      "about": "Обводка Neutral: Strokes/Secondary Strong со значениями Informative Strong — вариант «(в)» (Colors/Semantic 1.18.0, #790)"
     }
   ],
   "openQuestions": [
-    "Вопрос 6: ждём публикации Bg/Warning Solid (Token Libraries, 1.17.0 после #779)",
-    "Куратор arturuxui: вопросы блока 8 (495:3522) 1, 2, 3, 7, 10, 12, 13, 14 (reward и notification решены 2026-12-09); мнение дизайнера из комментариев 2026-10-28, не решение: 6а, 7а, 12а"
+    "Куратор arturuxui: вопрос 14 блока 8 (495:3522 в Archive) — статусы в Badges Spec, отложен 2026-12-09 «14 позже»",
+    "Product Logic (чата пока нет; проверка на прежние решения, выбор в сборке сделан — 12а, 10а, 11а): были ли решения, что бейдж нажимается, подпись переносится на две строки, у счётчика слово вместо числа"
   ],
   "proposal": {
     "componentName": "Badge",
@@ -146,37 +256,32 @@
       "BadgeDot": "BadgeDot (есть в Presentbook, Web)"
     },
     "nameStatus": "принято Standards 02.11: Badge (Role-семья), Tag, BadgeCount, BadgeDot; big → Badge Size=L",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, пейдж Badges 194:3102; аудит 495:1119",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, сборка 938:12472 (мастера в Content 959:2744); аудит — Archive 938:12473",
     "tokensRequired": [
       "Texts/Primary",
       "Texts/Secondary",
       "Texts/Primary Light Ind",
       "Icons/Primary",
       "Icons/Secondary",
-      "Icons/Primary Light Ind",
-      "Icons/Accent",
       "Icons/Option",
       "Icons/Option Secondary",
       "Icons/Option Tertiary",
       "Icons/Option Special",
       "Icons/Option Neutral",
       "Strokes/Primary",
-      "Strokes/Secondary",
-      "Strokes/Informative",
+      "Strokes/Secondary Strong",
+      "Strokes/Informative Strong",
       "Strokes/Option",
       "Strokes/Option Secondary",
       "Strokes/Option Tertiary",
       "Strokes/Option Special",
       "Strokes/Option Neutral",
       "Pastels/Nebula",
-      "Buttons/Secondary",
+      "Bg/Warning Solid",
       "Gradients/Motivation",
-      "Fields/Warning — временно, gap: заливка BadgeCount",
-      "Icons/Warning — временно, gap: заливка BadgeDot и notification",
       "Shadows/Shadow 1",
       "Subtitles/Subtitle 1",
       "Subtitles/Subtitle 2",
-      "Headlines/Headline 6",
       "space-0",
       "space-2",
       "space-4",
@@ -184,18 +289,12 @@
       "space-8",
       "space-10",
       "space-12",
-      "space-16",
-      "space-24",
       "radius-flat",
       "radius-8",
       "radius-10",
       "radius-12"
     ],
-    "tokensSource": "lookup 02.11 по мастерам 89:4185, 89:4192, 89:4195, 89:4198, 89:4201, 89:4205, 89:4209, 89:4214, 89:4216 — привязанные переменные; хексов нет; 2026-12-07 по decisions: Texts/Tertiary (small) → Texts/Secondary, 2026-12-08: tag Secondary Dark Ind → Texts/Primary и Icons/Primary, иконка small Icons/Informative → Icons/Secondary; medium/color Pastels/Rose → Icons/Option (VariableID:1122:95) и Strokes/Option (VariableID:1122:96) файла ouP1hUC4YjVRpfgdvzy3FA — в мастере 89:4195 привязаны 2026-12-08; бронзовая опция (экземпляр 89:4970) — Icons/Option Secondary (VariableID:1140:100) и Strokes/Option Secondary (VariableID:1140:116), привязаны 2026-12-09; Option Tertiary (VariableID:1149:105, 1149:153), Option Special (VariableID:1149:121, 1149:169), Option Neutral (VariableID:1149:137, 1149:185) — Icons и Strokes, PR #779, в бейджах появятся на сборке; в мастерах small и tag пока прежние; Icons/Accent, Headline 6, space-16/24, Strokes/Informative — из reward (станет двумя Badge Size=L)",
-    "tokenGaps": {
-      "fill/counter": "нет сильных заливок статусов: BadgeCount на Fields/Warning, BadgeDot и notification на Icons/Warning — токены не по назначению, Bg/Warning бледный; та же дыра, что bar/slider в #502; в сборке — текущие привязанные токены без хекса; PD — вопрос «сильные заливки статусов Bg/*» (Standards 02.11)",
-      "stroke/big": "обводка big 89:4192 на Buttons/Secondary, не Strokes/* (Standards 2026-12-08); замена из аудита — Strokes/Informative, вопрос 7 блока 8, ждёт куратора"
-    },
+    "tokensSource": "чтение привязок мастеров сборки 2026-12-25 (939:1409 все 24 варианта, 89:4205, 89:4214, 89:4216): переменные и стили, хексов нет; Gradients/Motivation — стиль на стопах Motivation/Step 1 и Motivation/Step 2; Bg/Warning Solid VariableID:1180:112 (#789), Strokes/Informative Strong VariableID:1188:224 и Strokes/Secondary Strong VariableID:1190:122 (#790) файла ouP1hUC4YjVRpfgdvzy3FA; Fields/Warning, Icons/Warning, Buttons/Secondary, Strokes/Secondary, Strokes/Informative, Icons/Accent, Headline 6, space-16/24 в мастерах больше не встречаются (последние четыре были в reward, он в Archive)",
     "variants": {
       "Badge": {
         "Size": [
@@ -226,7 +325,14 @@
         },
         "overflow": "больше 99 → «99+» (max 99, как в коде BadgeCount)"
       },
-      "note": "неинтерактивны; недоступность задаёт родитель — opacity 40 % или токены Disabled, не оба (#506 п.3); Tone Neutral — обводка Strokes/Secondary, текст Texts/Secondary, иконка Icons/Secondary (вторичный, small); Mono — обводка Strokes/Primary, текст Texts/Primary (medium/mono); Tag — фон Pastels/Nebula, текст Texts/Primary, иконка Icons/Primary; Tone Option (medium/color), Option Secondary, Option Tertiary, Option Special, Option Neutral — обводка Strokes/* и иконка Icons/* того же имени, что у Tone, текст Texts/Primary; в коде имена Tone без пробела: OptionSecondary и далее"
+      "note": "неинтерактивны; недоступность задаёт родитель — opacity 40 % или токены Disabled, не оба (#506 п.3); Tone Neutral — обводка Strokes/Secondary Strong, текст Texts/Secondary, иконка Icons/Secondary (вторичный, small); Mono — обводка Strokes/Primary, текст Texts/Primary (medium/mono); Soft — обводка Strokes/Informative Strong, текст Texts/Primary, иконка — стиль Gradients/Motivation (big); BadgeCount и BadgeDot — заливка Bg/Warning Solid, число Texts/Primary Light Ind, у BadgeCount тень Shadows/Shadow 1; иконка S 24 · M 28 · L 24; Tag — фон Pastels/Nebula, текст Texts/Primary, иконка Icons/Primary; Tone Option (medium/color), Option Secondary, Option Tertiary, Option Special, Option Neutral — обводка Strokes/* и иконка Icons/* того же имени, что у Tone, текст Texts/Primary; в коде имена Tone без пробела: OptionSecondary и далее",
+      "Tag": {
+        "properties": {
+          "Label": "TEXT",
+          "Icon": "INSTANCE_SWAP",
+          "Show icon": "BOOLEAN"
+        }
+      }
     },
     "unsupportedStates": [
       "Disabled",
@@ -240,8 +346,7 @@
     ],
     "valueKinds": {
       "colors": "semantic-token",
-      "fill/counter": "semantic-token, временно не по назначению (gap)",
-      "nightContrast/BadgeCount": "deviation: component-deviation-badge-count-night-contrast",
+      "fill/counter": "semantic-token Bg/Warning Solid",
       "gradient/L": "semantic-token Gradients/Motivation",
       "typography": "semantic-token",
       "spacing": "semantic-token",
