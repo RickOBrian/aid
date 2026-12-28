@@ -3,7 +3,7 @@
   "type": "component",
   "changeType": "changed",
   "taskType": "evolve",
-  "artifact": "Tab",
+  "artifact": "Chip",
   "componentId": "tab",
   "task": "designer-25",
   "issue": 493,
@@ -16,7 +16,7 @@
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
-    "description": "Chip (бывший Tab): оси State (Default, Pressed, Disabled), Selected и Size (M 40, S 32), подпись одним свойством Label, нажатый — слой 12 % цвета подписи, недоступный — прозрачность 40 %, невыбранный — на Buttons/Secondary"
+    "description": "Chip (бывший Tab): оси State (Default, Pressed, Disabled), Selected и Size (M 40, S 32), подпись одним свойством Label, нажатый — слой 12 % цвета подписи, недоступный — прозрачность 40 %, невыбранный — на Buttons/Secondary. Экземпляры Tab сами не обновятся: замена по таблице соответствия (блок 11 гайда)"
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
@@ -131,7 +131,7 @@
         },
         "maxDurationMs": 200,
         "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200), component-states-guide §6 п.4; motion-токенов в Driver нет — не пробел",
-        "next": "default или selected: касание невыбранного — Pressed → Selected=True; повторное касание выбранного — Selected=True + Pressed → Selected=False"
+        "next": "Selected меняется на отпускании: касание невыбранного — Pressed → Selected=True. Повторное касание выбранного в прототипе даёт Selected=False; правило ряда (снимается ли выбор) не решено — openQuestions, вопрос продакту"
       }
     },
     "modes": [
@@ -145,7 +145,8 @@
       "typography": "semantic-token",
       "sizeM40": "raw-value",
       "sizeS32": "raw-value",
-      "touchTarget44": "platform-convention"
+      "touchTarget44": "platform-convention",
+      "touchTargetAndroid48": "platform-convention"
     },
     "confidence": "medium",
     "namingException": false,
