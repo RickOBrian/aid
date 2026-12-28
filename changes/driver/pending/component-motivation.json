@@ -146,7 +146,7 @@
       "tool": "ds-component-check 0.5.0",
       "date": "2026-12-28",
       "table": "1048:17907",
-      "verdict": "принято (повторный прогон 2026-12-28, скрипт в сжатой копии): must нет; must первого прогона 28.12 (устаревший отчёт в блоке 10) исправлен; D2 и D16 — намеренные ссылки на секцию аудита и старый мастер; открыто should — сцена «Так» с Secondary в блоке 2, «только на floating» в описании набора, значение 0 (#810)"
+      "verdict": "принято (повторный прогон 2026-12-28, скрипт в сжатой копии): must нет; must первого прогона 28.12 (устаревший отчёт в блоке 10) исправлен; D2 и D16 — намеренные ссылки на секцию аудита и старый мастер; should о сцене «Так» с Secondary в блоке 2 и «только на floating» в описании набора исправлены 28.12 после прогона, сверено скриншотом; открыто should — значение 0 (#810)"
     }
   },
   "updated": "2026-12-28",
@@ -154,7 +154,7 @@
     "Product Logic, RickOBrian/aid#810: показывать ли значение в недоступной кнопке; цвет штрафа — по виду кнопки или всегда красный; озвучивание и «+». На экране D3.1_Order offer (6976:99952) у floating «Отказаться −12» подпись обычная, значение красное, по аудиту floating — Tone Primary. До readyfordev",
     "Ось Icon у старых кнопок wide, big, floating включает Motivation, а не иконку — аудит Button",
     "Product Logic, RickOBrian/aid#810 п.4: при значении 0 — «0» или «без штрафа» (О1, PD или продакт). Тон решён: Secondary (arturuxui 22.12); в гайде пример «без штрафа» по виду Order 6427:16839. До readyfordev",
-    "Secondary (Default) на других кнопках, расчёт 2026-12-28, текст день / ночь при норме 4,5:1: floating 4,59 / 8,64 — проходит; secondary 4,42 / 7,13 — днём ниже; primary 1,32 / 1,12 и primary-destructive 2,59 / 2,23 — не читается. Бывает ли значение 0 на кнопках, кроме floating, — Product Logic; до ответа Secondary — только на floating",
+    "Secondary (Default) на других кнопках, расчёт 2026-12-28, текст день / ночь при норме 4,5:1: floating 4,59 / 8,64 — проходит, при нажатии 4,33 / 6,50 — днём ниже, отход принят (relatedDeviations); secondary 4,42 / 7,13 — днём ниже; primary 1,32 / 1,12 и primary-destructive 2,59 / 2,23 — не читается. Бывает ли значение 0 на кнопках, кроме floating, — Product Logic; до ответа Secondary — только на floating",
     "Имя: в component-naming-registry 1.0.0 (RickOBrian/aid#837) у TagMotivation 1048:18989 стоит decided: false — ждёт решения PD, motivation-naming; у старого Motivation 89:5998 имя TagMotivation принято. До решения не переименовывать"
   ],
   "decisions": [
@@ -189,5 +189,8 @@
       "about": "Правки гайда (Secondary — только на floating), push и PR без ожидания ответов #810; ответы #810 — до readyfordev",
       "replaces": "2026-12-22, часть «отдельным PR вместе с ответами #810»: тон Secondary остаётся"
     }
+  ],
+  "relatedDeviations": [
+    "component-deviation-tag-motivation-secondary-pressed-contrast"
   ]
 }
