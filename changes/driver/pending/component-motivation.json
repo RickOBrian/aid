@@ -142,10 +142,10 @@
       "TagMotivation": "f623c0d3d8d28ab4e7bed0b1ff61e5fe79ecf000"
     },
     "checkReport": {
-      "tool": "ds-component-check 0.4.0",
-      "date": "2026-12-21",
+      "tool": "ds-component-check 0.5.0",
+      "date": "2026-12-28",
       "table": "1048:17907",
-      "verdict": "принято (повторный прогон 2026-12-21): must нет; must первого прогона (тон на primary-destructive, отступы без переменных) исправлены; контраст в блоке 3 дописан; ложное D15; открыто should — значение 0. Прогон 2026-12-28 после тона Secondary (ds-component-check 0.5.0, скрипт в сжатой копии): набор 5 × 2 собран верно; принять после правок — must 1: обновить таблицу блока 10"
+      "verdict": "принято (повторный прогон 2026-12-28, скрипт в сжатой копии): must нет; must первого прогона 28.12 (устаревший отчёт в блоке 10) исправлен; D2 и D16 — намеренные ссылки на секцию аудита и старый мастер; открыто should — сцена «Так» с Secondary в блоке 2, «только на floating» в описании набора, значение 0 (#810)"
     }
   },
   "updated": "2026-12-28",
@@ -180,6 +180,12 @@
       "by": "arturuxui, в чате Button Motivation",
       "quote": "Да, Secondary",
       "about": "Значение 0 — Tone Secondary: Texts/Secondary + Icons/Secondary, Default и Disabled; после мержа #811 отдельным PR вместе с ответами #810"
+    },
+    {
+      "date": "2026-12-28",
+      "by": "arturuxui, в чате Button Motivation",
+      "quote": "Да, всё",
+      "about": "Правки гайда (Secondary — только на floating), push и PR без ожидания ответов #810; ответы #810 — до readyfordev"
     }
   ]
 }
