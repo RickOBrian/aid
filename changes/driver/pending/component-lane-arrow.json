@@ -186,7 +186,8 @@
         "old": "Lane_arrow/Size=Maneuver 22",
         "oldKey": "d3a3d25e76aefb19c5a0025c69e449e47af09102",
         "new": "IconManeuver/Width=22",
-        "newKey": "7d2547f5696948945e25c4ebdca81e37f7940cd3"
+        "newKey": "7d2547f5696948945e25c4ebdca81e37f7940cd3",
+        "note": "Иконка меняется: в старом варианте по ошибке стояла иконка полосы lane_slightly_left_1, ставить ic_maneuver_crossroad_slightly_left_light"
       },
       {
         "old": "Lane_arrow/Size=Maneuver 36",
