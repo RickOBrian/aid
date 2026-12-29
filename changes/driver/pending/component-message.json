@@ -1,0 +1,154 @@
+{
+  "id": "component-message",
+  "type": "component",
+  "changeType": "changed",
+  "taskType": "evolve",
+  "artifact": "Message",
+  "componentId": "message",
+  "product": "driver",
+  "changeSummary": "Message Driver — аудит (AID-LU-35, issue #857), только этап аудита по figma-library-workflow §3.1; мастера не правились. Наборы `Left` 89:4088 (6 вариантов) и `Right` 89:4115 (4 варианта) со страницы «❄️ Chat» 194:3101 разобраны одним аудитом. Предложение: один набор Message, оси Direction (Incoming / Outgoing) и Position (First / Next) вместо Side; ось Rows убрана — время всегда справа внизу; свойства Text, Time, Show Time, Show Status; статус отправки — внутренняя часть .MessageStatus (Loading / Failed / Edit); «печатает» — отдельный компонент MessageTyping с осью Position. Новых токенов не нужно; время и точки «печатает» ниже порога контраста, предложены другие действующие токены. В New Driver - DEV 203 экземпляра старой библиотеки: чат с клиентом (Left 43, Right 21) и бот регистрации (139 Left, все перекрашены на Bg/Secondary и Bg/Accent). Имя Message принято — component-naming-registry 1.0.0. Текущей версии нет, импакт — initial.",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "Message: сообщение чата одним компонентом вместо Left и Right — направление, место в группе, время и статус отправки"
+  },
+  "proposal": {
+    "componentName": "Message",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, наборы Left 89:4088 и Right 89:4115",
+    "tokensRequired": [
+      "Messages/Default",
+      "Messages/Action",
+      "Texts/Primary",
+      "Texts/Primary Light Ind",
+      "Texts/Secondary",
+      "Icons/Secondary",
+      "Icons/Warning",
+      "Bodies/Body 1",
+      "Bodies/Body 2",
+      "radius-12",
+      "radius-flat",
+      "space-16",
+      "space-12",
+      "space-8",
+      "space-4",
+      "Icons/Primary",
+      "radius-8",
+      "Subtitles/Subtitle 1 Bold"
+    ],
+    "variants": {
+      "Direction": [
+        "Incoming",
+        "Outgoing"
+      ],
+      "Position": [
+        "First",
+        "Next"
+      ],
+      "properties": {
+        "Text": "TEXT",
+        "Time": "TEXT",
+        "Show Time": "BOOLEAN",
+        "Show Status": "BOOLEAN",
+        "Status": "Loading / Failed / Edit (вложенная часть .MessageStatus, только Outgoing)"
+      },
+      "unsupportedStates": [
+        "Hovered",
+        "Focused",
+        "Disabled"
+      ],
+      "note": "Предложение аудита, ждёт ответов блока 8. Нажатие есть только у неотправленного сообщения (повтор) и у карандаша; что нажимается и вид Pressed — вопрос 12. Subtitles/Subtitle 1 Bold — только при варианте 13а. MessageTyping — отдельная задача и своя запись после ответа на вопрос 9"
+    },
+    "modes": [
+      "day",
+      "night"
+    ],
+    "contrast": {
+      "timeIncoming": {
+        "now": "Texts/Tertiary 2.63 / 3.35",
+        "proposed": "Texts/Secondary 4.42 / 7.62"
+      },
+      "timeOutgoing": {
+        "now": "Texts/Secondary Light Ind 3.44 / 3.05",
+        "proposed": "Texts/Primary Light Ind 5.65 / 4.61"
+      },
+      "typingDots": {
+        "now": "Icons/Inactive 1.87 / 1.67",
+        "proposed": "Icons/Secondary 4.42 / 4.68"
+      },
+      "note": "После замены время Incoming днём 4.42 при норме 4.5 — при варианте 4а нужна запись component-deviation-message-time-contrast",
+      "pressedOutgoing": {
+        "proposed": "слой Texts/Primary Light Ind 12 % на Messages/Action: текст 4.73 / 3.83",
+        "note": "ночью ниже 4.5 — при варианте 12а нужна запись отхода"
+      }
+    },
+    "confidence": "medium",
+    "namingException": false,
+    "architectureException": false,
+    "reviewAt": "audit-acceptance",
+    "tokenGaps": []
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": "1328:1433",
+    "components": {
+      "Left": "89:4088",
+      "Right": "89:4115"
+    },
+    "input": [
+      {
+        "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+        "node": "89:4088"
+      },
+      {
+        "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+        "node": "89:4115"
+      }
+    ],
+    "auditBlocks": {
+      "cover": "1331:1460",
+      "0": "1331:1501",
+      "1": "1331:1773",
+      "2": "1331:2010",
+      "3": "1332:1938",
+      "4": "1332:2412",
+      "5": "1332:2628",
+      "6": "1332:3148",
+      "7": "1333:2998",
+      "8": "1333:3510"
+    },
+    "auditPrototypes": {
+      ".Message · audit": "1329:1469",
+      ".MessageStatus · audit": "1329:1446",
+      ".MessageTyping · audit": "1329:1482",
+      ".MessageRetry · proto": "1329:1514"
+    }
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "status": "pending",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "author": "arturuxui",
+  "task": "AID-LU-35",
+  "taskKey": "AID-LU-35",
+  "issue": 857,
+  "openQuestions": [
+    "Standards: 1) один Message с осью Direction или два набора; рекомендация — один",
+    "Standards: 2) имя оси места в группе вместо Side; рекомендация — Position = First / Next",
+    "arturuxui: 3) время всегда справа внизу, без оси Rows, или две раскладки; рекомендация — справа внизу",
+    "arturuxui: 4) цвет времени и точек; рекомендация — Texts/Secondary, Texts/Primary Light Ind, Icons/Secondary",
+    "arturuxui: 5) цвет пузырей в регистрации; рекомендация — те же Messages/*",
+    "arturuxui: 6) скрытое время в регистрации; рекомендация — свойство Show Time",
+    "arturuxui и продакт Driver: 7) карандаш у сообщения водителя; рекомендация — оставить как Status = Edit (Product Logic: driver/registration.flow.json#sec-city, #perms), у текстовых сообщений в макете его нет ни разу",
+    "arturuxui и продакт Driver: 8) статус отправки внутри Message или снаружи; рекомендация — внутри, Loading / Failed (Product Logic: driver/order.flow.json#chat)",
+    "arturuxui и продакт Driver, имя — Standards: 9) «печатает» — отдельный компонент MessageTyping, State или убрать; рекомендация — отдельный компонент, Position = First / Next",
+    "Standards: 10) системная строка, дата, документ и фото — отдельные компоненты или слот; рекомендация — отдельные",
+    "arturuxui: 11) предел ширины пузыря 304 (как у Left; у Right сейчас 272) или 320; рекомендация — 304, со статусом при полях 16 — до 296",
+    "arturuxui и продакт Driver: 12) повтор неотправленного — нажатие на всё сообщение со знаком или только на знак; рекомендация — на всё сообщение, Pressed слоем 12 %",
+    "arturuxui и Standards: 13) жирные слова в сообщении бота; рекомендация — разрешить форматирование внутри текста"
+  ]
+}
