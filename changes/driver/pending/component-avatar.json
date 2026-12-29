@@ -118,7 +118,8 @@
   ],
   "openQuestions": [
     "Отход component-deviation-avatar-icon-contrast: иконки Icon 80 днём ниже 3:1 — статус решает arturuxui",
-    "Tone=None у вариантов без тона: в стандартах значение не описано — вопрос Standards на приёмке"
+    "Tone=None у вариантов без тона: в стандартах значение не описано — вопрос Standards на приёмке",
+    "Для Icon 80 нет сцены в блоке 2 и примера в блоке 8 — хозяин designer-19"
   ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
@@ -349,17 +350,19 @@
       "IconSurface": "814d9eb4afed8708306b914a4bc4a4f042ce46d0"
     },
     "checkReport": {
-      "tool": "ds-component-check 0.4.0",
-      "date": "2026-12-17",
+      "tool": "ds-component-check 0.5.0 (подагент, скрипт в сокращённой версии)",
+      "date": "2026-12-29",
       "table": "1024:2070",
-      "verdict": "принять после правок: must 1 (ссылки шапки на Lane Arrow), 2 (нет гиперссылки на аудит), 3 (тип на обложке ≠ pending) исправлены; should: блок 11 Type=Icon и pending исправлены, открыты — preferredValues у Icon и подложка Photo; ложные D5, D15"
+      "verdict": "принять после правок: must 1 (Icon 80 не было на схеме анатомии) исправлен; should исправлены, открыто — нет сцены и боевого макета для Icon 80 (блоки 2 и 8); секция Usage · Avatar 1239:1353 расходится с блоками 2 и 7. Прежний прогон — 0.4.0, 2026-12-17"
     },
     "avatarIconVariants": {
       "Tone=Positive": "1312:2291",
       "Tone=Special": "1312:2293"
     }
   },
-  "relatedTokenChanges": [],
+  "relatedTokenChanges": [
+    "token-colors-semantic-bg-positive-special-secondary-2026-12-28"
+  ],
   "reviewRoute": null,
   "sourcePath": null,
   "status": "pending",
