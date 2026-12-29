@@ -108,10 +108,16 @@
       "by": "arturuxui, в чате 💠 Driver · Row Avatar",
       "quote": "Type=Icon",
       "about": "Как назвать вариант Avatar с кругом 80 и цветной иконкой?"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "Да, ось Tone",
+      "about": "Различать деньги и карту осью Tone: Positive и Special? Type=Icon, Size=80: Positive — Bg/Positive Secondary и cash Icons/Positive; Special — Bg/Special Secondary и credit_card Icons/Special Pale; у остальных Type — Tone=None"
     }
   ],
   "openQuestions": [
-    "Вариант Avatar Type=Icon (круг 80, иконки денег и карты, arturuxui 29.12) не собран: как в наборе задаются две цветовые пары — хозяин designer-19, решает arturuxui. Подложкам нужны Bg/Positive Secondary и Bg/Special Secondary из Driver Tokens"
+    "Варианты Avatar Type=Icon, Size=80, Tone=Positive и Tone=Special (arturuxui 29.12) не собраны: Bg/Positive Secondary и Bg/Special Secondary не опубликованы в Driver Tokens — хозяин designer-19, публикует arturuxui"
   ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
