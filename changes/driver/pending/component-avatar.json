@@ -114,10 +114,16 @@
       "by": "arturuxui, в чате 💠 Driver · Row Avatar",
       "quote": "Да, ось Tone",
       "about": "Различать деньги и карту осью Tone: Positive и Special? Type=Icon, Size=80: Positive — Bg/Positive Secondary и cash Icons/Positive; Special — Bg/Special Secondary и credit_card Icons/Special Pale; у остальных Type — Tone=None"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "пока применяем, потом все равно покажем дизайнеру, он уже сможет сказать точнее надо ли править",
+      "about": "Принять отход по контрасту иконок Icon 80 днём (2,6:1 при норме 3:1)? Статус — temporary до ответа дизайнера"
     }
   ],
   "openQuestions": [
-    "Отход component-deviation-avatar-icon-contrast: иконки Icon 80 днём ниже 3:1 — статус решает arturuxui",
+    "Контраст иконок Icon 80 днём ниже 3:1 (component-deviation-avatar-icon-contrast, temporary) — нужна ли правка цвета, хозяин дизайнер, до readyfordev",
     "Tone=None у вариантов без тона: в стандартах значение не описано — вопрос Standards на приёмке",
     "Для Icon 80 нет сцены в блоке 2 и примера в блоке 8 — хозяин designer-19"
   ],
