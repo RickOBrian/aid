@@ -1,0 +1,30 @@
+{
+  "id": "component-deviation-switch-unchecked-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "Switch",
+  "product": "driver",
+  "standard": "skills/_shared/standards/accessibility.md §3 — контролы и графика не ниже 3:1 (should)",
+  "actual": "Checked=False: ручка Controls/Accent на треке Controls/Unchecked — Default: день 1,63:1, ночь 1,41:1; Pressed, трек со слоем 12 % Controls/Accent: день 1,53:1, ночь 1,35:1 (все ниже нормы). Трек считали поверх Bg/Primary: ночью он полупрозрачный (белый 16 %). Значения Driver Tokens прочитаны в Figma 2026-12-29.",
+  "reason": "Пробел токена: подходящей пары для невключённого трека в Driver нет, хекс не ставится (tokenGaps в component-switch.json).",
+  "recommendation": "Токен трека или ручки с контрастом не ниже 3:1 днём и ночью — через token-change-gate; токен решает arturuxui.",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-switch-unchecked-contrast.json",
+  "decisions": [
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "Да, оба",
+      "about": "ответ на вопрос «Исправить мастер Switch и записать контраст как временный отход?», чат Driver · Switch"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "Standards (чат arturuxui)",
+      "about": "отход уровня should: нужна запись, «соответствует» он не держит; рекомендация по статусу — temporary"
+    }
+  ],
+  "decidedBy": "arturuxui, 2026-12-29",
+  "created": "2026-12-29",
+  "author": "arturuxui"
+}
