@@ -1,0 +1,25 @@
+{
+  "id": "component-deviation-tag-motivation-warning-pressed-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "TagMotivation",
+  "product": "driver",
+  "standard": "skills/_shared/standards/component-states-guide.md §2.1 — контраст содержимого на нажатой заливке не ниже 4,5:1 днём и ночью; accessibility.md §3",
+  "actual": "Тон Warning (Default 1048:18981, штраф «−12») на floating-кнопке при нажатии, слой состояния — Texts/Primary 12 %. Текст Texts/Warning: день 3,96:1, ночь 3,60:1 — не проходит. Без нажатия — 5,01:1 и 5,22:1, проходит. Иконка Icons/Warning — те же значения, не ниже 3:1. Значения расчётные, по переменным Figma. Набор TagMotivation 1048:18989, Driver Components (o0IUYIS7vadbmXPXd81ql9).",
+  "reason": "Красный штраф при обычной подписи — вид экрана D3.1_Order offer (Order 6976:99952), подтверждён дизайнером 2026-12-29. Слой нажатия снижает контраст на время касания; своих цветов компонент не добавляет.",
+  "recommendation": "Принять: отход только на время нажатия. Токен не менять ради одного компонента; вернуться к записи, если изменится Texts/Warning, Buttons/Floating или слой нажатия.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-motivation.json",
+  "decisions": [
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui, в чате Button Motivation",
+      "quote": "Да, принять",
+      "about": "Принять отход по контрасту красного штрафа на floating при нажатии?"
+    }
+  ],
+  "decidedBy": "arturuxui 2026-12-29; should — по решению PD 2026-12-01 хватает записи и «соответствует» Standards",
+  "created": "2026-12-29",
+  "author": "arturuxui"
+}
