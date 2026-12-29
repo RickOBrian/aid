@@ -3,34 +3,35 @@
   "type": "component",
   "changeType": "changed",
   "taskType": "evolve",
-  "artifact": "Tab",
+  "artifact": "Chip",
   "componentId": "tab",
   "task": "designer-25",
   "issue": 493,
-  "pr": 504,
+  "pr": 846,
   "product": "driver",
-  "changeSummary": "Tab Driver — развитие (designer-25, issue #493, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Tab` 89:5270 (страница Tabs): 2 варианта, ось State = Active / Normal; родитель — Tabs 89:5279 (ось Quantity 2–5). В Web реализации нет. Токены совпадают с каноном Driver (Buttons/Primary, Buttons/Disabled, Texts/Primary, Texts/Primary Inverted, radius-20, space-2/8/12, Subtitles/Subtitle 1), новых не нужно. По сути это чип выбора смены: подпись «06:00 — 14:00» зашита в три текстовых слоя. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а»: компонент — ChipSelect с осью Selected (имя принято Standards, #506 п.4: Role + Entity, без пробелов); подпись — один слой label со свойством Label; фон невыбранного — Buttons/Secondary вместо Buttons/Disabled (визуал — дизайнеру); ось Selected (True / False) — долгосрочное состояние; недоступность — значение оси State (Default / Disabled), не BOOLEAN (#550): State (Default / Pressed / Disabled) × Selected × Size (недоступный — прозрачность 40 % на всём компоненте поверх выбранного и невыбранного вида, без токенов Buttons/Disabled и Texts/Disabled: одно из двух, не оба — #506 п.3, accessibility.md, ADR-006); Pressed — слой State 12 % цвета подписи варианта поверх заливки, 100–200 мс, затем смена Selected (states-guide §2.1, §6 п.4; решение arturuxui 30.11 вернуть Pressed вместо решения куратора 02.11 «отклик — смена Selected»); Focused и Hovered не поддерживаются — Driver мобильный, как у Switch, Balance и Button (states-guide §6.1; решение куратора arturuxui 02.11 по замечанию Standards, вместо кольца фокуса и Hover только для Web из ответа 27.10); высота 40, зона касания 44×44 — в спеке. Боевой макет: Copy_New-Driver-DEV XddnBR2XdC4l5HX7pPzTxF, Order History, «Menu / Orders» 6916:47752 → Frame 45 6916:46070 — ряд недель нарисован фреймами 32 px, Subtitle 2, выбранный — хексом; мастер не используется. Предложены в аудите, ответ куратора 28.10 «6а 7а 8а»: ось Size — M 40 · Subtitle 1 и S 32 · Subtitle 2 (S — как в Order History, выбранный на токенах вместо хекса); свой аудит Tabs 89:5279 (прокрутка на 360, слот вместо оси Quantity) — отдельной задачей; развести имена двух сетов Tabs (89:5279 и сегмент 89:5234) — сегмент отдельной задачей. Аудит — пейдж «👀 Tab · audit» 463:9568, блоки 0–8, день и ночь на 360, прототип выбора — рабочий компонент «.Tab · прототип» 465:512 на экземплярах, оси State (Default / Pressed) × Selected: касание показывает Pressed 150 мс и меняет Selected; мастер не правился. Текущей версии нет (currentVersion: null) — impact initial, первая версия 1.0.0 на границе релиза (#506 п.5, release-gate, component-gate). Заметка о миграции экземпляров Figma: сет Tab → ChipSelect, ось State (Active / Normal) → Selected (True / False), три текстовых слоя → свойство Label; в Tabs 89:5279 экземпляры перепривязать.",
+  "changeSummary": "Tab Driver — развитие (designer-25, issue #493, номер AID ждёт ai-tasks), флоу figma-library-workflow 0.8.0 §3.1. Мастер `Tab` 89:5270 (страница Tabs): 2 варианта, ось State = Active / Normal; родитель — Tabs 89:5279 (ось Quantity 2–5). В Web реализации нет. Токены совпадают с каноном Driver (Buttons/Primary, Buttons/Disabled, Texts/Primary, Texts/Primary Inverted, radius-20, space-2/8/12, Subtitles/Subtitle 1), новых не нужно. По сути это чип выбора смены: подпись «06:00 — 14:00» зашита в три текстовых слоя. По ответам куратора arturuxui 27.10 «1а 2а 3а 4а 5а»: компонент — ChipSelect с осью Selected (имя принято Standards, #506 п.4: Role + Entity, без пробелов); подпись — один слой label со свойством Label; фон невыбранного — Buttons/Secondary вместо Buttons/Disabled (визуал — дизайнеру); ось Selected (True / False) — долгосрочное состояние; недоступность — значение оси State (Default / Disabled), не BOOLEAN (#550): State (Default / Pressed / Disabled) × Selected × Size (недоступный — прозрачность 40 % на всём компоненте поверх выбранного и невыбранного вида, без токенов Buttons/Disabled и Texts/Disabled: одно из двух, не оба — #506 п.3, accessibility.md, ADR-006); Pressed — слой State 12 % цвета подписи варианта поверх заливки, 100–200 мс, затем смена Selected (states-guide §2.1, §6 п.4; решение arturuxui 30.11 вернуть Pressed вместо решения куратора 02.11 «отклик — смена Selected»); Focused и Hovered не поддерживаются — Driver мобильный, как у Switch, Balance и Button (states-guide §6.1; решение куратора arturuxui 02.11 по замечанию Standards, вместо кольца фокуса и Hover только для Web из ответа 27.10); высота 40, зона касания 44×44 — в спеке. Боевой макет: Copy_New-Driver-DEV XddnBR2XdC4l5HX7pPzTxF, Order History, «Menu / Orders» 6916:47752 → Frame 45 6916:46070 — ряд недель нарисован фреймами 32 px, Subtitle 2, выбранный — хексом; мастер не используется. Предложены в аудите, ответ куратора 28.10 «6а 7а 8а»: ось Size — M 40 · Subtitle 1 и S 32 · Subtitle 2 (S — как в Order History, выбранный на токенах вместо хекса); свой аудит Tabs 89:5279 (прокрутка на 360, слот вместо оси Quantity) — отдельной задачей; развести имена двух сетов Tabs (89:5279 и сегмент 89:5234) — сегмент отдельной задачей. Аудит — пейдж «👀 Tab · audit» 463:9568, блоки 0–8, день и ночь на 360, прототип выбора — рабочий компонент «.Tab · прототип» 465:512 на экземплярах, оси State (Default / Pressed) × Selected: касание показывает Pressed 150 мс и меняет Selected; мастер не правился. Текущей версии нет (currentVersion: null) — impact initial, первая версия 1.0.0 на границе релиза (#506 п.5, release-gate, component-gate). Заметка о миграции экземпляров Figma: сет Tab → Chip, ось State (Active / Normal) → Selected (True / False), три текстовых слоя → свойство Label; в Tabs 89:5279 экземпляры перепривязать. Имя — Chip вместо ChipSelect: решение arturuxui 28.12 дословно «Давай делать как в райдере», на уточнение «только имя или и устройство» — «Только имя Chip (Recommended)»; Standards 28.12: рабочий набор до приёмки — `.Chip`, мастер 89:5270 до мержа PR реестра не переименовывать. Отличия от Chip Rider намеренные (Standards 28.12: одна сущность — одно имя и одинаковые названия общих свойств, набор и вид — по нуждам продукта): в Driver есть Disabled, нажатие — слой 12 % вместо токенов Pressed, ось Size M / S вместо одного размера, нет оси Surface и иконок; Selected, State Default / Pressed и Label совпадают. Сборка 28.12 (этап 6): пейдж «🚧 Chip · construction» 1246:3984, набор `.Chip` 1246:5320 (12 вариантов State × Selected × Size, свойство Label#1246:0), гайд — блоки 0–8, 10, 11, секция Changelog · Chip 1246:4363; аудит перенесён в Archive секцией «Chip · audit · 2026-12-28» 1251:19737 (id блоков прежние); мастер Tab 89:5270 и наборы Tabs не менялись. Проверка 28.12 (ds-component-check и persefona-figma-lint): зона касания — iOS 44×44 pt, Android 48×48 dp (accessibility.md; уточняет «44×44» выше); реакции набора — ON_CLICK меняет Selected, ON_PRESS показывает Pressed, без таймера, как у Switch и Checkbox; объявление для скринридера — блок 5.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
-    "description": "ChipSelect (бывший Tab): оси State (Default, Pressed, Disabled), Selected и Size (M 40, S 32), подпись одним свойством Label, нажатый — слой 12 % цвета подписи, недоступный — прозрачность 40 %, невыбранный — на Buttons/Secondary"
+    "description": "Chip (бывший Tab): оси State (Default, Pressed, Disabled), Selected и Size (M 40, S 32), подпись одним свойством Label, нажатый — слой 12 % цвета подписи, недоступный — прозрачность 40 %, невыбранный — на Buttons/Secondary. Экземпляры Tab сами не обновятся: замена по таблице соответствия (блок 11 гайда)"
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
-    "auditPage": "463:9568",
+    "auditPage": null,
     "componentPage": "194:3099",
     "components": {
       "tab": "89:5270",
-      "tabs": "89:5279"
+      "tabs": "89:5279",
+      "chip": "1246:5320"
     },
     "input": {
       "fileKey": "XddnBR2XdC4l5HX7pPzTxF",
       "node": "6916:46070"
     },
-    "auditSection": "463:9568",
+    "auditSection": "1251:19737",
     "auditBlocks": {
       "cover": "463:9569",
       "0": "463:9666",
@@ -46,12 +47,31 @@
     },
     "auditPrototypes": {
       ".Tab · прототип": "465:512"
+    },
+    "auditArchivePage": "619:3734",
+    "constructionPage": "1246:3984",
+    "constructionSection": "1246:3985",
+    "changelogSection": "1246:4363",
+    "componentKey": "b54a76f97abab806c5f8b073ebd2e800e8428060",
+    "guide": "1246:3985",
+    "guideBlocks": {
+      "cover": "1246:3987",
+      "1": "1246:3988",
+      "2": "1246:4029",
+      "3": "1246:4030",
+      "4": "1246:4031",
+      "5": "1246:4032",
+      "6": "1246:4033",
+      "7": "1246:4034",
+      "8": "1246:4035",
+      "10": "1246:4036",
+      "11": "1246:4037"
     }
   },
   "proposal": {
-    "componentName": "ChipSelect",
-    "codeName": "ChipSelect",
-    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Tab 89:5270; аудит 463:9568, прототип .Tab · прототип 465:512 (State Default / Pressed × Selected)",
+    "componentName": "Chip",
+    "codeName": "Chip",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, мастер Tab 89:5270; аудит 1251:19737 (Archive), сборка 1246:3984, набор .Chip 1246:5320, прототип .Tab · прототип 465:512 (State Default / Pressed × Selected)",
     "tokensRequired": [
       "Buttons/Primary",
       "Buttons/Secondary",
@@ -91,7 +111,7 @@
     "statesSpec": {
       "source": "RickOBrian/aid#504 issuecomment-7267576015 (Standards, 2026-11-30): Pressed возвращён решением arturuxui 30.11; component-states-guide §2.1",
       "Pressed": {
-        "layer": "State над экземпляром, поверх заливки чипа (states-guide §2.1); заливка — токен подписи варианта, 100 %, прозрачность слоя 12 %",
+        "layer": "State над экземпляром, поверх заливки чипа (states-guide §2.1); заливка — токен подписи варианта, прозрачность слоя 12 %",
         "color": {
           "Selected=False": "Texts/Primary",
           "Selected=True": "Texts/Primary Inverted"
@@ -111,7 +131,7 @@
         },
         "maxDurationMs": 200,
         "durationSource": "skills/_shared/standards/component-states.json (pressed maxDurationMs 200), component-states-guide §6 п.4; motion-токенов в Driver нет — не пробел",
-        "next": "default или selected: касание невыбранного — Pressed → Selected=True; повторное касание выбранного — Selected=True + Pressed → Selected=False"
+        "next": "Selected меняется на отпускании: касание невыбранного — Pressed → Selected=True. Повторное касание выбранного в прототипе даёт Selected=False; правило ряда (снимается ли выбор) не решено — openQuestions, вопрос продакту"
       }
     },
     "modes": [
@@ -125,7 +145,8 @@
       "typography": "semantic-token",
       "sizeM40": "raw-value",
       "sizeS32": "raw-value",
-      "touchTarget44": "platform-convention"
+      "touchTarget44": "platform-convention",
+      "touchTargetAndroid48": "platform-convention"
     },
     "confidence": "medium",
     "namingException": false,
@@ -161,10 +182,18 @@
       "quote": "30.10 я решил, что можно делать без Pressed состояний. Сейчас это надо отменить — нам нужно делать состояния Pressed. Если нет подходящего токена, то чаты должны говорить о том, что его нужно добавить.",
       "replaces": "решение 2026-11-02 по Pressed",
       "status": "цитата из чата Standards (arturuxui); в PR — RickOBrian/aid#504 issuecomment-7267576015"
+    },
+    {
+      "date": "2026-12-28",
+      "by": "arturuxui",
+      "quote": "Давай делать как в райдере",
+      "about": "имя компонента — Chip вместо ChipSelect; на уточнение — «Только имя Chip (Recommended)»: устройство по аудиту #504"
     }
   ],
   "openQuestions": [
     "Аудит Tabs 89:5279 (прокрутка на 360, слот вместо оси Quantity) — отдельной задачей, строка на доске у ai-tasks (блок 8, вопрос 6)",
-    "Развести имена двух сетов Tabs (89:5279 и сегмент 89:5234) — отдельной задачей (блок 8, вопрос 7)"
+    "Развести имена двух сетов Tabs (89:5279 и сегмент 89:5234) — отдельной задачей (блок 8, вопрос 7)",
+    "Product Logic: в базе по Driver записи о ряде выбора нет — всегда ли выбрано одно значение или повторное касание снимает выбор; бывают ли недоступные значения",
+    "Предельная ширина чипа с длинной подписью — решает куратор (блок 6)"
   ]
 }
