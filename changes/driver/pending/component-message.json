@@ -136,6 +136,7 @@
   "task": "AID-LU-35",
   "taskKey": "AID-LU-35",
   "issue": 857,
+  "pr": 859,
   "openQuestions": [
     "Standards: 1) один Message с осью Direction или два набора; рекомендация — один",
     "Standards: 2) имя оси места в группе вместо Side; рекомендация — Position = First / Next",
