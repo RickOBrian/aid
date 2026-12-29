@@ -6,14 +6,14 @@
   "artifact": "Message",
   "componentId": "message",
   "product": "driver",
-  "changeSummary": "Message Driver — аудит (AID-LU-35, issue #857), только этап аудита по figma-library-workflow §3.1; мастера не правились. Наборы `Left` 89:4088 (6 вариантов) и `Right` 89:4115 (4 варианта) со страницы «❄️ Chat» 194:3101 разобраны одним аудитом. Предложение: один набор Message, оси Direction (Incoming / Outgoing) и Position (First / Next) вместо Side; ось Rows убрана — время всегда справа внизу; свойства Text, Time, Show Time, Show Status; статус отправки — внутренняя часть .MessageStatus (Loading / Failed / Edit); «печатает» — отдельный компонент MessageTyping с осью Position. Новых токенов не нужно; время и точки «печатает» ниже порога контраста, предложены другие действующие токены. В New Driver - DEV 203 экземпляра старой библиотеки: чат с клиентом (Left 43, Right 21) и бот регистрации (139 Left, все перекрашены на Bg/Secondary и Bg/Accent). Имя Message принято — component-naming-registry 1.0.0. Текущей версии нет, импакт — initial.",
+  "changeSummary": "Message Driver — аудит (AID-LU-35, issue #857), только этап аудита по figma-library-workflow §3.1; мастера не правились. Наборы `Left` 89:4088 (6 вариантов) и `Right` 89:4115 (4 варианта) со страницы «❄️ Chat» 194:3101 разобраны одним аудитом. Предложение: один набор Message, оси Direction (Incoming / Outgoing) и Position (First / Next) вместо Side; ось Rows (One / Several) остаётся: у короткого время справа, у длинного — под текстом; компонент занимает всю ширину строки, ширину пузыря задаёт внутренний отступ (space-24 у свободного края); свойства Text, Time, Show Time, Show Status; статус отправки — внутренняя часть .MessageStatus (Loading / Failed / Edit); «печатает» — отдельный компонент MessageTyping с осью Position. Новых токенов не нужно; время и точки «печатает» ниже порога контраста, предложены другие действующие токены. В New Driver - DEV 203 экземпляра старой библиотеки: чат с клиентом (Left 43, Right 21) и бот регистрации (139 Left, все перекрашены на Bg/Secondary и Bg/Accent). Имя Message принято — component-naming-registry 1.0.0. Текущей версии нет, импакт — initial.",
   "currentVersion": null,
   "proposedSemVerImpact": "initial",
   "proposedVersion": null,
   "proposedChangelogEntry": {
     "kind": "added",
     "impact": "initial",
-    "description": "Message: сообщение чата одним компонентом вместо Left и Right — направление, место в группе, время и статус отправки"
+    "description": "Message: сообщение чата одним компонентом вместо Left и Right — направление, место в группе, раскладка времени и статус отправки"
   },
   "proposal": {
     "componentName": "Message",
@@ -36,7 +36,9 @@
       "space-4",
       "Icons/Primary",
       "radius-8",
-      "Subtitles/Subtitle 1 Bold"
+      "space-24",
+      "space-2",
+      "Texts/Primary Dark Ind"
     ],
     "variants": {
       "Direction": [
@@ -59,7 +61,11 @@
         "Focused",
         "Disabled"
       ],
-      "note": "Предложение аудита, ждёт ответов блока 8. Нажатие есть только у неотправленного сообщения (повтор) и у карандаша; что нажимается и вид Pressed — вопрос 12. Subtitles/Subtitle 1 Bold — только при варианте 13а. MessageTyping — отдельная задача и своя запись после ответа на вопрос 9"
+      "note": "Ответы куратора 2026-12-29 — в decisions. Ширина: строка Fill, у свободного края space-24, со статусом space-24 + 24 + space-8; предел пузыря = строка − 24 или − 56. Нажатие есть только у неотправленного сообщения (всё сообщение) и у карандаша. Жирных слов нет. MessageTyping, системная строка с датой, документ и фото — отдельные компоненты, своими задачами и записями; имена — со Standards.",
+      "Rows": [
+        "One",
+        "Several"
+      ]
     },
     "modes": [
       "day",
@@ -68,7 +74,11 @@
     "contrast": {
       "timeIncoming": {
         "now": "Texts/Tertiary 2.63 / 3.35",
-        "proposed": "Texts/Secondary 4.42 / 7.62"
+        "options": [
+          "Texts/Secondary 4.42 / 7.62",
+          "Texts/Secondary с 55 % вместо 54 % днём 4.57 (изменение токена Driver)",
+          "Texts/Primary 14.05 / 13.90"
+        ]
       },
       "timeOutgoing": {
         "now": "Texts/Secondary Light Ind 3.44 / 3.05",
@@ -78,10 +88,15 @@
         "now": "Icons/Inactive 1.87 / 1.67",
         "proposed": "Icons/Secondary 4.42 / 4.68"
       },
-      "note": "После замены время Incoming днём 4.42 при норме 4.5 — при варианте 4а нужна запись component-deviation-message-time-contrast",
+      "note": "Цвет времени входящего — вопрос 4, открыт: куратор сначала смотрит токены",
       "pressedOutgoing": {
-        "proposed": "слой Texts/Primary Light Ind 12 % на Messages/Action: текст 4.73 / 3.83",
-        "note": "ночью ниже 4.5 — при варианте 12а нужна запись отхода"
+        "options": [
+          "слой Texts/Primary Light Ind 12 %: 4.73 / 3.83",
+          "слой Texts/Primary Dark Ind 12 %: 6.69 / 5.53",
+          "заливка Buttons/Accent Deep: 7.97 / 7.97"
+        ],
+        "proposed": "слой Texts/Primary Dark Ind 12 %",
+        "note": "component-states-guide §2.1 (should) — слой цвета содержимого; тёмный слой согласует Standards"
       }
     },
     "confidence": "medium",
@@ -138,18 +153,68 @@
   "issue": 857,
   "pr": 859,
   "openQuestions": [
-    "Standards: 1) один Message с осью Direction или два набора; рекомендация — один",
-    "Standards: 2) имя оси места в группе вместо Side; рекомендация — Position = First / Next",
-    "arturuxui: 3) время всегда справа внизу, без оси Rows, или две раскладки; рекомендация — справа внизу",
-    "arturuxui: 4) цвет времени и точек; рекомендация — Texts/Secondary, Texts/Primary Light Ind, Icons/Secondary",
-    "arturuxui: 5) цвет пузырей в регистрации; рекомендация — те же Messages/*",
-    "arturuxui: 6) скрытое время в регистрации; рекомендация — свойство Show Time",
-    "arturuxui и продакт Driver: 7) карандаш у сообщения водителя; рекомендация — оставить как Status = Edit (Product Logic: driver/registration.flow.json#sec-city, #perms), у текстовых сообщений в макете его нет ни разу",
-    "arturuxui и продакт Driver: 8) статус отправки внутри Message или снаружи; рекомендация — внутри, Loading / Failed (Product Logic: driver/order.flow.json#chat)",
-    "arturuxui и продакт Driver, имя — Standards: 9) «печатает» — отдельный компонент MessageTyping, State или убрать; рекомендация — отдельный компонент, Position = First / Next",
-    "Standards: 10) системная строка, дата, документ и фото — отдельные компоненты или слот; рекомендация — отдельные",
-    "arturuxui: 11) предел ширины пузыря 304 (как у Left; у Right сейчас 272) или 320; рекомендация — 304, со статусом при полях 16 — до 296",
-    "arturuxui и продакт Driver: 12) повтор неотправленного — нажатие на всё сообщение со знаком или только на знак; рекомендация — на всё сообщение, Pressed слоем 12 %",
-    "arturuxui и Standards: 13) жирные слова в сообщении бота; рекомендация — разрешить форматирование внутри текста"
+    "arturuxui: 4) цвет времени входящего: Texts/Secondary с 55 % вместо 54 % в Driver, Texts/Primary или Texts/Secondary с записью отхода; рекомендация — 55 %. Ответ 2026-12-29: «4 посмотрю сначала токены»",
+    "arturuxui: 5) цвет пузырей в регистрации. Ответ 2026-12-29: «5а, если это сейчас так сделано» — сейчас не так: Bg/Secondary и Bg/Accent вместо Messages/Default и Messages/Action; рекомендация — Messages/*",
+    "arturuxui и Standards: 12) вид Pressed без отхода по контрасту; рекомендация — слой Texts/Primary Dark Ind 12 %",
+    "продакт Driver: 7) карандаш в регистрации, 8) статусы отправки, 9) «печатает», 12) повтор нажатием на всё сообщение — подтвердить ответы куратора",
+    "Standards: 1) один Message с Direction, 2) Position = First / Next, 10) отдельные компоненты для системной строки с датой, документа и фото — подтвердить",
+    "Standards: имена семейства — рабочие MessageBubbleText / MessageBubbleDoc / MessageBubbleImage / MessageBubbleSystem против принятого Message (component-naming-registry 1.0.0), и MessageTyping"
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "1а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "2а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "3б"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "6а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "7а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "8а, но лучше сделать иконками"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "9а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "10 системная строка и дата отдельным компонентом (два варианта), документы и фото отдельный компонент пузыря, но стилистически должен походить на текстовую (условно, будет MessageBubbleText, MessageBubbleDoc, MessageBubbleImage, MessageBubbleSystem, но нейминг еще подумаем со стандартами)"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "11 это зависит от ширины экрана, поэтому компонент надо будет собрать так, чтобы он занимал всю ширину, а ширина самого пузыря регулировалась внутренними отступами, которые можно посмотреть сейчас (ты же откуда-то взял текущие предлагаемые значения)"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "12а, но надо посмотреть токены, может, не будем отходить, а сделаем нормальную версию"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "13б"
+    }
   ]
 }
