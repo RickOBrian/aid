@@ -1,0 +1,25 @@
+{
+  "id": "component-deviation-message-pressed-layer",
+  "type": "component",
+  "exceptionType": "states",
+  "artifact": "Message",
+  "product": "driver",
+  "standard": "skills/_shared/standards/component-states-guide.md §2.1 — Pressed: слой цвета содержимого 12 % поверх заливки (should)",
+  "actual": "Direction=Outgoing, нажатие на неотправленное сообщение: слой 12 % Texts/Primary Dark Ind на Messages/Action вместо слоя Texts/Primary Light Ind. Контраст текста — 6,69:1 днём и 5,53:1 ночью. Значения Driver Tokens прочитаны в Figma 2026-12-29.",
+  "reason": "Слой цвета содержимого (Texts/Primary Light Ind 12 %) даёт 4,73:1 днём и 3,83:1 ночью — ночью ниже нормы 4,5:1 (accessibility.md). Тёмный слой проходит в обеих темах.",
+  "recommendation": "Оставить тёмный слой до просмотра куратором; позже возможен новый токен со значениями Buttons/Accent Deep — 7,97:1 в обеих темах, тогда запись снимается.",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-message-pressed-layer.json",
+  "decisions": [
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "12 — Давай попробуем пока твою рекомендацию, а потом посмотрим, может, сделаем новый токен со значениями из Buttons/Accent Deep.",
+      "about": "цвет нажатия неотправленного сообщения"
+    }
+  ],
+  "decidedBy": "arturuxui, 2026-12-29",
+  "created": "2026-12-29",
+  "author": "arturuxui"
+}
