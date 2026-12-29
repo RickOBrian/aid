@@ -102,10 +102,16 @@
       "by": "arturuxui, в чате 💠 Driver · Row Avatar",
       "quote": "Да, сделай подложку Photo и внеси ответы Даниила, а круг 80px здесь один из вариантов этого компонента, IconSurface живет отдельно",
       "about": "Подложка Photo в мастере; круг 80 — вариант этого компонента, а не IconSurface"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "Type=Icon",
+      "about": "Как назвать вариант Avatar с кругом 80 и цветной иконкой?"
     }
   ],
   "openQuestions": [
-    "Круг 80 с цветной иконкой (деньги, карта) — вариант Avatar (arturuxui 29.12): как назвать значение Type и какие иконки и цвета в него входят; не собран — хозяин designer-19, решает arturuxui. Подложкам нужны Bg/Positive Secondary и Bg/Special Secondary, библиотека Driver Tokens с ними не опубликована"
+    "Вариант Avatar Type=Icon (круг 80, иконки денег и карты, arturuxui 29.12) не собран: как в наборе задаются две цветовые пары — хозяин designer-19, решает arturuxui. Подложкам нужны Bg/Positive Secondary и Bg/Special Secondary из Driver Tokens"
   ],
   "proposal": {
     "componentName": "Avatar, IconSurface",
