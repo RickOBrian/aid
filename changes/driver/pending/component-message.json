@@ -39,7 +39,10 @@
       "space-2",
       "Texts/Primary Dark Ind",
       "space-0",
-      "space-32"
+      "space-32",
+      "Strokes/Separator",
+      "Texts/Warning",
+      "Icons/Accent"
     ],
     "variants": {
       "Direction": [
@@ -91,13 +94,66 @@
         ],
         "proposed": "слой Texts/Primary Dark Ind 12 %",
         "note": "component-states-guide §2.1 (should) — слой цвета содержимого; тёмный слой согласует Standards; позже куратор может завести токен со значениями Buttons/Accent Deep"
+      },
+      "date": {
+        "now": "Texts/Tertiary 2.68 / 3.53",
+        "proposed": "Texts/Secondary 4.61 / 8.66"
+      },
+      "systemWarningTime": {
+        "now": "Texts/Warning, слой 80 % 3.86 / 3.78",
+        "proposed": "Texts/Warning 5.01 / 5.22"
+      },
+      "docLabel": {
+        "now": "Texts/Accent на Messages/Default 4.81 / 3.77",
+        "proposed": "Texts/Primary 14.05 / 13.90"
+      },
+      "docIcon": {
+        "now": "Icons/Accent 4.81 / 3.01",
+        "note": "норма 3; ночью впритык"
       }
     },
     "confidence": "medium",
     "namingException": false,
     "architectureException": false,
     "reviewAt": "audit-acceptance",
-    "tokenGaps": []
+    "tokenGaps": [],
+    "relatedComponents": {
+      "note": "Входят в эту же задачу по ответу куратора (вопрос 10); имена рабочие, решают со Standards. Своя запись у каждого — перед сборкой.",
+      "MessageTyping": {
+        "Position": [
+          "First",
+          "Next"
+        ],
+        "Step": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "MessageBubbleSystem": {
+        "Type": [
+          "Date",
+          "System"
+        ]
+      },
+      "MessageBubbleDoc": {
+        "Position": [
+          "First",
+          "Next"
+        ],
+        "direction": "только Incoming: от водителя документов в макете нет"
+      },
+      "MessageBubbleImage": {
+        "Direction": [
+          "Incoming",
+          "Outgoing"
+        ],
+        "Position": [
+          "First",
+          "Next"
+        ]
+      }
+    }
   },
   "figma": {
     "fileKey": "o0IUYIS7vadbmXPXd81ql9",
@@ -132,7 +188,11 @@
       ".Message · audit": "1329:1469",
       ".MessageStatus · audit": "1329:1446",
       ".MessageTyping · audit": "1329:1482",
-      ".MessageRetry · proto": "1329:1514"
+      ".MessageRetry · proto": "1329:1514",
+      ".MessageBody · audit": "1377:4105",
+      ".MessageBubbleSystem · audit": "1377:5780",
+      ".MessageBubbleDoc · audit": "1377:5797",
+      ".MessageBubbleImage · audit": "1377:5816"
     }
   },
   "relatedTokenChanges": [],
@@ -148,6 +208,11 @@
   "pr": 859,
   "openQuestions": [
     "arturuxui и продакт Driver: 14) отметки «доставлено» и «прочитано»: в Driver Icons есть check (0:214), двойной галочки нет; рекомендация — сейчас не делать",
+    "arturuxui: 15) красная системная строка; рекомендация — свойство Tone = Default / Warning",
+    "arturuxui: 16) курсив системной строки; рекомендация — обычный Bodies/Body 2, стиля с курсивом в Driver нет",
+    "arturuxui: 17) цвет подписи документа; рекомендация — Texts/Primary, цветная только иконка",
+    "arturuxui: 18) углы документа и фото; рекомендация — как у сообщения, по Position",
+    "arturuxui и продакт Driver: 19) карандаш на фото; рекомендация — слева, как у сообщения",
     "Standards: 12.1) Pressed тёмным слоем Texts/Primary Dark Ind 12 % вместо слоя цвета содержимого (component-states-guide §2.1, should) — согласовать",
     "продакт Driver: 7) карандаш в регистрации, 8) статусы отправки, 9) «печатает», 12) повтор нажатием на всё сообщение — подтвердить ответы куратора",
     "Standards: 1) один Message с Direction, 2) Position = First / Next, 10) отдельные компоненты для системной строки с датой, документа и фото — подтвердить",
