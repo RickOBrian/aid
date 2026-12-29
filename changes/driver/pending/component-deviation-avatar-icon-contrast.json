@@ -1,0 +1,29 @@
+{
+  "id": "component-deviation-avatar-icon-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "Avatar",
+  "product": "driver",
+  "standard": "skills/_shared/standards/accessibility.md §3 — контраст иконок не ниже 3:1 (WCAG 1.4.11)",
+  "actual": "Type=Icon, Size=80. Tone=Positive: Icons/Positive на Bg/Positive Secondary — день 2,63:1, ночь 3,81:1. Tone=Special: Icons/Special Pale на Bg/Special Secondary поверх Bg/Primary — день 2,61:1, ночь 4,52:1.",
+  "reason": "Цвета — как в макетах дизайнера Order History (28.12): деньги зелёные, карта синяя. Ночью обе пары проходят.",
+  "recommendation": "Готовой пары с 3:1 в обеих темах среди проверенных цветов нет: #0E8A3D на зелёной подложке — 4,01/2,50; Icons/Special на синей — 4,47/2,64.",
+  "status": "temporary",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-avatar-icon-contrast.json",
+  "decisions": [
+    {
+      "date": "2026-12-28",
+      "by": "дизайнер frank.daniil, комментарий Figma 2059456577",
+      "quote": "для некоторых иконок есть конкретные цвета: деньги - зеленый, карта - синий"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui, в чате 💠 Driver · Row Avatar",
+      "quote": "пока применяем, потом все равно покажем дизайнеру, он уже сможет сказать точнее надо ли править",
+      "about": "Принять отход по контрасту иконок Icon 80 днём (2,6:1 при норме 3:1)? Статус — temporary до ответа дизайнера"
+    }
+  ],
+  "created": "2026-12-29",
+  "author": "arturuxui"
+}
