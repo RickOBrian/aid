@@ -2,7 +2,7 @@
   "id": "component-motivation",
   "taskKey": "AID-LU-24",
   "issue": 486,
-  "pr": 842,
+  "pr": 861,
   "task": "designer-18",
   "type": "component",
   "changeType": "changed",
@@ -218,9 +218,9 @@
     },
     {
       "date": "2026-12-30",
-      "by": "дизайнер продукта, передал arturuxui в чате Button Motivation",
+      "by": "arturuxui, в чате Button Motivation",
       "quote": "Да, принял",
-      "about": "Ответ arturuxui на вопрос «Даниил принял сборку с двумя тонами?»: сборка из двух тонов — Warning и Secondary — принята дизайнером"
+      "about": "Ответ на вопрос «Даниил принял сборку с двумя тонами?»: сборку из двух тонов — Warning и Secondary — дизайнер принял"
     }
   ],
   "relatedDeviations": [
