@@ -1,0 +1,31 @@
+{
+  "id": "component-deviation-tag-motivation-secondary-pressed-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "TagMotivation",
+  "product": "driver",
+  "standard": "skills/_shared/standards/component-states-guide.md §2.1 — контраст содержимого на нажатой заливке не ниже 4,5:1 днём и ночью; accessibility.md §3",
+  "actual": "Тон Secondary (Default 1130:2156, значение 0 — «без штрафа») на floating-кнопке при нажатии, слой состояния — Texts/Primary 12 %. Текст Texts/Secondary: день 4,33:1 — не проходит, ночь 6,50:1 — проходит. Без нажатия — 4,59:1 и 8,64:1. Иконка Icons/Secondary в обоих режимах не ниже 3:1. Значения расчётные. Набор TagMotivation 1048:18989, Driver Components (o0IUYIS7vadbmXPXd81ql9).",
+  "reason": "Texts/Secondary днём проходит на Buttons/Floating с малым запасом (4,59:1), слой нажатия снижает контраст на время касания. Тон Secondary для значения 0 выбран по виду Order 6427:16839; своих цветов компонент не добавляет.",
+  "recommendation": "Принять: отход только на время нажатия и только днём, Secondary ставится только на floating. Токен не менять ради одного компонента; вернуться к записи, если изменится Texts/Secondary или слой нажатия.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-motivation.json",
+  "decisions": [
+    {
+      "date": "2026-12-22",
+      "by": "arturuxui, в чате Button Motivation",
+      "quote": "Да, Secondary",
+      "about": "Тон Secondary для значения 0"
+    },
+    {
+      "date": "2026-12-28",
+      "by": "arturuxui, в чате Standards",
+      "quote": "Да, оба",
+      "about": "Принять отход по контрасту у TagMotivation и опубликовать вердикт по #842? (вопрос задан вместе с вопросом о PR реестра имён)"
+    }
+  ],
+  "decidedBy": "arturuxui 2026-12-28; should — по решению PD 2026-12-01 хватает записи и «соответствует» Standards",
+  "created": "2026-12-28",
+  "author": "arturuxui"
+}
