@@ -1,0 +1,37 @@
+{
+  "id": "icons-motivation-round",
+  "type": "icon",
+  "changeType": "changed",
+  "artifact": "Icons/Wilhelm",
+  "collectionName": "icons",
+  "product": "driver",
+  "changeSummary": "В файле иконок Driver AwRpEGfyeNjRbZP8KGG1wy (страница Icons 0:88, фрейм operations) у мастера motivation_round 145:15 заменён вектор: спидометр со стрелкой вместо буквы M в круге. Имя, ключ компонента и размер 24×24 прежние. Библиотеку опубликовал arturuxui, статус мастера — CURRENT. Версия 1.2.0 внесена в таблицу Figma 5503:18 (строка 5712:52) и в tokens/driver-icons-changelog.json; SVG в Presentbook — экспорт мастера, заливка #2D2C2E, как у остальных иконок раздела.",
+  "currentVersion": "1.1.1",
+  "proposedSemVerImpact": "minor",
+  "proposedVersion": "1.2.0",
+  "proposedChangelogEntry": {
+    "kind": "changed",
+    "impact": "minor",
+    "description": "Изменён рисунок иконки motivation_round: спидометр вместо буквы M в круге"
+  },
+  "icons": [
+    "motivation_round"
+  ],
+  "relatedTokenChanges": [],
+  "reviewRoute": "/icons",
+  "sourcePath": "pages/aid-portal/public/icons/operations/",
+  "decisions": [
+    {
+      "date": "2026-12-30",
+      "by": "arturuxui",
+      "quote": "1.2.0 — новый рисунок",
+      "about": "Причина замены — новое решение дизайна при прежних имени и назначении; версия minor"
+    }
+  ],
+  "openQuestions": [],
+  "status": "released",
+  "created": "2026-12-30",
+  "author": "arturuxui",
+  "releasedVersion": "1.2.0",
+  "released": "2026-12-30"
+}
