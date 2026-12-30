@@ -75,11 +75,11 @@
 | AID-LU-28 | Designer · 💠 Driver · Search Field | Аудит компонента Driver ([#490](https://github.com/RickOBrian/aid/issues/490)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#501](https://github.com/RickOBrian/aid/pull/501) | «соответствует» Standards; слито PD 2026-12-16; недоступное ночью 16 → 24 % и контраст подсказки — в напоминание PD (PLAN-2026-12-09 п.7) |
 | AID-LU-29 | Designer · 💠 Driver · Driver Arrow | Аудит компонента Driver ([#491](https://github.com/RickOBrian/aid/issues/491)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#500](https://github.com/RickOBrian/aid/pull/500) | «соответствует» Standards на f0286b34; градиентные токены откачены (`arturuxui` 2026-12-09), грани снова на хексах, стрелка — иллюстрация; PR #500 слито PD 2026-12-16; отход `component-deviation-arrow-location-faces` (temporary) ждёт PD в [#566](https://github.com/RickOBrian/aid/issues/566) |
 | AID-LU-30 | Designer · 💠 Driver · Lane Arrow | Аудит компонента Driver ([#492](https://github.com/RickOBrian/aid/issues/492)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#505](https://github.com/RickOBrian/aid/pull/505) | «соответствует» Standards; слито PD 2026-12-16; размер вложенной иконки — ось Width у ArrowLane и IconManeuver; Color 2 — та же неактивная стрелка с прозрачностью 54 %, проверка скриптом на 136 иконках (PLAN-2026-12-18 п.2) |
-| AID-LU-31 | Designer · 💠 Driver · Tab | Аудит компонента Driver ([#493](https://github.com/RickOBrian/aid/issues/493)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#504](https://github.com/RickOBrian/aid/pull/504) | «соответствует» Standards с Pressed (2026-11-30); слито PD 2026-12-16 |
+| AID-LU-31 | Designer · 💠 Driver · Tab | Аудит компонента Driver ([#493](https://github.com/RickOBrian/aid/issues/493)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#504](https://github.com/RickOBrian/aid/pull/504) | «соответствует» Standards с Pressed (2026-11-30); слито PD 2026-12-16; сборка под именем Chip — [#846](https://github.com/RickOBrian/aid/pull/846), «соответствует» Standards, ждёт мержа PD; ссылку на сборку принимающему дизайнеру отправляет `arturuxui` 2026-12-30; недоступные значения — [#853](https://github.com/RickOBrian/aid/issues/853) |
 | AID-LU-32 | Designer · 💠 Driver · ActionBarItem | Аудит компонента Driver ActionBarItem, бывш. Balance (переименован по просьбе `arturuxui` 2026-12-16, пейдж `🚧 ActionBarItem · construction` 541:1568; имена `.ActionBarItem` / `.bar/button` — вопрос у `arturuxui`) ([#494](https://github.com/RickOBrian/aid/issues/494)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#495](https://github.com/RickOBrian/aid/pull/495) | «соответствует» Standards; ждёт мержа PD (#564); имя нижнего бара — PD ([#771](https://github.com/RickOBrian/aid/issues/771)) |
 | AID-LU-33 | Designer · 💠 Driver · Badges | Аудит компонента Driver ([#507](https://github.com/RickOBrian/aid/issues/507)) и сборка по протоколу `figma-library-workflow`, pending «Развитие» — [#508](https://github.com/RickOBrian/aid/pull/508) | «соответствует» Standards — публикация вердикта (PLAN-2026-12-09 п.1); слито PD 2026-12-16; вопросы блока 8 — по комментариям дизайнера (п.2); заливка счётчика — в напоминание PD (п.7) |
 | AID-LU-34 | Designer · 💠 Driver · Spinner | Сборка компонента `.Spinner` в Driver Components по образцу Rider 1033:2, иконка spinner из Driver Icons экземпляром; вкладывается в Loading у Button, Switch, Balance (задача от Designer · Rework 2026-12-01, решение `arturuxui`) | «соответствует, с отклонением» Standards ([#712](https://github.com/RickOBrian/aid/pull/712), слито PD 2026-12-16); issue [#723](https://github.com/RickOBrian/aid/issues/723); анимация в `.Spinner/Arc` и метка `ready-to-publish` на #723 — PD (#564) |
-| AID-LU-35 | Designer · 💠 Driver · Message | Аудит компонента Driver ([#857](https://github.com/RickOBrian/aid/issues/857)) по протоколу `figma-library-workflow` §3.1: наборы `Left` 89:4088 и `Right` 89:4115 одним аудитом; сборка — отдельным решением (задача от Designer · Rework 2026-12-29, решение `arturuxui`) | в работе: аудит |
+| AID-LU-35 | Designer · 💠 Driver · Message | Аудит компонента Driver ([#857](https://github.com/RickOBrian/aid/issues/857)) по протоколу `figma-library-workflow` §3.1: наборы `Left` 89:4088 и `Right` 89:4115 одним аудитом; сборка — отдельным решением (задача от Designer · Rework 2026-12-29, решение `arturuxui`) | «соответствует» Standards — аудит, [#859](https://github.com/RickOBrian/aid/pull/859) (2026-12-30), ждёт мержа PD; `Type` у `MessageSystem` — Date / Event, внести после мержа; вопросы продакту Driver переданы лично `arturuxui`, ждут ответа |
 
 ## Вопросы инженера
 
@@ -309,6 +309,35 @@ P0–P3, источник. Пункт закрывается ссылкой на
 | 5 | P3 | Style Migration | Работа 11–27.11 в ветке форка `style-migration/new-rider-dev-taxi`: а — PR сейчас, б — после мержа #801, в — сначала прочитать комментарии в #573 | закрыт — «Решения» |
 | 6 | P3 | Hub | Статусы AID-LU-22…34 и этот список — одним PR: да / позже | закрыт — «Решения» |
 
+### PLAN-2026-12-29
+
+Утренний сбор 29.12.
+
+| # | P | Задача | Вопрос | Статус |
+|---|---|---|---|---|
+| 1 | P1 | AID-LU-31, 32, 33 | Опубликовать вердикты «соответствует» в [#846](https://github.com/RickOBrian/aid/pull/846), [#849](https://github.com/RickOBrian/aid/pull/849), [#850](https://github.com/RickOBrian/aid/pull/850) и обновить реестр имён в [#844](https://github.com/RickOBrian/aid/pull/844): да / нет | закрыт — «Решения» |
+| 2 | P1 | AID-LU-30 | Lane Arrow, проверка без обязательных замечаний: push и новый PR — да / нет | закрыт — «Решения» |
+| 3 | P2 | AID-LU-22 | Switch: передать чату 5 обязательных правок от Designer · Rework, до них не публиковать: да / нет | закрыт — «Решения» |
+| 4 | P2 | AID-LU-31 | Chip, ширина при длинной подписи: а — без предела, б — ввести предел | закрыт — «Решения» |
+| 5 | P2 | AID-LU-31 | Chip, вопросы продакту о повторном касании и недоступных значениях: а — issue в Product Logic, б — позже | закрыт — «Решения» |
+| 6 | P2 | AID-LU-32 | ActionBarItem: в блоках 10–11 гайда `.bar/button` → `bar/button`: да / нет | закрыт — «Решения» |
+| 7 | P3 | Hub | 9 PR ждут PD: а — ждать до 31.12, б — напомнить сегодня | закрыт — «Решения» |
+| 8 | P3 | AID-LU-33 | Badges, вопрос 14 блока 8: а — после мержа #849, б — сейчас | закрыт — «Решения» |
+| 9 | P3 | Hub | Motion в Rider ([#582](https://github.com/RickOBrian/aid/issues/582)): а — ждать стандарта, б — завести коллекцию сейчас | закрыт — «Решения» |
+
+### PLAN-2026-12-30
+
+Утренний сбор 30.12.
+
+| # | P | Задача | Вопрос | Статус |
+|---|---|---|---|---|
+| 1 | P1 | AID-LU-35 | Message: опубликовать вердикт «соответствует» в [#859](https://github.com/RickOBrian/aid/pull/859): да / нет | закрыт — «Решения» |
+| 2 | P2 | AID-LU-35 | Message, `Type` у `MessageSystem`: а — Date / Event, б — Date / System | закрыт — «Решения» |
+| 3 | P2 | AID-LU-35 | Message, вопросы 7, 8, 9, 12, 14, 19, 20, 21 продакту Driver: а — задачей в Product Logic, б — передать лично | закрыт — «Решения» |
+| 4 | P2 | AID-LU-31 | Chip: показать сборку принимающему дизайнеру: отправил / позже | закрыт — «Решения» |
+| 5 | P3 | Hub | 14 PR ждут PD: а — ждать до 31.12, б — напомнить сегодня | закрыт — «Решения» |
+| 6 | P3 | Hub | Сборы 29.12 и 30.12 на доску: а — в ветку [#858](https://github.com/RickOBrian/aid/pull/858), б — отдельным PR | закрыт — «Решения» |
+
 ## Решения инженера
 
 Формулировка — дословно. Запись на `main` — разрешение начать работу.
@@ -421,6 +450,8 @@ P0–P3, источник. Пункт закрывается ссылкой на
 | 2026-12-09 | AID-LU-29 | 💠 Driver | PLAN-2026-12-09 п.3 пересмотрен: «Откатить и фиолетовые» — градиентные токены граней откачены, вопрос [#566](https://github.com/RickOBrian/aid/issues/566) снова к PD |
 | 2026-12-10 | AID-LU-12, 20, 22…34 | Hub | PLAN-2026-12-10: «1а, 2а, 3а, 4а, 5б» — #565 (канал DS), слияние #576 и мерж принятых #508, #712 — строками в напоминании PD в #564 11.12; motion (#582) ждёт стандарта |
 | 2026-12-18 | AID-LU-20, 22, 30, Style Migration, Hub | Hub, 💠 Driver, Style Migration | PLAN-2026-12-18: «1 уже сделал, проверь, 2 давай попробуем `а` и `да`, 3а, 4 да, 5 `в`, затем `б`, 6 `да`» → п.1 проверено чтением Figma (State: Default, Pressed, Loading, Disabled; пейдж 570:102 «✅ Switch · readyfordev»); п.2 — чату Lane Arrow; п.3 — ждать, без ответа к 19.12 — п.4; п.4 — напоминание PD в #564 19.12; п.5 — чату Style Migration: сначала #573, PR после мержа #801; п.6 — этот PR |
+| 2026-12-29 | AID-LU-22, 30, 31, 32, 33 | Hub, Standards, 💠 Driver | PLAN-2026-12-29: «1 да, 2 да, 3 да, 4а, 5 да, снимает, 6 да, 7б, 8а, 9а, но скажи об этом [PD], так как с райдером больше он работает, чем я.» → п.1 вердикты опубликованы; п.2 — [#854](https://github.com/RickOBrian/aid/pull/854); п.3, 6 — чатам Switch и ActionBarItem; п.5 — повторное касание снимает выбор, недоступные значения — [#853](https://github.com/RickOBrian/aid/issues/853); п.7 — [напоминание PD](https://github.com/RickOBrian/aid/issues/564#issuecomment-8173051531); п.8 — после мержа #849; п.9 — [PD в #582](https://github.com/RickOBrian/aid/issues/582#issuecomment-8173052061) |
+| 2026-12-30 | AID-LU-31, 35 | Hub, Standards, 💠 Driver | PLAN-2026-12-30: «1, да. 2, а. 3, уже передал лично. 4, отправлю ссылку сегодня. 5, а. И 6, а.» → п.1 — [вердикт в #859](https://github.com/RickOBrian/aid/pull/859#issuecomment-8213372289); п.2, 3 — чату Message; п.4 — за `arturuxui`; п.5 — напоминание PD не раньше 31.12; п.6 — [#858](https://github.com/RickOBrian/aid/pull/858) |
 
 ## Закрыто
 
