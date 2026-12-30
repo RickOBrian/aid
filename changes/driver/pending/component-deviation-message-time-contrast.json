@@ -1,0 +1,31 @@
+{
+  "id": "component-deviation-message-time-contrast",
+  "type": "component",
+  "exceptionType": "accessibility",
+  "artifact": "Message",
+  "product": "driver",
+  "standard": "skills/_shared/standards/accessibility.md §3 — контраст обычного текста не ниже 4,5:1 (should)",
+  "actual": "Direction=Incoming, время: Texts/Secondary на Messages/Default, Bodies/Body 2 (16/20) — день 4,42:1 (ниже нормы), ночь 7,62:1 (проходит). Сейчас в мастере Texts/Tertiary: 2,63:1 и 3,35:1. Значения Driver Tokens прочитаны в Figma 2026-12-29.",
+  "reason": "Куратор выбрал Texts/Secondary без изменения токена: разница с проходящим значением (55 % вместо 54 %) — 1 %. Не пробел токена: проходящий токен есть.",
+  "recommendation": "Texts/Primary — 14,05:1 днём и 13,90:1 ночью, но время не светлее текста; либо Texts/Secondary днём 55 % — 4,57:1, изменение токена во всём Driver.",
+  "status": "accepted",
+  "reviewAt": "release",
+  "pendingRef": "changes/driver/pending/component-deviation-message-time-contrast.json",
+  "decisions": [
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "4 — Texts Secondary у собеседника давай (не меняй только токены, а берем как есть, там разница в 1% ни к чему не приведет, так что не надо ни менять, ни отходить).",
+      "about": "цвет времени собеседника"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "Ладно, оформляй отход по времени собеседника.",
+      "about": "оформить отход записью"
+    }
+  ],
+  "decidedBy": "arturuxui, 2026-12-29",
+  "created": "2026-12-29",
+  "author": "arturuxui"
+}

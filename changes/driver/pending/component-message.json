@@ -1,0 +1,359 @@
+{
+  "id": "component-message",
+  "type": "component",
+  "changeType": "changed",
+  "taskType": "evolve",
+  "artifact": "Message",
+  "componentId": "message",
+  "product": "driver",
+  "changeSummary": "Message Driver — аудит (AID-LU-35, issue #857), только этап аудита по figma-library-workflow §3.1; мастера не правились. Наборы `Left` 89:4088 (6 вариантов) и `Right` 89:4115 (4 варианта) со страницы «❄️ Chat» 194:3101 разобраны одним аудитом. Предложение: один набор Message, оси Direction (Incoming / Outgoing) и Position (First / Next) вместо Side; ось Rows (One / Several: у короткого время справа, у длинного под текстом), всего 8 вариантов; компонент занимает всю ширину строки, ширину пузыря задаёт внутренний отступ (space-32 у свободного края); свойства Text, Time, Show Time, Show Status; статус отправки — внутренняя часть .MessageStatus (Loading / Failed / Edit); «печатает» — отдельный компонент MessageTyping с осью Position. Новых токенов не нужно; время и точки «печатает» ниже порога контраста, предложены другие действующие токены. В New Driver - DEV 203 экземпляра старой библиотеки: чат с клиентом (Left 43, Right 21) и бот регистрации (139 Left, все перекрашены на Bg/Secondary и Bg/Accent). Имя Message принято — component-naming-registry 1.0.0. Текущей версии нет, импакт — initial. В эту же задачу входят «печатает», системная строка с датой, документ и фото (proposal.relatedComponents).",
+  "currentVersion": null,
+  "proposedSemVerImpact": "initial",
+  "proposedVersion": null,
+  "proposedChangelogEntry": {
+    "kind": "added",
+    "impact": "initial",
+    "description": "Message: сообщение чата одним компонентом вместо Left и Right — направление, место в группе, раскладка времени и статус отправки"
+  },
+  "proposal": {
+    "componentName": "Message",
+    "figmaSource": "AID Driver Components o0IUYIS7vadbmXPXd81ql9, наборы Left 89:4088 и Right 89:4115",
+    "tokensRequired": [
+      "Messages/Default",
+      "Messages/Action",
+      "Texts/Primary",
+      "Texts/Primary Light Ind",
+      "Texts/Secondary",
+      "Icons/Secondary",
+      "Icons/Warning",
+      "Bodies/Body 1",
+      "Bodies/Body 2",
+      "radius-12",
+      "radius-flat",
+      "space-16",
+      "space-12",
+      "space-8",
+      "space-4",
+      "Icons/Primary",
+      "radius-8",
+      "space-2",
+      "Texts/Primary Dark Ind",
+      "space-0",
+      "space-32",
+      "Strokes/Separator",
+      "Texts/Warning",
+      "Icons/Accent"
+    ],
+    "variants": {
+      "Direction": [
+        "Incoming",
+        "Outgoing"
+      ],
+      "Position": [
+        "First",
+        "Next"
+      ],
+      "Rows": [
+        "One",
+        "Several"
+      ],
+      "properties": {
+        "Text": "TEXT",
+        "Time": "TEXT",
+        "Show Time": "BOOLEAN",
+        "Show Status": "BOOLEAN",
+        "Status": "Loading / Failed / Edit (вложенная часть .MessageStatus, только Outgoing)"
+      },
+      "unsupportedStates": [
+        "Hovered",
+        "Focused",
+        "Disabled"
+      ],
+      "note": "Ответы куратора 2026-12-29 — в decisions. Ширина: строка Fill, у свободного края space-32 (знак 24 + зазор 8), у своего space-0; предел пузыря = строка − 32 со статусом и без него. Вариантов 8: раскладка времени — ось Rows самого Message, вложенной части нет (ответ куратора). У Message нажатие есть только у неотправленного сообщения (всё сообщение) и у карандаша. Документ нажимается целиком (слой 12 % Texts/Primary), фото — целиком, открывается на весь экран; карандаш слева — отдельная кнопка. Жирных слов нет. Системная строка с датой, документ и фото — отдельные компоненты в этой же задаче (ответ куратора); имена приняты: MessageDocument, MessageImage, MessageSystem, MessageTyping. Буквы ответов — по вариантам блока 8 на момент ответа: 1а один Message с Direction; 2а Position = First / Next; 3б короткое — время справа, длинное — под текстом; 6а свойство Show Time; 7а карандаш как Status = Edit; 8а статус внутри Message; 9а отдельный MessageTyping; 12а нажатие на всё сообщение вместе со знаком (цвет нажатия — отдельный вопрос 12.1–12.3); 13б жирный не выделять. Rows в Figma выбирают руками, в коде раскладку выбирает компонент."
+    },
+    "modes": [
+      "day",
+      "night"
+    ],
+    "contrast": {
+      "timeIncoming": {
+        "now": "Texts/Tertiary 2.63 / 3.35",
+        "proposed": "Texts/Secondary 4.42 / 7.62"
+      },
+      "timeOutgoing": {
+        "now": "Texts/Secondary Light Ind 3.44 / 3.05",
+        "proposed": "Texts/Primary Light Ind 5.65 / 4.61"
+      },
+      "typingDots": {
+        "now": "Icons/Inactive 1.87 / 1.67",
+        "proposed": "Icons/Secondary 4.42 / 4.68"
+      },
+      "note": "Время входящего днём 4.42 при норме 4.5 (should) — отход component-deviation-message-time-contrast",
+      "pressedOutgoing": {
+        "options": [
+          "слой Texts/Primary Light Ind 12 %: 4.73 / 3.83",
+          "слой Texts/Primary Dark Ind 12 %: 6.69 / 5.53",
+          "заливка Buttons/Accent Deep: 7.97 / 7.97"
+        ],
+        "proposed": "слой Texts/Primary Dark Ind 12 %",
+        "note": "component-states-guide §2.1 (should) — слой цвета содержимого; отход component-deviation-message-pressed-layer, Standards тёмный слой принял; позже куратор может завести токен со значениями Buttons/Accent Deep"
+      },
+      "date": {
+        "now": "Texts/Tertiary 2.68 / 3.53",
+        "proposed": "Texts/Secondary 4.61 / 8.66"
+      },
+      "systemWarningTime": {
+        "now": "Texts/Warning, слой 80 % 3.86 / 3.78",
+        "proposed": "Texts/Warning 5.01 / 5.22"
+      },
+      "docLabel": {
+        "now": "Texts/Accent на Messages/Default 4.81 / 3.77",
+        "proposed": "Texts/Primary 14.05 / 13.90"
+      },
+      "docIcon": {
+        "now": "Icons/Accent 4.81 / 3.01",
+        "note": "норма 3; ночью впритык, при нажатии ниже нормы — проверить при сборке и показать в гайде",
+        "pressed": "Icons/Accent на слое 12 % Texts/Primary 3.80 / 2.05"
+      }
+    },
+    "confidence": "medium",
+    "namingException": false,
+    "architectureException": false,
+    "reviewAt": "audit-acceptance",
+    "tokenGaps": [],
+    "relatedComponents": {
+      "note": "Входят в эту же задачу по ответу куратора (вопрос 10), состав Standards принял; имена приняты куратором 2026-12-29 (decisions). Своя запись у каждого — перед сборкой.",
+      "MessageTyping": {
+        "Position": [
+          "First",
+          "Next"
+        ],
+        "Step": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "MessageSystem": {
+        "Type": [
+          "Date",
+          "System"
+        ],
+        "Tone": [
+          "Default",
+          "Warning"
+        ],
+        "note": "Tone=Warning — только у System"
+      },
+      "MessageDocument": {
+        "Position": [
+          "First",
+          "Next"
+        ],
+        "direction": "только Incoming: от водителя документов в макете нет"
+      },
+      "MessageImage": {
+        "Direction": [
+          "Incoming",
+          "Outgoing"
+        ],
+        "Position": [
+          "First",
+          "Next"
+        ],
+        "press": "отправленное фото открывается на весь экран; неотправленное (Failed) — повтор, как у сообщения (предложение по аналогии с 12а); карандаш слева — отдельная кнопка, зона 48; вид нажатия — при сборке"
+      }
+    }
+  },
+  "figma": {
+    "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+    "auditPage": "1328:1433",
+    "components": {
+      "Left": "89:4088",
+      "Right": "89:4115"
+    },
+    "input": [
+      {
+        "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+        "node": "89:4088"
+      },
+      {
+        "fileKey": "o0IUYIS7vadbmXPXd81ql9",
+        "node": "89:4115"
+      }
+    ],
+    "auditBlocks": {
+      "cover": "1331:1460",
+      "0": "1331:1501",
+      "1": "1331:1773",
+      "2": "1331:2010",
+      "3": "1332:1938",
+      "4": "1332:2412",
+      "5": "1332:2628",
+      "6": "1332:3148",
+      "7": "1333:2998",
+      "8": "1333:3510"
+    },
+    "auditPrototypes": {
+      ".Message · audit": "1329:1469",
+      ".MessageStatus · audit": "1329:1446",
+      ".MessageTyping · audit": "1329:1482",
+      ".MessageRetry · proto": "1329:1514",
+      ".MessageSystem · audit": "1377:5780",
+      ".MessageDocument · audit": "1377:5797",
+      ".MessageImage · audit": "1377:5816"
+    }
+  },
+  "relatedTokenChanges": [],
+  "reviewRoute": null,
+  "sourcePath": null,
+  "status": "pending",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "author": "arturuxui",
+  "task": "AID-LU-35",
+  "taskKey": "AID-LU-35",
+  "issue": 857,
+  "pr": 859,
+  "openQuestions": [
+    "продакт Driver: 14) подтвердить, что отметки «доставлено» и «прочитано» сейчас не делаем",
+    "продакт Driver: 19) подтвердить карандаш слева от фото; 20) фото по нажатию открывается на весь экран",
+    "продакт Driver: 7) карандаш в регистрации, 8) статусы отправки, 9) «печатает», 12) повтор нажатием на всё сообщение — подтвердить ответы куратора",
+    "продакт Driver: 21) названия статусов Loading, Failed и Edit для озвучивания — иконки без подписей",
+    "куратор: значения Type у MessageSystem — Date / Event (рекомендация Standards: System повторяет имя компонента) или Date / System, как сейчас"
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "1а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "2а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "3б"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "6а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "7а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "8а, но лучше сделать иконками"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "9а"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "10 системная строка и дата отдельным компонентом (два варианта), документы и фото отдельный компонент пузыря, но стилистически должен походить на текстовую (условно, будет MessageBubbleText, MessageBubbleDoc, MessageBubbleImage, MessageBubbleSystem, но нейминг еще подумаем со стандартами)"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "11 это зависит от ширины экрана, поэтому компонент надо будет собрать так, чтобы он занимал всю ширину, а ширина самого пузыря регулировалась внутренними отступами, которые можно посмотреть сейчас (ты же откуда-то взял текущие предлагаемые значения)"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "12а, но надо посмотреть токены, может, не будем отходить, а сделаем нормальную версию"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "13б"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "4 — Texts Secondary у собеседника давай (не меняй только токены, а берем как есть, там разница в 1% ни к чему не приведет, так что не надо ни менять, ни отходить)."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "12 — Давай попробуем пока твою рекомендацию, а потом посмотрим, может, сделаем новый токен со значениями из Buttons/Accent Deep."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "3б — подумай, может, мы можем сделать вариативный компонент времени, и поставить его как nested instance, чтобы оставить 4 варианта основного компонента?"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "11 — ну вот тогда и прикинь, каким должен быть отступ, чтобы максимальная ширина пузыря просто зависела от ширины экрана."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "8а — да, все так. Заодно можешь посмотреть в иконках драйвера, есть ли там иконки с галочками для отметки непрочитанного и прочитанного сообщений."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "10 — Почему мы не можем сделать их в этой задаче? Это же все относится к чату."
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "5а, если это сейчас так сделано"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "Да, как в чате",
+      "about": "вопрос 5: пузыри регистрации — Messages/Default и Messages/Action вместо Bg/Secondary и Bg/Accent"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "3. Нет, я предполагал только время сделать отдельным вложенным компонентом. Я так делал, но сейчас не смогу объяснить, так что пускай будет 8 вариантов.",
+      "about": "вопрос 3: вложенная часть «текст со временем» отклонена, 8 вариантов"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "11. Тут тебе виднее. Пока собери так, я потом посмотрю и, если что, предложу правки.",
+      "about": "вопрос 11: отступ у свободного края space-32"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "14а, 15 у нас бывает красная системная строка?, 16а, 17а, 18а, 19а",
+      "about": "14 отметки доставки не делать; 16 без курсива; 17 подпись документа Texts/Primary; 18 углы по Position; 19 карандаш слева от фото; 15 — встречный вопрос, не решение"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "Ладно, оформляй отход по времени собеседника.",
+      "about": "Texts/Secondary у времени собеседника, заменяет прежнее «ни отходить»"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "Да, 15а и 20а",
+      "about": "15 красная системная строка — свойство Tone = Default / Warning; 20 фото по нажатию открывается на весь экран, карандаш слева — отдельная кнопка"
+    },
+    {
+      "date": "2026-12-29",
+      "by": "arturuxui",
+      "quote": "Да, принять имена",
+      "about": "имена Message, MessageDocument, MessageImage, MessageSystem, MessageTyping; ответ дан в чате Standards, передал Standards"
+    }
+  ]
+}
