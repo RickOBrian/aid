@@ -215,6 +215,12 @@
       "quote": "Убрать три тона",
       "about": "Удалить Tone Primary Inverted, Primary и Primary Light Ind из набора до readyfordev",
       "replaces": "2026-10-27, часть «ось Tone» — состав тонов; 2026-12-21 «Добавить тон»; 2026-12-21 «Да, переименовать»"
+    },
+    {
+      "date": "2026-12-30",
+      "by": "дизайнер продукта, передал arturuxui в чате Button Motivation",
+      "quote": "Да, принял",
+      "about": "Ответ arturuxui на вопрос «Даниил принял сборку с двумя тонами?»: сборка из двух тонов — Warning и Secondary — принята дизайнером"
     }
   ],
   "relatedDeviations": [
