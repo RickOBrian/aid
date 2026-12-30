@@ -78,15 +78,13 @@ ${PRODUCT_SWITCHER_STYLE}
   cursor: not-allowed;
 }
 .dsh-item--soon .dsh-item-icon,
-.dsh-item--soon .dsh-item-title,
-.dsh-item--soon .dsh-item-description {
+.dsh-item--soon .dsh-item-title {
   color: var(--pf-text-disabled);
 }
 .dsh-item-head {
   display: flex;
   align-items: center;
   gap: var(--pf-spacing-10);
-  margin-bottom: var(--pf-spacing-8);
 }
 .dsh-item-icon {
   flex-shrink: 0;
@@ -98,6 +96,14 @@ ${PRODUCT_SWITCHER_STYLE}
   font-size: 16px;
   line-height: 1;
   color: var(--pf-text-primary);
+}
+.dsh-item-icon::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: var(--hub-icon) center / 24px 24px no-repeat;
+  -webkit-mask: var(--hub-icon) center / 24px 24px no-repeat;
 }
 .dsh-item-title-row {
   display: flex;
@@ -121,15 +127,6 @@ ${PRODUCT_SWITCHER_STYLE}
   font: var(--pf-font-label-s);
   color: var(--pf-text-neutral);
 }
-.dsh-item-description {
-  margin: 0;
-  padding-left: calc(28px + var(--pf-spacing-10));
-  font: var(--pf-font-body-m);
-  color: var(--pf-text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 @media (max-width: 767px) {
   .dsh {
     padding: var(--pf-spacing-20) var(--pf-spacing-16) var(--pf-spacing-40);
@@ -144,9 +141,6 @@ ${PRODUCT_SWITCHER_STYLE}
   .dsh-grid {
     gap: var(--pf-spacing-32);
   }
-  .dsh-item-description {
-    white-space: normal;
-  }
 }
 `;
 
@@ -154,13 +148,12 @@ function HubItemCard({ item }: { item: HubSection['items'][number] }) {
   const content = (
     <>
       <div className="dsh-item-head">
-        <span className="dsh-item-icon" aria-hidden="true">{item.icon}</span>
+        <span className="dsh-item-icon" aria-hidden="true" style={{ '--hub-icon': `url("${withBase(`/persefona/hub-icons/${item.icon}.svg`)}")` } as React.CSSProperties} />
         <div className="dsh-item-title-row">
           <p className="dsh-item-title">{item.title}</p>
           {item.href === null && <span className="dsh-soon-badge">Нет данных</span>}
         </div>
       </div>
-      <p className="dsh-item-description">{item.description}</p>
     </>
   );
 
