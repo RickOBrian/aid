@@ -5,9 +5,9 @@ description: >
 destination: skills/_shared/standards/
 name: naming-conventions
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   status: alpha
-  lastReviewed: "2026-12-25"
+  lastReviewed: "2026-12-28"
   machineFile: naming-conventions.json
   kind: standard
   platforms: [web, ios, android]
@@ -16,7 +16,7 @@ metadata:
 
 # Правила именования
 
-> Статус: Alpha · v1.4.0 · обновлено 2026-12-25
+> Статус: Alpha · v1.5.0 · обновлено 2026-12-28
 
 ---
 
@@ -180,7 +180,7 @@ Semantic — **назначение**, не значение. Формула: `<
 ❌ `PrimaryButton`, `ButtonPrimary` — variant не входит в имя компонента.  
 ❌ `TextButton` — Entity не должна стоять первой.
 
-**Исключения (устоявшиеся имена):** `Avatar`, `Badge`, `Dialog`, `Toast`, `Tooltip`, `Switch` — не следуют формуле, когда роль очевидна из одного слова. См. `skills/_shared/standards/ds-component-architecture-guide.md`, раздел 9.
+**Исключения (устоявшиеся имена):** `Alert`, `Avatar`, `Badge`, `Chip`, `Dialog`, `Switch`, `Tag`, `Toast`, `Tooltip` — не следуют формуле, когда роль очевидна из одного слова. См. `skills/_shared/standards/ds-component-architecture-guide.md`, раздел 9.
 
 **Исключение: Row-компоненты.** Row стоит последним — `ListRow`, `TableRow`; новые Row — так же (`TokenRow`). Канон — `ds-component-architecture-guide.md` §9 «Исключение: Row-компоненты».
 
@@ -330,6 +330,12 @@ Platform-specific детали — **внутри shared-гайда** (секц�
 
 ## 8. Changelog
 
+- **1.5.0** — 2026-12-28. §4: в устоявшиеся имена добавлен `Alert` —
+  немодальное сообщение поверх экрана. Отличие от `Toast`, `Banner` и
+  `Dialog` — `ds-component-architecture-guide.md` §6. Решение arturuxui
+  2026-12-24 по именам компонентов Driver: «Да, берем». Список сведён с
+  `ds-component-architecture-guide.md` §9: в текст добавлены `Chip` и `Tag`,
+  в машинный слой — `Switch`, `Toast`, `Tooltip`.
 - **1.4.0** — 2026-12-25. §4: ссылка на реестр имён
   `component-naming-registry.md` / `.json` — единый ответ на вопрос «как
   назвать компонент» для всех продуктов и кабинетов стандартов.
