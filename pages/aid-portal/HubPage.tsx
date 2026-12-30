@@ -99,6 +99,14 @@ ${PRODUCT_SWITCHER_STYLE}
   line-height: 1;
   color: var(--pf-text-primary);
 }
+.dsh-item-icon::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: var(--hub-icon) center / 24px 24px no-repeat;
+  -webkit-mask: var(--hub-icon) center / 24px 24px no-repeat;
+}
 .dsh-item-title-row {
   display: flex;
   align-items: center;
@@ -154,7 +162,7 @@ function HubItemCard({ item }: { item: HubSection['items'][number] }) {
   const content = (
     <>
       <div className="dsh-item-head">
-        <span className="dsh-item-icon" aria-hidden="true">{item.icon}</span>
+        <span className="dsh-item-icon" aria-hidden="true" style={{ '--hub-icon': `url("${withBase(`/persefona/hub-icons/${item.icon}.svg`)}")` } as React.CSSProperties} />
         <div className="dsh-item-title-row">
           <p className="dsh-item-title">{item.title}</p>
           {item.href === null && <span className="dsh-soon-badge">Нет данных</span>}
